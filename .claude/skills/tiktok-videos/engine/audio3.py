@@ -3,7 +3,7 @@ import sys,re,st
 _a=sys.argv[1:]
 src=open('audio2.py').read().replace("for e in sys.argv[1:] or EP2: build2(e)","").replace("src=open('audio.py').read()","src=re.sub(r\"(?m)^(from piper|T=\\{).*$\",'',open('audio.py').read())").replace("P['p7']['s']","P[KIPP[ep]]['s']")
 import re; exec(src)
-KIPP={'pfand':'p7','schule':'s10b','schule2':'t10'}
+KIPP={'pfand':'p7','schule':'s10b','schule2':'t10','schule3':'u8'}
 # Rolle: (sid, Tonhöhe, Tempo, Lautstärke)
 W3={'schule':{'D':(8,1.24,.93,1.05),'A':(7,1.62,1.0,1),'L':(5,1.7,.95,1.05),'I':(3,1.24,1.0,1),'T':(9,1,.94,1.05),'X':(6,.9,.93,1.1)}}
 _t=None; FOLGE='schule'
@@ -14,6 +14,8 @@ def sprich(txt,sid,sp):                                    # Sätze werden gemer
         _t=_t or st.lade(); x,sr=st.sprich(_t,txt,sid,sp,14); np.savez(f,x=x,sr=sr)
     d=np.load(f); return d['x'],int(d['sr'])
 def say(who,txt):
+    if who=='C':                                           # alle Kinder im Chor
+        xs=[say(k,txt) for k in 'AID']; n=int(np.median([len(x) for x in xs])); return np.tanh(sum(np.interp(np.linspace(0,len(x)-1,n),np.arange(len(x)),x) for x in xs)*.55)
     sid,p,sp,g=W3[FOLGE][who]; x,sr=sprich(txt,sid,sp/p); x=np.asarray(x,float); r=sr*p/SR
     x=np.interp(np.arange(0,len(x)-1,r),np.arange(len(x)),x); e=np.convolve(np.abs(x),np.ones(400)/400,'same'); i=np.where(e>.012)[0]; x=x[max(0,i[0]-300):i[-1]+900]
     return np.tanh(x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.16)*.95*g
@@ -81,6 +83,35 @@ EP2['schule2']=[
 ('t24','I','Das Fenster ist offen!',None,3.0),
 ('q1','-',6.0,None,0),('q2','-',4.0,None,0)]
 SFX2['schule2']=[('t2',0,'whoosh'),('t3',-.15,'stuhl'),('t3',('e',.05),'hit'),('t4',0,'whoosh'),('t6',('e',.1),'whoosh'),('t6',('e',.6),'ding'),('t7',-.3,'whoosh'),('t7',('e',.3),'boing'),('t8',-.3,'whoosh'),('t9',('e',.1),'heart'),('t10',-.2,'whoosh'),('t11',-.2,'stuhl'),('t11',('e',.25),'print'),('t12',('e',.1),'hit'),('t13',0,'whoosh'),('t14',('e',.1),'heart'),('t15',('e',.1),'heart'),('t16',('e',.05),'hit'),('t17',-.3,'whoosh'),('t18',('e',.05),'tada'),('t19',('e',.05),'hit'),('t20',-.35,'whoosh'),('t20',('e',.05),'ding'),('t22',-.05,'click'),('t22',.1,'hit'),('t22',.7,'stuhl'),('t22',1.2,'wood'),('t22',1.5,'tuer'),('t22',2.5,'click'),('t23',0,'whoosh'),('t24',0,'whoosh')]+[('t24',('e',.3+i*.2),'step') for i in range(14)]+[('q1',0,'hit'),('q1',.5,'pop'),('q1',1.0,'pop'),('q2',0,'whoosh'),('q2',1.2,'pop')]
+W3['schule3']=W3['schule']
+EP2['schule3']=[
+('u1','D','Los, wir laufen hinterher!',None,.9),
+('u2','A','Warte! Wir kommen mit!',None,.5),
+('u3','L','Seht ihr das hier?',None,1.2),
+('u4','I','Die gehen bis zum Schuppen!',None,1.6),
+('u5','D','Herr Schneider? Sind Sie hier?',None,1.7),
+('u6','T','Kommt schnell rein!',None,1.7),
+('u7','D','Was wollen die Männer von Ihnen?',None,.6),
+('u8','T','Vor zwanzig Jahren habe ich etwas mitgenommen.','Vor 20 Jahren habe ich etwas mitgenommen.',.4),
+('u9','T','Und nie zurückgebracht.',None,.7),
+('u10','I','Haben Sie Geld gestohlen?',None,.5),
+('u11','-',1.5,None,0),
+('u12','X','Herr Schneider! Wir wissen, dass Sie da drin sind!',None,2.0),
+('u13','X','Geben Sie es uns zurück.',None,.7),
+('u14','T','Na gut. Hier haben Sie es.',None,1.3),
+('u15','D','Was? Das ist ein Buch!',None,.9),
+('u16','X','Wir sind von der Stadtbücherei.',None,1.2),
+('u17','X','Zwanzig Jahre zu spät. Das macht tausend Euro.','20 Jahre zu spät. Das macht 1.000 Euro.',.6),
+('u18','I','Haben Sie das Buch überhaupt gelesen?',None,.4),
+('u19','T','Nur die erste Seite.',None,.7),
+('u20','T','Danke, Mehmet. Danke, Ali. Danke, Amira.',None,.3),
+('u21','T','Und danke, Kevin!',None,.5),
+('u22','L','Ich heiße Luka!',None,.4),
+('u23','C','Ist doch alles das Gleiche!',None,1.2),
+('u24','X','Moment mal. Du bist doch Mehmet, oder?',None,.5),
+('u25','X','Für dich haben wir auch einen Brief.',None,2.6),
+('q1','-',6.0,None,0),('q2','-',4.0,None,0)]
+SFX2['schule3']=[('u1',('e',.0),'whoosh'),('u1',('e',.55),'thud')]+[('u1',('e',.8+i*.3),'step') for i in range(9)]+[('u3',-.3,'whoosh'),('u3',('e',.3),'pop'),('u4',-.3,'whoosh')]+[('u4',('e',.1+i*.42),'step') for i in range(4)]+[('u5',('e',.5),'tuer'),('u6',('e',.3),'step'),('u6',('e',.7),'step'),('u6',('e',1.2),'thud'),('u8',-.4,'whoosh'),('u9',('e',.1),'hit'),('u10',-.3,'whoosh'),('u11',.15,'knock'),('u11',.75,'heart'),('u12',('e',.4),'tuer'),('u12',('e',.9),'hit'),('u13',('e',.1),'heart'),('u14',-.35,'whoosh'),('u14',('e',.15),'riser'),('u15',('e',.1),'tada'),('u16',('e',.05),'ding'),('u17',('e',.05),'err'),('u18',-.3,'whoosh'),('u19',('e',.1),'boing'),('u20',-.3,'whoosh'),('u20',('e',.02),'ding'),('u21',('e',.05),'err'),('u22',-.2,'whoosh'),('u23',('e',.05),'tada'),('u24',-.3,'whoosh'),('u25',('e',.2),'print'),('u25',('e',1.2),'hit'),('q1',0,'hit'),('q1',.5,'pop'),('q1',1.0,'pop'),('q2',0,'whoosh'),('q2',1.2,'pop')]
 _src=open('audio2.py').read(); _b=_src[_src.index('def build2'):_src.rindex('for e in sys.argv')].replace("P['p7']['s']","P[KIPP[ep]]['s']").replace("P[id]['s']+o,.36)","(P[id]['s']+o if not isinstance(o,tuple) else P[id]['e']+o[1]),.36)")
 exec(_b)
 for e in _a or ['schule']: FOLGE=e; build2(e)
