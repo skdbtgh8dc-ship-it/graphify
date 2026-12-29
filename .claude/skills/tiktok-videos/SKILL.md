@@ -43,7 +43,7 @@ description: Erstellt und verbessert deutsche animierte TikTok-Videos (9:16) in 
 | Nische | Skript | Folgen als Vorlage |
 |---|---|---|
 | 3D-Komik | `js/bundle.js` (aus `main.js`, `world.js`) | `einkauf`, `grill`, `klasse` |
-| POV-Schule | `js/schule_b.js` (aus `schule.js`), Ton `audio3.py`, Ausgabe `runs.sh` | `schule` |
+| POV-Schule | `js/schule_b.js`, `js/schule2_b.js`, Ton `audio3.py`, Ausgabe `runs.sh <folge> <name>` | `schule`, `schule2` (Teil 2: Mehmet sagt seinen Namen, der Lehrer heißt selbst Mehmet und flieht durchs Fenster) |
 | Gruselsage | `js/grusel.js` | `aufhocker` |
 | POV-Story | `js/pov_b.js` (aus `pov.js`, `world.js`) | `pfand` |
 
