@@ -112,3 +112,8 @@ Gemessen an drei Beispielvideos (je 576×1024, 30 fps, ohne TikTok-Abspann).
 - **Muster:** Anruf → Chaos → Countdown → alles in Höchsttempo → falsche Wohnung aufgeräumt → Mutter macht am Ende selbst mit
 - **Text:** Countdown oben, eine Farbe pro Sprecher
 - In allen Fällen eigene Geschichte, Figuren und Musik gemacht
+
+## Referenz per Link: @uberlebenskunstler1, „Der Bruder“ Teil 1 (79 s)
+- **Muster:** Vertrauter Mensch kommt nach Hause → Hund knurrt → falscher Spitzname → Regel 1 → Fangfrage zu etwas, das es nie gab → Regel 2 → nachts eine Stunde im Flur → Merkmal auf der falschen Seite → Tasche: Ausweis mit fremdem Namen, zerstörtes Handy → er steht in der Tür und kennt den richtigen Spitznamen → A oder B
+- **Bild:** Zähler „ANZEICHEN n/6“ mit sechs Symbolen durchgehend oben, jedes Anzeichen blinkt mit Schild auf, Regeln auf schwarzem Balken, Uhrzeiten und Jahreszahlen als Schild, Schnitt etwa alle 2 s
+- **Text:** ganze Zeile sichtbar, noch nicht Gesprochenes grau, Schlüsselwörter rot. **Ton:** ruhiger Erzähler in Du-Form, dunkler Dauerton mit langsamem Puls, Stille vor den Schrecken

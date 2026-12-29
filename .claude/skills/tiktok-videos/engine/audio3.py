@@ -1031,6 +1031,144 @@ def streicher(P,n):                                  # eigene Musik: langsame, t
     y=(aus[0]+aus[1])[:n]*.5;y*=np.minimum(1,t_(T+1)[:n]/.15);y/=np.sqrt((y**2).mean());import os
     return y*.135*(0 if os.environ.get('OHNE') else 1)
 
+# ---------- Der gemietete Papa (traurige Erzählung, eigene Fassung)
+KIPP['papa']='p20'
+W3['papa']={'E':(8,1.0,1.0,1.12),'D':(6,.96,.95,1.14),'M':(3,1.25,1.0,1.1),'J':(5,1.3,1.0,1.1),'B':(8,1.24,1.0,1.12)}
+EP2['papa']=[
+('p1','E','Seit ich sechs war, habe ich mir zu jedem Geburtstag einen Papa gemietet.',None,.12),
+('p2','E','Damit meine Klasse denkt, ich hätte einen.',None,.15),
+('p3','E','Ich nahm immer denselben Mann, damit es keiner merkt. Herrn Berg.',None,.2),
+('p4','E','Als ich neun wurde, stand er schon um acht Uhr morgens vor der Tür.',None,.1),
+('p5','E','Dabei hatte ich ihn erst für drei Uhr bestellt.',None,.12),
+('p6','E','Er brachte Geschenke mit und hängte mit mir die ganzen Girlanden auf.',None,.15),
+('d1','D','Na, mein Großer!',None,.15),
+('p7','E','So nannte er mich vor allen Kindern.',None,.12),
+('p8','E','Er fuhr uns zum Bowling und blieb, bis das letzte Kind abgeholt war.',None,.15),
+('p9','E','Und bei jedem Abschied musste er kurz schniefen.',None,.15),
+('d2','D','Bis nächstes Jahr, mein Sohn.',None,.15),
+('p10','E','Dann zwinkerte er mir zu und fuhr davon.',None,.35),
+('p11','E','An meinem zehnten Geburtstag kam er nicht.',None,.25),
+('p12','E','Es wurde acht Uhr.',None,.15),
+('p13','E','Es wurde zwölf Uhr.',None,.15),
+('p14','E','Es wurde drei Uhr. Und er war immer noch nicht da.',None,.2),
+('p15','E','Dann kamen schon die ersten Kinder mit Geschenken.',None,.12),
+('m1','M','Hey, wo ist denn dein Papa? Wir haben heute auch etwas für ihn!',None,.2),
+('p16','E','Ich schlich nach oben und schrieb ihm eine Nachricht.',None,.1),
+('p17','B','Wo bist du? Ich brauche dich.',None,.2),
+('p18','E','Aber er antwortete nicht.',None,.15),
+('p19','E','Als ich wieder runterkam, starrten mich alle an.',None,.12),
+('j1','J','Sag mal, hast du überhaupt einen Papa?',None,.25),
+('p20','E','Ich wusste nicht, was ich sagen sollte. Aber genau da hielt sein Auto vor dem Haus.',None,.15),
+('p21','E','Ich war so erleichtert. Bis er ausstieg.',None,.25),
+('p22','E','Er war viel dünner als früher. Und ganz blass.',None,.2),
+('d3','D','Tut mir leid, mein Großer. Ich bin zu spät. Wer hat Lust zu feiern?',None,.3),
+('p23','E','Er musste husten. Alle rannten zu ihm und gaben ihm das Geschenk.',None,.1),
+('p24','E','Doch es rutschte ihm sofort aus den Händen.',None,.3),
+('p25','E','Trotzdem machte er den ganzen Tag alles mit.',None,.1),
+('p26','E','Er schnitt mit zitternden Händen die Torte an.',None,.1),
+('p27','E','Er baute das Trampolin auf und bekam dabei kaum noch Luft.',None,.12),
+('p28','E','Ich sagte ihm, dass er das nicht machen muss, wenn er krank ist.',None,.15),
+('d4','D','Ach was, mein Sohn. Heute ist doch dein Tag.',None,.3),
+('p29','E','Als das letzte Kind weg war, setzte er sich hin. Und sackte einfach zusammen.',None,.25),
+('b1','B','Was ist los? Geht es dir gut?',None,.3),
+('p30','E','Er sagte nichts. Ich rüttelte ihn. Aber er atmete nicht mehr.',None,.45),
+('b2','B','Nein! Bitte wach wieder auf! Ich brauche dich doch!',None,.45),
+('p31','E','Da fiel ein Brief aus seiner Jacke.',None,.35),
+('d5','D','Mein Großer. Ich bin schon lange sehr krank.',None,.2),
+('d6','D','Eigentlich hatte ich nur noch bis zum Sommer. Aber ich wollte unbedingt noch einmal deine Kerzen sehen.',None,.25),
+('d7','D','Ich hatte nie ein eigenes Kind. Du warst das Schönste in meinem Leben.',None,.3),
+('p32','E','In dem Umschlag lag das ganze Geld. Aus jedem einzelnen Jahr.',None,.2),
+('p33','E','Er hatte nie etwas davon behalten.',None,.5),
+('b3','B','Ich habe dich auch lieb, Papa.',None,.1),
+('q1','-',3.6,None,0)]
+SFX2['papa']=[('p1',.3,'klick2'),('p1',2.6,'click'),('p2',-.1,'whoosh'),('p3',-.1,'tuer'),('p4',-.1,'klingel'),('p6',-.1,'whoosh'),('p6',1.4,'pop'),('d1',-.08,'whoosh'),('p8',-.1,'roll'),('p9',-.1,'whoosh'),('p10',('e',-.5),'roll'),('p12',-.05,'click'),('p13',-.05,'click'),('p14',-.05,'click'),('p15',-.1,'klingel'),('m1',-.1,'whoosh'),('p17',.0,'klick2'),('p17',.5,'klick2'),('p17',('e',-.05),'nach'),('p19',-.1,'step'),('p20',2.4,'roll'),('p21',('e',-.7),'tuer'),('d3',-.1,'whoosh'),('p23',1.0,'step'),('p24',.9,'tritt'),('p26',-.05,'whoosh'),('p27',.4,'boing'),('p29',('e',-.4),'tritt'),('p30',-.05,'heart'),('p31',.4,'papier' if 0 else 'wisch'),('d5',-.1,'print')]
+def abschied(P,n):                                   # eigene Musik: leises Klavier mit warmen Streicherflächen, erst hell (F-Dur), ab dem kranken Papa Moll, am Ende groß und warm
+    mu=np.zeros(n+SR*4);T=n/SR;b=60/66;r_=np.random.default_rng(5);t1=P['p11']['s']-.3;t2=P['p30']['s'];t3=P['d5']['s']-.2;N_=lambda m:440*2**((m-69)/12)
+    def kl(m,d,v=1):                                 # weiches Klavier
+        f=N_(m);x=t_(d);y=sum(np.sin(2*np.pi*f*k*np.sqrt(1+.0004*k*k)*x+k)*np.exp(-(1.1+.55*k)*x*(f/260)**.35)/k**1.75 for k in range(1,8));return v*y*np.minimum(1,x/.006)*np.minimum(1,(d-x)/.08)
+    def st(m,d):
+        x=t_(d);f=N_(m);y=0
+        for q in range(3):
+            ph=2*np.pi*np.cumsum(f*(1+(q-1)*.0025)*(1+.004*np.sin(2*np.pi*(4.8+.3*q)*x+q)))/SR;y=y+sum(np.sin(k*ph+q*k)/k**1.7*np.exp(-k/5) for k in range(1,9))
+        return y*np.clip(np.minimum(x/.9,(d-x)/.9),0,1)
+    H=((41,(57,60,65),(72,69,65,67)),(48,(55,60,64),(67,None,64,60)),(50,(57,62,65),(69,65,None,64)),(46,(58,62,65),(62,65,70,69)))
+    D=((38,(57,62,65),(69,None,65,64)),(46,(58,62,65),(65,None,62,None)),(41,(57,60,65),(60,65,69,None)),(45,(57,61,64),(64,None,61,None)))
+    S=((41,(57,60,65),(72,77,76,72)),(45,(57,60,64),(76,72,None,69)),(46,(58,62,65),(74,77,81,79)),(48,(58,60,64),(76,None,72,None)))
+    t=0;k=0
+    while t<T:
+        A=H if t<t1 else D if t<t3 else S;ba,ch,ml=A[k%4];still=t2-.4<t<t3-1.0;g_=.8 if t<t1 else .72 if t<t3 else 1.05;d=4*b
+        if not still:
+            y=st(ba,d+.8);add(mu,y,t,.034*g_)
+            for c in ch: add(mu,st(c,d+.8),t,.017*g_)
+            add(mu,kl(ba-12 if ba>43 else ba,3.2),t,.20*g_)
+            for i in range(8):
+                if t<t1 or t>=t3 or i%2==0: add(mu,kl(ch[(0,1,2,1)[i%4]],1.9,.8+.2*r_.random()),t+i*b/2+.012*r_.random(),.085*g_)
+            for i,m in enumerate(ml):
+                if m: add(mu,kl(m,2.8),t+i*b+.01*r_.random(),.17*g_)
+        elif k%2==0: add(mu,kl(62,3.4),t,.10);add(mu,st(38,d+.8),t,.03)
+        t+=d;k+=1
+    L=int(2.4*SR);ir=np.convolve(r_.normal(size=L),np.ones(10)/10,'same')*np.exp(-2.8*np.arange(L)/SR);ir/=np.sqrt((ir**2).sum());m=1<<int(np.ceil(np.log2(len(mu)+L)));h_=np.fft.irfft(np.fft.rfft(mu,m)*np.fft.rfft(ir,m),m)
+    y=(mu*.75+h_[:len(mu)]*.4)[:n];y*=np.clip((T-t_(T+1)[:n])/1.6,0,1);y/=np.sqrt((y**2).mean());import os
+    return y*.085*(0 if os.environ.get('OHNE') else 1)
+
+# ---------- Der falsche Bruder Teil 1 (Horror, sechs Anzeichen, zwei Regeln, A oder B)
+KIPP['bruder']='s24'
+W3['bruder']={'E':(9,.95,1.06,1.12),'B':(5,.88,.95,1.14),'K':(3,1.2,1.0,1.1),'M':(1,1.0,1.02,1.1)}
+EP2['bruder']=[
+('s1','E','Dein Bruder ist nach einem Jahr auf See wieder zu Hause.',None,.08),
+('s2','E','Mama weint vor Freude.',None,.12),
+('s3','E','Aber der Hund freut sich nicht. Acht Jahre lang hat Bruno vor seinem Bett geschlafen.',None,.1),
+('s4','E','Jetzt knurrt er und geht nicht zu ihm hin.',None,.2),
+('s5','E','Dein Bruder grinst und wuschelt dir durch die Haare.',None,.1),
+('b1','B','Na, mein Kleiner?',None,.25),
+('s6','E','So hat er dich noch nie genannt.',None,.1),
+('s7','E','Für ihn warst du immer nur der Frosch.',None,.25),
+('s8','E','Regel Nummer eins. Wenn jemand aus deiner Familie verändert zurückkommt, sag es nicht laut.',None,.1),
+('s9','E','Teste ihn heimlich. Frag nach etwas, das nur ihr zwei wissen könnt.',None,.15),
+('s10','E','Abends beim Essen fragst du ihn:',None,.08),
+('k1','K','Weißt du noch, was wir im Baumhaus versteckt haben?',None,.3),
+('s11','E','Er schaut dich einen Moment zu lange an.',None,.45),
+('b2','B','Na klar weiß ich das. Das holen wir morgen.',None,.25),
+('s12','E','Aber ihr hattet nie ein Baumhaus.',None,.35),
+('s13','E','Regel Nummer zwei. Wenn er merkt, dass du ihn testest, sei nie mit ihm allein.',None,.2),
+('s14','E','In der Nacht wirst du wach. Er steht im Flur.',None,.15),
+('s15','E','Er starrt auf die Tür, hinter der deine Mama schläft. Eine ganze Stunde lang.',None,.3),
+('s16','E','Am nächsten Morgen sagt Mama:',None,.05),
+('m1','M','Er ist so ruhig geworden. Richtig erwachsen!',None,.2),
+('s17','E','Dein Bruder hat immer alles mit links gemacht. Jetzt hält er die Tasse mit rechts.',None,.25),
+('s18','E','Während er duscht, öffnest du seinen Seesack.',None,.12),
+('s19','E','Da ist sein Ausweis. Das Foto stimmt. Aber der Name gehört einem Fremden.',None,.25),
+('s20','E','Und ganz unten liegt das Handy von deinem Bruder. Völlig zerstört.',None,.3),
+('s21','E','Im Bad wird das Wasser abgestellt.',None,.35),
+('b3','B','Na, kleiner Frosch? Was suchst du denn da?',None,.4),
+('s22','E','Er kennt deinen Spitznamen.',None,.15),
+('s23','E','Das heißt, dein echter Bruder hat ihm davon erzählt.',None,.3),
+('s24','E','Zeigst du Mama den Ausweis? Oder suchst du zuerst deinen echten Bruder?',None,.35),
+('q1','-',3.0,None,0)]
+SFX2['bruder']=[('s1',-.05,'tuer'),('s1',1.2,'step'),('s1',1.7,'step'),('s2',-.08,'whoosh'),('s3',-.08,'whoosh'),('s4',-.1,'boom'),('s4',.15,'knarz'),('s5',-.08,'whoosh'),('s6',-.08,'hit2'),('s7',-.05,'riser2'),('s7',('e',-.4),'hit'),('s8',-.1,'boom'),('s9',-.08,'whoosh'),('s10',-.08,'whoosh'),('s11',-.05,'heart'),('s11',1.0,'heart'),('s12',.5,'hit'),('s13',-.1,'boom'),('s14',-.1,'wind'),('s14',1.7,'knarz'),('s15',-.05,'heart'),('s15',1.2,'heart'),('s15',2.4,'heart'),('s16',-.1,'whoosh'),('s17',1.9,'whoosh'),('s17',('e',-.5),'hit'),('s18',-.1,'water'),('s18',1.4,'ratsch'),('s19',.1,'wisch'),('s19',('e',-.5),'hit'),('s20',.2,'wisch'),('s20',('e',-.7),'hit'),('s21',('e',-.3),'click'),('b3',-.25,'tuer'),('b3',-.1,'boom'),('s22',-.05,'heart'),('s23',-.08,'riser'),('s24',-.05,'hit2'),('s24',1.7,'hit2'),('q1',.05,'boom')]
+def unheil(P,n):                                     # eigene Musik: tiefer Dauerton in e-Moll/H, langsamer Puls, reibende hohe Streicher, wird bei jedem Anzeichen dichter; Stille vor den Schrecken
+    r_=np.random.default_rng(9);mu=np.zeros(n);T=n/SR;tt=np.arange(n)/SR;stufe=[P['s4']['s'],P['s7']['e'],P['s12']['e'],P['s17']['e'],P['s19']['e'],P['s20']['e']]
+    dr=sum(a*np.sin(2*np.pi*f*tt+1.3*np.sin(2*np.pi*.11*tt+i)) for i,(f,a) in enumerate(((41.2,.5),(61.7,.36),(82.6,.24),(123.6,.13),(164.8,.06),(174.6,.05))))*(.8+.2*np.sin(2*np.pi*.17*tt));mu+=dr*.16
+    rau=np.convolve(r_.normal(size=n),np.ones(90)/90,'same')*(.5+.5*np.sin(2*np.pi*.09*tt));mu+=rau*.30
+    b=60/62;t=.0;k=0
+    while t<T-.5:
+        st=sum(t>=x for x in stufe);x=t_(.7);still=any(P[a]['s']-.55<t<P[a]['s']-.02 for a in('s4','s11','b3')) or P['s21']['s']<t<P['b3']['s']-.05
+        if not still:
+            add(mu,np.sin(2*np.pi*(38*x+3.2*(1-np.exp(-22*x))))*np.exp(-6*x),t,.30+.03*st)
+            if st>=2: add(mu,np.sin(2*np.pi*(38*x+2.4*(1-np.exp(-22*x))))*np.exp(-8*x),t+.24,.2)
+            for q in range(2 if st>=1 else 1): add(mu,noise(.03)*np.exp(-130*t_(.03)),t+q*b/2,.05+.012*st)
+            if k%4==0:
+                f=(493.9,523.3,466.2,587.3)[(k//4)%4]*(2 if st>=4 else 1);d=4*b;y=t_(d);h_=sum(np.sin(2*np.pi*f*c*y+.5*np.sin(2*np.pi*5.2*y+c*9)*(y/d)) for c in(1,1.0595,.996,1.5))*np.sin(np.pi*y/d)**1.4;add(mu,h_,t,.009+.0035*st)
+            if k%8==4: z=t_(3.2);add(mu,(np.sin(2*np.pi*659.3*z)+.5*np.sin(2*np.pi*659.3*2.76*z)*np.exp(-6*z))*np.exp(-1.6*z),t,.045);add(mu,np.sin(2*np.pi*698.5*z)*np.exp(-1.7*z),t+b,.035)
+        t+=b;k+=1
+    for x in stufe:
+        i=int(x*SR);z=t_(2.4);y=(np.sin(2*np.pi*(55*z-6*z*z))+.4*np.convolve(r_.normal(size=len(z)),np.ones(40)/40,'same')*3)*np.exp(-2.1*z);add(mu,y,x,.30)
+    L=int(1.8*SR);ir=r_.normal(size=L)*np.exp(-3.4*np.arange(L)/SR);ir=np.convolve(ir,np.ones(16)/16,'same');ir/=np.sqrt((ir**2).sum());m=1<<int(np.ceil(np.log2(n+L)));mu=mu*.85+np.fft.irfft(np.fft.rfft(mu,m)*np.fft.rfft(ir,m),m)[:n]*.3
+    lu=np.ones(n)
+    for a,x0,x1 in(('s4',-.5,-.05),('s11',-.35,.0),('b3',-.6,-.12)): lu*=1-.93*np.clip(np.minimum((tt-P[a]['s']-x0)*14,(P[a]['s']+x1-tt)*30),0,1)
+    import os
+    return mu*lu*np.clip((T-tt)/1.2,0,1)*(0 if os.environ.get('OHNE') else 1)
+
 _src=open('audio2.py').read(); _b=_src[_src.index('def build2'):_src.rindex('for e in sys.argv')].replace("P['p7']['s']","P[KIPP[ep]]['s']").replace("P[id]['s']+o,.36)","(P[id]['s']+o if not isinstance(o,tuple) else P[id]['e']+o[1]),.36)")
-_b=_b.replace("    duck=1-","    if ep=='bus': mu=stimmung(P,n)\n    if ep=='karten2': mu=finale(P,n)\n    if ep=='fenster': mu=nachts(P,n)\n    if ep=='fahr': mu=flott(P,n)\n    if ep=='anne': mu=hibbel(P,n)\n    if ep=='rad': mu=abfahrt(P,n)\n    if ep=='mathe': mu=streicher(P,n)\n    if ep=='bad': mu=jagd(P,n)\n    if ep=='reise': mu=fahrt(P,n)\n    if ep=='augen': mu=disco(P,n)\n    if ep=='faehre': mu=nebel(P,n)\n    if ep=='laterne': mu=grusel(P,n)\n    if ep=='show': mu=elektro(P,n)\n    if ep=='bus2': mu=stimmung2(P,n)\n    if ep in ('oma','shem'): mu=huepf(P,n)\n    duck=1-");exec(_b)
+_b=_b.replace("    duck=1-","    if ep=='bus': mu=stimmung(P,n)\n    if ep=='karten2': mu=finale(P,n)\n    if ep=='fenster': mu=nachts(P,n)\n    if ep=='fahr': mu=flott(P,n)\n    if ep=='anne': mu=hibbel(P,n)\n    if ep=='rad': mu=abfahrt(P,n)\n    if ep=='mathe': mu=streicher(P,n)\n    if ep=='papa': mu=abschied(P,n)\n    if ep=='bruder': mu=unheil(P,n)\n    if ep=='bad': mu=jagd(P,n)\n    if ep=='reise': mu=fahrt(P,n)\n    if ep=='augen': mu=disco(P,n)\n    if ep=='faehre': mu=nebel(P,n)\n    if ep=='laterne': mu=grusel(P,n)\n    if ep=='show': mu=elektro(P,n)\n    if ep=='bus2': mu=stimmung2(P,n)\n    if ep in ('oma','shem'): mu=huepf(P,n)\n    duck=1-");exec(_b)
 for e in _a or ['schule']: FOLGE=e; build2(e)

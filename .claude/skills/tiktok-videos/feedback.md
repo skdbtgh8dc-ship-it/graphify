@@ -3,6 +3,7 @@ Neueste Einträge oben. Jede „Dauerregel“ gilt für alle künftigen Videos.
 
 | Datum | Feedback | Dauerregel | Nische |
 |---|---|---|---|
+| 2026-12-29 | Link @uberlebenskunstler1 (falscher Bruder), ohne eigene Worte | Kommt nur ein Link, das Video in der Knete-Qualität des Kanals nachbauen: gleicher Ablauf, eigener Text, eigene Musik, ernst bleiben. Fassung `engine/js/bruder.js`. Rückmeldung steht aus | Horror |
 | 2026-12-29 | „er soll Memo heißen“, „ich brauche schneller das Video“ | Die Lieblingsfigur (schwarze Haare, Goldkette, Zigarette am Ohr, rote Augen) heißt Memo. Videos immer mit `RW=720` rendern (Standard in `runs.sh`): 3D kleiner, Schrift scharf, etwa ein Drittel schneller | alle |
 | 2026-12-29 | „Der Autofahrer soll ganz normal sein … Timo, der mit dem E-Scooter fährt, soll rote Augen, schwarze Haare, eine Goldkette, eine Zigarette am Ohr haben“ | In der Fahrprüfung trägt Timo den Look, Paul bleibt blond und normal. Wenn „er“ mehrere Figuren meinen kann, kurz sagen, welche geändert wird. Untertitel nie über den Augen | Knete-Komik |
 | 2026-12-29 | Datei „ElevenLabs … Adam“: „Ich möchte, dass du jetzt die Stimme benutzt … bei den KI-Videos“ | Wunschstimme für alle neuen Videos: Adam von ElevenLabs. Nur über den eigenen ElevenLabs-Zugang des Nutzers, nicht nachbauen. Zugang ist noch nicht eingerichtet; bis dahin alte Stimmen und das offen dazusagen | alle |
