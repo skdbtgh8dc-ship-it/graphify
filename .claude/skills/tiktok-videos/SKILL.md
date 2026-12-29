@@ -45,6 +45,7 @@ description: Erstellt und verbessert deutsche animierte TikTok-Videos (9:16) in 
 | 3D-Komik | `js/bundle.js` (aus `main.js`, `world.js`) | `einkauf`, `grill`, `klasse` |
 | POV-Schule | `js/schule_b.js`, `js/schule2_b.js`, Ton `audio3.py`, Ausgabe `runs.sh <folge> <name>` | `schule`, `schule2` (Teil 2: Mehmet sagt seinen Namen, der Lehrer heißt selbst Mehmet und flieht durchs Fenster), `schule3` (Finale: Schulhof und Schuppen, die Männer sind von der Stadtbücherei) |
 | Gruselsage | `js/grusel.js` | `aufhocker` |
+| POV-Laden (neuester Look) | `js/karten_b.js`, Ton `audio3.py karten`, Schrift `js/schrift.css`, Ausgabe `runs.sh karten <name>` | `karten` (Teil 1: Can zieht 10.000 € und teilt nicht, in seiner leeren Packung steckt die Diamantkarte) |
 | POV-Story | `js/pov_b.js` (aus `pov.js`, `world.js`) | `pfand` |
 
 **Achtung:** Die Sprachausgabe fällt bei jedem Lauf minimal anders aus. Nach neuem Ton immer das ganze Video neu rendern und `pack.py` erneut ausführen, sonst passen Mund und Untertitel nicht. Reine Bildänderungen brauchen keinen neuen Ton.

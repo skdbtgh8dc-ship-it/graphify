@@ -101,3 +101,4 @@ export function stage(canvas,W,H){const r=new THREE.WebGLRenderer({canvas,antial
  const hemi=new THREE.HemisphereLight('#dcecff','#b9a68c',1.0);sc.add(hemi);const sun=new THREE.DirectionalLight('#fff1d8',2.6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:50});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;sun.shadow.radius=4;sc.add(sun,sun.target);
  const L=[0,1].map(()=>{const p=new THREE.PointLight('#fff',0,14,1.4);sc.add(p);return p});
  const cam=new THREE.PerspectiveCamera(45,W/H,.05,120);return{r,sc,hemi,sun,L,cam}}
+export {bone,ik};

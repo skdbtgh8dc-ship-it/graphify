@@ -37,3 +37,13 @@ Gemessen an drei Beispielvideos (je 576×1024, 30 fps, ohne TikTok-Abspann).
 - **Kniff:** Der Witz vom Anfang (falscher Name) ist in Wahrheit Schutz. Eine Regel, die Angst macht: „Wer aufgerufen wird, kommt nie wieder. Und wer den Gong hört, vergisst ihn.“
 - **Schluss:** Frage mit zwei Antworten, bei denen BEIDE etwas kosten, die Folge steht unter jedem Knopf. Dazu ein gezeigtes Kommentarfeld, in das getippt wird
 - Eigene Geschichten schreiben, Handlung und Figuren nicht kopieren
+
+## Referenz per Link: @clipsmitdrip.de, bester Freund kauft dir ein Los (Video, Untertitel und Ton ausgewertet)
+- 83,8 s, 30 fps, −14,9 LUFS, 678.000 Aufrufe, 32.900 Likes, 3.187 gespeichert (Stand 2026-12-29)
+- **Muster:** klare Abmachung mit Handschlag (0–8 s) → stille Spannung in drei Schritten (8–13 s) → Freund gewinnt und bricht die Abmachung (13–31 s) → dritte Person als Gewissen, „Halt dich da raus!“ → du bekommst etwas viel Größeres (41–66 s) → Freund will die Abmachung zurück → du wiederholst seinen Satz („Hä? Wie, für jeden?“) → beide haben gute Gründe → „WAS WÜRDEST DU TUN?“
+- **Kniff:** ein echtes moralisches Dilemma spaltet die Kommentare. Unter jedem Knopf steht die Folge
+- **Bild:** 3D-Comic mit dünner Kontur, kräftige Farben, Vignette, Weitwinkel. Ein Raum, vollgestopft mit Details (Regale, Preisschilder, Plakate). Große runde Augen, auffällige Haare, Hände mit fünf Fingern; eigene Ärmel fast immer im Bild
+- **Kamera:** keine harten Schnitte, schnelle Kopfdrehungen mit Bewegungsunschärfe zwischen Freund, Theke und Verkäufer, dazu langsames Heranfahren
+- **Untertitel:** Montserrat fett mit dicker schwarzer Kontur, eine Farbe pro Person (Freund gelb, Ich weiß, dritte Person lachsrot), Ausrufe in GROSSBUCHSTABEN, kein Wort hervorgehoben. „TEIL 1“ klein oben in der Mitte
+- **Start:** mitten in der Handlung, kein Vorspann
+- Eigene Geschichten schreiben, Handlung und Figuren nicht kopieren

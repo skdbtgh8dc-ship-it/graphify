@@ -3,7 +3,7 @@ import sys,re,st
 _a=sys.argv[1:]
 src=open('audio2.py').read().replace("for e in sys.argv[1:] or EP2: build2(e)","").replace("src=open('audio.py').read()","src=re.sub(r\"(?m)^(from piper|T=\\{).*$\",'',open('audio.py').read())").replace("P['p7']['s']","P[KIPP[ep]]['s']")
 import re; exec(src)
-KIPP={'pfand':'p7','schule':'s10b','schule2':'t10','schule3':'u8'}
+KIPP={'pfand':'p7','schule':'s10b','schule2':'t10','schule3':'u8','karten':'q1'}
 # Rolle: (sid, Tonhöhe, Tempo, Lautstärke)
 W3={'schule':{'D':(8,1.24,.93,1.05),'A':(7,1.62,1.0,1),'L':(5,1.7,.95,1.05),'I':(3,1.24,1.0,1),'T':(9,1,.94,1.05),'X':(6,.9,.93,1.1)}}
 _t=None; FOLGE='schule'
@@ -14,7 +14,7 @@ def sprich(txt,sid,sp):                                    # Sätze werden gemer
         _t=_t or st.lade(); x,sr=st.sprich(_t,txt,sid,sp,14); np.savez(f,x=x,sr=sr)
     d=np.load(f); return d['x'],int(d['sr'])
 def say(who,txt):
-    if who=='C':                                           # alle Kinder im Chor
+    if who=='C' and 'C' not in W3[FOLGE]:                                           # alle Kinder im Chor
         xs=[say(k,txt) for k in 'AID']; n=int(np.median([len(x) for x in xs])); return np.tanh(sum(np.interp(np.linspace(0,len(x)-1,n),np.arange(len(x)),x) for x in xs)*.55)
     sid,p,sp,g=W3[FOLGE][who]; x,sr=sprich(txt,sid,sp/p); x=np.asarray(x,float); r=sr*p/SR
     x=np.interp(np.arange(0,len(x)-1,r),np.arange(len(x)),x); e=np.convolve(np.abs(x),np.ones(400)/400,'same'); i=np.where(e>.012)[0]; x=x[max(0,i[0]-300):i[-1]+900]
@@ -112,6 +112,44 @@ EP2['schule3']=[
 ('u25','X','Für dich haben wir auch einen Brief.',None,2.6),
 ('q1','-',6.0,None,0),('q2','-',4.0,None,0)]
 SFX2['schule3']=[('u1',('e',.0),'whoosh'),('u1',('e',.55),'thud')]+[('u1',('e',.8+i*.3),'step') for i in range(9)]+[('u3',-.3,'whoosh'),('u3',('e',.3),'pop'),('u4',-.3,'whoosh')]+[('u4',('e',.1+i*.42),'step') for i in range(4)]+[('u5',('e',.5),'tuer'),('u6',('e',.3),'step'),('u6',('e',.7),'step'),('u6',('e',1.2),'thud'),('u8',-.4,'whoosh'),('u9',('e',.1),'hit'),('u10',-.3,'whoosh'),('u11',.15,'knock'),('u11',.75,'heart'),('u12',('e',.4),'tuer'),('u12',('e',.9),'hit'),('u13',('e',.1),'heart'),('u14',-.35,'whoosh'),('u14',('e',.15),'riser'),('u15',('e',.1),'tada'),('u16',('e',.05),'ding'),('u17',('e',.05),'err'),('u18',-.3,'whoosh'),('u19',('e',.1),'boing'),('u20',-.3,'whoosh'),('u20',('e',.02),'ding'),('u21',('e',.05),'err'),('u22',-.2,'whoosh'),('u23',('e',.05),'tada'),('u24',-.3,'whoosh'),('u25',('e',.2),'print'),('u25',('e',1.2),'hit'),('q1',0,'hit'),('q1',.5,'pop'),('q1',1.0,'pop'),('q2',0,'whoosh'),('q2',1.2,'pop')]
+W3['karten']={'D':(8,1.1,1.08,1),'C':(7,1.22,1.08,1.05),'K':(3,1,1.02,1.05)}
+EP2['karten']=[
+('v1','D','Zwei Packungen, bitte!',None,.25),
+('v2','C','Bruder, ich habe kein Geld dabei.',None,.15),
+('v3','D','Egal, ich zahle. Aber wir machen halbe-halbe!',None,.15),
+('v4','C','Okay, Bruder. Abgemacht!',None,1.3),
+('r1','-',2.6,None,0),
+('v5','D','Ach, Mann. Das sind nur zwei Euro.','Ach, Mann. Das sind nur 2 Euro.',.2),
+('v6','C','Haha! Jetzt bin ich dran!',None,.2),
+('r2','-',4.6,None,0),
+('v7','C','Oh mein Gott! Zehntausend Euro!','Oh mein Gott! 10.000 EURO!',.2),
+('v8','D','Ja, Mann! Fünftausend für jeden!','JAAA, MANN! 5.000 für jeden!',.35),
+('v9','C','Hä? Wieso für jeden?',None,.2),
+('v10','D','Wir haben doch gerade eingeschlagen!',None,.2),
+('v11','C','Ja, aber gezogen habe ich sie. Nicht du!',None,.2),
+('v12','K','Das ist jetzt aber ganz schön frech.',None,.2),
+('v13','C','Halt dich da raus!',None,.25),
+('v14','C','Hier! Die leere Packung kannst du behalten.',None,.8),
+('v15','D','Echt? Die gehört jetzt mir?',None,.2),
+('v16','C','Ja, von mir aus! Viel Spaß mit dem Müll!',None,.6),
+('v17','D','Warte mal! Da ist noch eine Karte drin.',None,.2),
+('r3','-',4.4,None,0),
+('v18','K','Das ist die Diamantkarte! Eine Million Euro!','Das ist die Diamantkarte! EINE MILLION EURO!',.2),
+('v19','D','Ich bin Millionär!','ICH BIN MILLIONÄR!',.35),
+('v20','C','Ja, Bruder! Wir sind reich! Halbe-halbe!','JAAA! Bruder, wir sind reich! Halbe-halbe!',.4),
+('v21','D','Was? Halbe-halbe?',None,.2),
+('v22','C','Das war doch meine Packung!',None,.2),
+('v23','K','Aber du hast sie ihm geschenkt. Ich habe es gehört.',None,.2),
+('v24','C','Bruder! Wir haben doch eingeschlagen!',None,.7),
+('q1','-',5.5,None,0)]
+SFX2['karten']=[('v1',.1,'pop'),('v2',-.2,'whoosh'),('v4',('e',.35),'klatsch'),('r1',0,'whoosh'),('r1',.45,'ratsch'),('r1',1.35,'pop'),('r1',2.3,'err'),('v6',-.15,'whoosh'),('r2',-.05,'whoosh'),('r2',.4,'ratsch'),('r2',1.35,'pop'),('r2',2.2,'pop'),('r2',2.5,'roll'),('r2',3.9,'glanz'),('v8',-.25,'whoosh'),('v9',-.1,'boing'),('v12',-.2,'whoosh'),('v13',-.2,'whoosh'),('v14',('e',.05),'whoosh'),('v14',('e',.45),'thud'),('v16',-.2,'whoosh'),('v17',-.35,'whoosh'),('r3',.0,'roll'),('r3',1.1,'roll'),('r3',2.2,'roll'),('r3',3.3,'hit'),('r3',3.35,'glanz'),('v18',-.2,'whoosh'),('v19',-.2,'tada'),('v20',-.2,'whoosh'),('v21',-.05,'boing'),('v23',-.2,'whoosh'),('v24',-.2,'whoosh'),('q1',0,'hit'),('q1',.45,'pop'),('q1',.9,'pop')]
+_S3=S
+def S(n):
+    if n=='ratsch': t=t_(.4); x=noise(.4); return (x-lp(x,6))*(1+.6*np.sign(np.sin(2*np.pi*(40+60*t)*t)))*np.sin(np.pi*t/.4)**.6*.55
+    if n=='klatsch': t=t_(.18); return lp(noise(.18),3)*np.exp(-38*t)*2.2
+    if n=='glanz': return sum(np.pad(pluck(f,.9,5),(int(i*.06*SR),int((6-i)*.06*SR))) for i,f in enumerate((1046,1318,1568,2093,2637,3136)))*.4
+    if n=='roll': t=t_(1.1); return lp(noise(1.1),4)*(.5+.5*np.sign(np.sin(2*np.pi*22*t)))*np.minimum(1,t*2)*.5
+    return _S3(n)
 _src=open('audio2.py').read(); _b=_src[_src.index('def build2'):_src.rindex('for e in sys.argv')].replace("P['p7']['s']","P[KIPP[ep]]['s']").replace("P[id]['s']+o,.36)","(P[id]['s']+o if not isinstance(o,tuple) else P[id]['e']+o[1]),.36)")
 exec(_b)
 for e in _a or ['schule']: FOLGE=e; build2(e)

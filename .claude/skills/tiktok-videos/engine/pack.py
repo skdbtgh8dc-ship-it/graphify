@@ -1,5 +1,5 @@
 import json,os,shutil,subprocess
-T={'schule3':('Mein Lehrer nennt mich Ali Teil 3','js/schule3_b.js'),'schule2':('Mein Lehrer nennt mich Ali Teil 2','js/schule2_b.js'),'schule':('Mein Lehrer nennt mich Ali','js/schule_b.js'),'klasse':('Ist doch alles das Gleiche','js/bundle.js'),'einkauf':('17 Tüten auf einmal','js/bundle.js'),'grill':('Der Grillmeister','js/bundle.js'),'aufhocker':('Der Aufhocker','js/grusel.js'),'pfand':('Der Pfandautomat Teil 1','js/pov_b.js')}
+T={'karten':('Die Diamantkarte Teil 1','js/karten_b.js'),'schule3':('Mein Lehrer nennt mich Ali Teil 3','js/schule3_b.js'),'schule2':('Mein Lehrer nennt mich Ali Teil 2','js/schule2_b.js'),'schule':('Mein Lehrer nennt mich Ali','js/schule_b.js'),'klasse':('Ist doch alles das Gleiche','js/bundle.js'),'einkauf':('17 Tüten auf einmal','js/bundle.js'),'grill':('Der Grillmeister','js/bundle.js'),'aufhocker':('Der Aufhocker','js/grusel.js'),'pfand':('Der Pfandautomat Teil 1','js/pov_b.js')}
 import sys
 for e,(t,js) in [(k,v) for k,v in T.items() if k in (sys.argv[1:] or T)]:
     d=f'projekte/{e}'; os.makedirs(d+'/assets',exist_ok=True)
