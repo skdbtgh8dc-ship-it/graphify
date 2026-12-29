@@ -1,6 +1,7 @@
 import json,os,shutil,subprocess
-T={'klasse':('Ist doch alles das Gleiche','js/bundle.js'),'einkauf':('17 Tüten auf einmal','js/bundle.js'),'grill':('Der Grillmeister','js/bundle.js'),'aufhocker':('Der Aufhocker','js/grusel.js'),'pfand':('Der Pfandautomat Teil 1','js/pov_b.js')}
-for e,(t,js) in T.items():
+T={'schule':('Mein Lehrer nennt mich Ali','js/schule_b.js'),'klasse':('Ist doch alles das Gleiche','js/bundle.js'),'einkauf':('17 Tüten auf einmal','js/bundle.js'),'grill':('Der Grillmeister','js/bundle.js'),'aufhocker':('Der Aufhocker','js/grusel.js'),'pfand':('Der Pfandautomat Teil 1','js/pov_b.js')}
+import sys
+for e,(t,js) in [(k,v) for k,v in T.items() if k in (sys.argv[1:] or T)]:
     d=f'projekte/{e}'; os.makedirs(d+'/assets',exist_ok=True)
     subprocess.run(['ffmpeg','-v','error','-y','-i',f'out/{e}.wav','-af','loudnorm=I=-14:TP=-1.2:LRA=9','-ar','48000','-b:a','192k',f'{d}/assets/ton.m4a'],check=True)
     shutil.copy(js,d+'/assets/szene.js'); tl=json.load(open(f'out/{e}.json')); D=tl['frames']/30
