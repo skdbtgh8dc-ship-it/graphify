@@ -1,0 +1,4 @@
+def mann(s):
+    i=s.index("const hH=(K,geo,m)");j=s.index("M_.scale.setScalar",i)
+    return s[:i]+'''const hH=(K,geo,m)=>{const c=mat('#3b4048');schale(geo,(x,y,z)=>y>.05-Math.max(0,.05-z)*1.2&&z<.06,.006,m,K);mesh(new THREE.SphereGeometry(.166,48,24,0,PI*2,0,PI*.5),c,[0,.075,-.008],K,[-.08,0,0]).scale.set(.95,.86,1.05);const t=cyl(.158,.158,.03,c,[0,.082,-.006],K,[-.08,0,0]);t.scale.z=1.08;const sch=cyl(.12,.12,.011,mat('#2a2e35'),[0,.092,.135],K,[.12,0,0]);sch.scale.set(1.05,1,1.05);sph(.014,c,[0,.218,-.015],K,[1,.5,1]);schale(geo,(x,y,z)=>z>-.02&&y<.01,(x,y,z)=>cl(.4*Math.min(-.055+.6*Math.max(0,Math.abs(x)-.085)-y,.022*(Math.hypot(x/.034,(y+.084)/.02)-1)),-.004,.002),mat('#7a6252'),K)};
+const M_=figur({skin:'#d2a688',wange:'#bd8a6c',shirt:'#5c6440',shirt2:'#454c30',zip:'#a8a07a',pants:'#2b2d36',hair:'#5a4636',brow:'#4a382c',lippe:'#a06355',iris:'#6b7f8f',haar:hH,k:{kiefer:.16,nb:1.2,nl:.95,stirn:.01,breit:1.05},bw:1.14});'''+s[j:]

@@ -65,3 +65,19 @@ Gemessen an drei Beispielvideos (je 576×1024, 30 fps, ohne TikTok-Abspann).
 - **Text:** breite fette Schrift, weiß mit gelben Schlüsselwörtern, 1–3 Wörter, dazu große schräge gelbe Comic-Wörter (Zahlen und Geräusche)
 - **Ton:** schnelle Erzählerstimme, fröhlich-freche Zupfmusik (rund 101 Schläge je Minute), Musikstopp vor den Pointen
 - Drogen bei Kinderfiguren nicht übernehmen: harmloses Geheimnis nehmen (bei uns die Hochzeitstorte). Eigene Geschichte, Figuren und Musik
+
+## Referenz per Link: @einfach.animiert, Patient Zero / Regenmann (72 s)
+- **Muster:** Warnung auf allen Handys → Durchsage → Licht aus → Figur draußen → Durchsage nennt DEINEN Namen → Helfer mit Geheimnis → Zwickmühle mit zwei Knöpfen
+- **Bild:** POV im Klassenzimmer, Comic mit Kontur, nach dem Stromausfall blauviolett mit einer warmen Lichtquelle
+- **Text:** eine Farbe pro Sprecher, Durchsagen kursiv
+
+## Referenz per Link: @nachtfluestern2, Millionenshow (62 s)
+- **Muster:** „Heute bin ich bei …“, eine absurde Steigerung pro Satz, fast jede Sekunde ein neues Bild, großes schräges Schild als zweiter Witz, Schluss noch größer als erwartet
+- **Bild:** Knete-Look ohne Konturen, knallige Bühne, viel Publikum
+- **Ton:** schnelle Erzählerstimme, treibende elektronische Musik
+
+## Referenz per Link: @obst.telenovela, POV Bademeister (143 s)
+- **Muster:** Alle sollen raus, aber eine unbekannte Nummer schreibt „Bleib im Wasser“ → Regeln nacheinander als Nachricht oben im Bild → Ortswechsel (Wasser, unter Wasser, Brücke, Turm, Rutsche) → beide Seiten wirken verdächtig → Frage an die Zuschauer
+- **Kniff:** jede Regel klingt hilfreich und macht die Lage schlimmer
+- **Bild:** heller Sommertag gegen bedrohliche Handlung, Wasserlinie dicht an der Kamera, Handy in der Schutzhülle in der eigenen Hand
+- In allen drei Fällen eigene Geschichte, Figuren und Musik gemacht

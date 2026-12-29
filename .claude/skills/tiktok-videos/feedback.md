@@ -3,6 +3,8 @@ Neueste Einträge oben. Jede „Dauerregel“ gilt für alle künftigen Videos.
 
 | Datum | Feedback | Dauerregel | Nische |
 |---|---|---|---|
+| 2026-12-29 | Link @obst.telenovela (Schwimmbad): „Danach machst du auch das 1:1 gleich“ | Regel-Thriller: unbekannte Nummer schickt nummerierte Regeln, jede Regel führt weiter in die Falle, Wendung am Schluss („Das ist deine eigene Nummer“). Figuren auch im Schwimmbad in T-Shirt und Hose. Fassung `engine/js/bad.js` (erzeugt von `mk_bad.py`) | POV-Thriller |
+| 2026-12-29 | Links @einfach.animiert und @nachtfluestern2: „1 zu 1 gleich. Das weiße Zeug soll Shem heißen“ | „Shem“ ist das feste Wort des Kanals für das weiße Pulver (beschriftete Tüte, Laufwitz). Nur erwachsene Figuren und nur als Quatsch zeigen, Kinder konsumieren nichts. Fassungen: `engine/js/show.js` (Horst), `engine/js/laterne.js` | alle |
 | 2026-12-29 | „Mach danach Teil 2 vom Nachtbus“ | Fortsetzungen nehmen Sätze und Gegenstände aus Teil 1 wieder auf (Pizza-Code, „Nicht umdrehen“, Licht, Foto). Eigene Prüfung: Bösewichte ohne Merkmale religiöser oder ethnischer Gruppen gestalten | Thriller |
 | 2026-12-29 | „Die Torte ist falsch, statt der Torte Mehl in ein Päckchen, das durchsichtig ist, und die zwei Kinder sollen es Shem Shem nennen“ | Den geheimen Gegenstand der Vorlage sichtbar ähnlich halten (durchsichtiges Päckchen, Spitzname), Auflösung harmlos: Es ist Omas Mehl. Kinderfiguren konsumieren nichts. Fassung: `engine/js/shem.js`, Ton `audio3.py shem` | Knete-Komik |
 | 2026-12-29 | „mache mir mal ein Profilbild für TikTok und einen passenden Namen“ | Vorschlag geschickt: KnetKopfKino (@knetkopfkino), Junge mit 3D-Brille und Popcorn im Knete-Look (`engine/js/profil.js`). Rückmeldung des Nutzers steht aus | Kanal |

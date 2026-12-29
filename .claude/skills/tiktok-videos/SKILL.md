@@ -47,8 +47,13 @@ description: Erstellt und verbessert deutsche animierte TikTok-Videos (9:16) in 
 | Gruselsage | `js/grusel.js` | `aufhocker` |
 | Nacht-Thriller | `js/bus_b.js`, Ton `audio3.py bus` (eigene dunkle Musik `stimmung()`), Kontrolle `schnitte.js` (ein Bild je Schnitt), Ausgabe `runs.sh bus <name>` | `bus` (Teil 1: Notruf als Pizza-Bestellung, der Busfahrer wirkt verdächtig und ist der Beschützer), `bus2` (Teil 2: Pizza-Code an der Sprechanlage, Lena im Rückspiegel; `js/bus2.js`, Musik `stimmung2()`) |
 | Knete-Komik | `js/oma_b.js` (Bausteine in `js/knete.js`), Ton `audio3.py oma` (eigene Musik `huepf()`), Kontrolle `schnitte.js`, Ausgabe `runs.sh oma <name>` | `shem` (gültige Fassung von Teil 1: Mehlpäckchen „Shem Shem“), `oma` (alte Fassung mit Torte) |
+| Knete-Quizshow | `js/show_b.js`, Ton `audio3.py show` (Musik `elektro()`) | `show` (Horst auf Shem gewinnt die Quizshow, kauft den Sender) |
+| Klassenzimmer-Thriller | `js/laterne_b.js`, Ton `audio3.py laterne` (Musik `grusel()`, Rolle X = Lautsprecher, Z = rückwärts gesprochen) | `laterne` (Teil 1: Der Laternenmann, Ende: mit Novak gehen oder in der Klasse bleiben) |
+| Schwimmbad-Thriller | `js/bad_b.js`, Ton `audio3.py bad` (Musik `jagd()`) | `bad` (Teil 1: Die sechs Regeln, Ende: Handy oder Bademeister vertrauen) |
 | Profilbild | `node profil_bild.js <ziel.png> 40` mit `js/profil_b.js` | KnetKopfKino |
 | POV-Laden (neuester Look) | `js/karten_b.js`, Ton `audio3.py karten`, Schrift `js/schrift.css`, Ausgabe `runs.sh karten <name>` | `karten` (Teil 1: Can zieht 10.000 € und teilt nicht, in seiner leeren Packung steckt die Diamantkarte) |
 | POV-Story | `js/pov_b.js` (aus `pov.js`, `world.js`) | `pfand` |
 
 **Achtung:** Die Sprachausgabe fällt bei jedem Lauf minimal anders aus. Nach neuem Ton immer das ganze Video neu rendern und `pack.py` erneut ausführen, sonst passen Mund und Untertitel nicht. Reine Bildänderungen brauchen keinen neuen Ton.
+
+Fertige Datei immer mit `bash engine/endcheck.sh <mp4> <name>` prüfen (Bildzahl, Lautstärke, Bilderbogen) und den Bilderbogen ansehen, bevor sie verschickt wird. Die Dateien `js/show.js`, `js/laterne.js` und `js/bad.js` lassen sich direkt bearbeiten; `mk_*.py` zeigt, wie sie aus älteren Folgen entstanden sind.

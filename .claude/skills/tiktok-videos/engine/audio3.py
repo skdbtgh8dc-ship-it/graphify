@@ -3,7 +3,7 @@ import sys,re,st
 _a=sys.argv[1:]
 src=open('audio2.py').read().replace("for e in sys.argv[1:] or EP2: build2(e)","").replace("src=open('audio.py').read()","src=re.sub(r\"(?m)^(from piper|T=\\{).*$\",'',open('audio.py').read())").replace("P['p7']['s']","P[KIPP[ep]]['s']")
 import re; exec(src)
-KIPP={'pfand':'p7','schule':'s10b','schule2':'t10','schule3':'u8','karten':'q1','bus':'b1','oma':'o1','bus2':'n1','shem':'o1'}
+KIPP={'pfand':'p7','schule':'s10b','schule2':'t10','schule3':'u8','karten':'q1','bus':'b1','oma':'o1','bus2':'n1','shem':'o1','show':'h1','laterne':'l1','bad':'b1'}
 # Rolle: (sid, Tonhöhe, Tempo, Lautstärke)
 W3={'schule':{'D':(8,1.24,.93,1.05),'A':(7,1.62,1.0,1),'L':(5,1.7,.95,1.05),'I':(3,1.24,1.0,1),'T':(9,1,.94,1.05),'X':(6,.9,.93,1.1)}}
 _t=None; FOLGE='schule'
@@ -342,6 +342,167 @@ W3['shem']=W3['oma']
 _neu={'o1':('Ich und Memo haben heimlich Schem Schem.','Ich und Memo haben heimlich Shem Shem.'),'o2':('Das ganze Päckchen. Und sein Papa ist Polizist.',None),'o5':('Schnell! Das Schem Schem in das Polizeiauto. Klappe zu!','Schnell! Das Shem Shem in das Polizeiauto. Klappe zu!'),'o11':('Aber ich denke nur an das Schem Schem.','Aber ich denke nur an das Shem Shem.'),'o13':('Warum ist der Kleine so weiß im Gesicht?',None),'o28':('Da ist ja mein Mehl!',None),'o29':('Oma macht daraus neue Knödel. Für die ganze Wache.',None),'o33':('Liebe. Und ganz viel Mehl.',None),'o34':('Oma, das heißt Schem Schem!','Oma, das heißt Shem Shem!'),'o35':('Das Wort habt ihr doch von mir.',None)}
 EP2['shem']=[(i,w,*_neu.get(i,(a,b)),p) for i,w,a,b,p in EP2['oma']]
 SFX2['shem']=[x for x in SFX2['oma'] if not (x[0]=='o1' and x[2]=='mampf')]+[('o1',.45,'plopp'),('o1',1.2,'plopp')]
+W3['show']={'E':(8,1.04,1.2,1.08),'H':(5,1.0,1.18,1.12),'M':(9,1.04,1.14,1.05),'O':(1,1.08,1.0,1.2),'F':(6,.95,1.08,1.08)}
+EP2['show']=[
+('h1','E','Du bist komplett auf Schem und platzt live in die größte Quizshow.','Du bist komplett auf Shem und platzt live in die größte Quizshow.',.04),
+('h2','E','Du schiebst den Kandidaten vom Stuhl und brüllst:',None,.02),
+('h3','H','Weg da! Jetzt spielt Horst!',None,.08),
+('h4','E','Der Moderator liest die erste Frage vor.',None,.03),
+('h5','M','Welches Tier macht ...',None,.0),
+('h6','H','Die Kuh!',None,.1),
+('h7','E','Richtig! Bei Frage zwei bist du fertig, da sucht er noch die Karte.','Richtig! Bei Frage 2 bist du fertig, da sucht er noch die Karte.',.04),
+('h8','E','Frage drei, richtig. Frage vier, richtig. Frage fünf löst du im Handstand.','Frage 3, richtig. Frage 4, richtig. Frage 5 löst du im Handstand.',.04),
+('h9','E','Das Publikum vergisst zu atmen.',None,.06),
+('h10','M','Möchten Sie jemanden anrufen?',None,.05),
+('h11','H','Ja! Und zwar mich!',None,.03),
+('h12','E','Du rufst dich an. Und du gehst ran.',None,.08),
+('h13','E','Bei Frage zwölf schwitzt der Moderator durch den Anzug.','Bei Frage 12 schwitzt der Moderator durch den Anzug.',.06),
+('h14','E','Letzte Frage. Eine Million Euro. Das Licht geht aus.','Letzte Frage. 1 Million Euro. Das Licht geht aus.',.3),
+('h15','E','Du schläfst kurz ein, wachst auf und sagst:',None,.04),
+('h16','H','Die Antwort ist B!',None,.08),
+('h17','E','Und der ganze Saal explodiert vor Konfetti.',None,.04),
+('h18','E','Sie bringen dir den Scheck. Du sagst:',None,.03),
+('h19','H','Ist das mein Trinkgeld?',None,.06),
+('h20','M','Mehr haben wir nicht!',None,.05),
+('h21','H','Dann kaufe ich die Show!',None,.06),
+('h22','E','Du kaufst die Show. Dann den Sender. Dann den Satelliten.',None,.06),
+('h23','E','Mama ruft an.',None,.03),
+('h24','O','Junge! Warum bist du auf jedem Kanal?',None,.05),
+('h25','H','Mama! Ich bin jetzt das Fernsehen!',None,.06),
+('h26','E','Du feuerst alle und machst deine eigene Show:',None,.04),
+('h27','H','Wer wird Schem-Millionär?','Wer wird Shem-Millionär?',.06),
+('h28','E','Du stellst die Frage. Du antwortest. Du gewinnst. Und bist neidisch auf dich.',None,.08),
+('h29','E','Dann klingelt das Telefon.',None,.05),
+('h30','F','Hier ist das Finanzamt.',None,.25),
+('h31','H','Moment! Eine Sekunde!',None,.05),
+('h32','E','Du zahlst alles zurück. Mit der Geldkanone.',None,.05),
+('h33','E','Und am Ende schuldet das Finanzamt dir Geld.',None,1.0)]
+SFX2['show']=[('h1',('e',-1.5),'whoosh'),('h1',('e',-1.0),'thud'),('h2',.1,'whoosh'),('h2',.9,'boing'),('h3',-.05,'hit2'),('h4',0,'whoosh'),('h6',-.05,'ding'),('h7',0,'ding'),('h7',.8,'whoosh'),('h8',.6,'ding'),('h8',1.7,'ding'),('h8',2.4,'whoosh'),('h9',0,'whoosh'),('h9',('e',-.2),'trom2'),('h10',-.05,'pop'),('h11',-.05,'klingel'),('h12',.8,'pop'),('h13',0,'whoosh'),('h13',.9,'plopp'),('h14',.0,'trom2'),('h14',.9,'trom2'),('h14',('e',-.5),'riser2'),('h14',('e',.0),'hit2'),('h15',.3,'boing'),('h16',-.05,'hit2'),('h17',-.05,'tada'),('h17',.7,'plopp'),('h18',0,'whoosh'),('h19',-.05,'rip'),('h20',-.05,'boing'),('h21',-.05,'hit2'),('h22',.0,'ding'),('h22',1.0,'ding'),('h22',2.0,'ding'),('h23',-.1,'klingel'),('h24',-.05,'whoosh'),('h25',-.05,'pop'),('h26',.1,'plopp'),('h26',.5,'plopp'),('h27',-.05,'tada'),('h28',.0,'pop'),('h28',.9,'pop'),('h28',1.7,'ding'),('h28',2.6,'boing'),('h29',-.1,'klingel'),('h30',-.05,'hit2'),('h31',-.05,'whoosh'),('h32',1.4,'plopp'),('h32',1.7,'plopp'),('h32',2.0,'plopp'),('h33',0,'whoosh'),('h33',('e',.05),'tada')]
+def elektro(P,n):                                    # eigene schnelle Synthie-Pop-Musik (128 Schläge je Minute, a-Moll), Stopps vor Pointen
+    mu=np.zeros(n);b=60/128;t=0;k=0;ak=[(55,(220,262,330)),(43.65,(175,220,262)),(65.4,(196,262,330)),(49,(196,247,294))];mel=[880,0,784,880,0,1047,988,784,880,0,659,784,0,659,587,659]
+    saw=lambda f,d,q:lp(((np.arange(int(d*SR))/SR*f)%1)*2-1,q)*np.minimum(1,np.arange(int(d*SR))/SR*200)*np.exp(-np.arange(int(d*SR))/SR*(3/d))
+    kick=lambda:(lambda x:np.sin(2*np.pi*(48*x+7*(1-np.exp(-28*x))))*np.exp(-11*x))(t_(.28))
+    stop=[(P['h14']['e']-.05,P['h16']['s']),(P['h19']['s']-.05,P['h19']['e']+.05),(P['h30']['s']-.05,P['h31']['s'])]
+    while t<n/SR-.05:
+        r,cc=ak[(k//4)%4]
+        if not any(a<=t<z for a,z in stop):
+            add(mu,kick(),t,.42)
+            for q in range(4): add(mu,saw(r*(2 if q%2 else 1)*2,b/4*.95,6),t+q*b/4,.13)
+            for f in cc: add(mu,saw(f,b*.45,4),t+b/2,.05); add(mu,saw(f*1.006,b*.45,4),t+b/2,.04)
+            if k%2: add(mu,lp(noise(.12),2)*np.exp(-28*t_(.12)),t,.30)
+            add(mu,noise(.03)*np.exp(-110*t_(.03)),t+b/2,.10)
+            for q in range(2):
+                m=mel[(k*2+q)%16]
+                if m and k>=8: add(mu,pluck(m,.35,8),t+q*b/2,.085)
+        t+=b;k+=1
+    return mu
+W3['laterne']={'K':(7,1.12,.96,1.05),'T':(2,1.02,1.08,1.08),'N':(9,.9,1.02,1.12),'X':(6,.84,.88,1.1),'D':(5,1.1,1.0,1.0),'Z':(5,1.1,.95,1.05)}
+EP2['laterne']=[
+('l1','K','Jonas! Warum zählt mein Handy rückwärts?',None,.35),
+('l2','X','Neun. Vier. Eins.',None,.3),
+('l3','T','Alle Handys weg! Sofort!',None,1.5),
+('l4','X','Frau Winter, bitte in die Turnhalle. Frau Winter.',None,.5),
+('l5','T','Alle unter die Tische! Weg von den Fenstern!',None,.6),
+('l6','K','Wer ist Frau Winter?',None,.3),
+('l7','T','Es gibt hier keine Frau Winter.',None,.8),
+('l8','K','Da steht ein Mann mit einer Laterne.',None,2.6),
+('l9','N','Keiner geht raus! Keiner!',None,.35),
+('l10','K','Herr Novak? Was machen Sie hier?',None,.25),
+('l11','N','Türen abschließen. Er ist schon im Haus.',None,1.5),
+('l12','X','Guten Morgen, zehn a. Ich suche Jonas Keller.','Guten Morgen, 10a. Ich suche Jonas Keller.',.6),
+('l13','K','Jonas, warum kennt der deinen Namen?',None,.3),
+('l14','-',4.2,None,0),
+('l15','Z','Ich mache dir die Tür auf.','.fua rüT eid rid ehcam hcI',.35),
+('l16','K','Seit wann redest du rückwärts?',None,.25),
+('l17','D','Das mache ich gar nicht.',None,.35),
+('l18','N','Nicht zuhören! Ohren zu!',None,.7),
+('l19','X','Danke, Jonas. Jetzt fehlen nur noch drei.',None,.7),
+('l20','K','Herr Novak, kennen Sie den Mann?',None,.45),
+('l21','N','Er war hier mal Lehrer.',None,.7),
+('l22','N','Jonas, du kommst jetzt mit mir. Oder du bleibst hier und wartest auf ihn.',None,.4),
+('q1','-',4.8,None,0)]
+SFX2['laterne']=[('l1',-.05,'wisch'),('l2',-.15,'hit'),('l3',-.1,'wisch'),('l4',('e',.1),'heart'),('l5',1.5,'click'),('l5',1.55,'hit'),('l7',('e',.1),'heart'),('l8',-.1,'wisch'),('l8',('e',.3),'riser'),('l8',('e',1.5),'hit'),('l9',-.75,'tuer'),('l9',-.05,'hit'),('l10',-.1,'wisch'),('l11',('e',.1),'schloss'),('l11',('e',.5),'heart'),('l13',-.15,'wisch'),('l14',3.2,'heart'),('l15',-.1,'riser'),('l16',-.1,'hit'),('l18',-.1,'hit'),('l19',('e',.0),'heart'),('l20',-.1,'wisch'),('l21',('e',.0),'hit'),('l22',('e',-1.2),'riser'),('q1',0,'hit'),('q1',1.0,'click'),('q1',1.6,'click')]
+_S9b=S
+def S(n):
+    if n=='platsch': t=t_(1.1); return (lp(noise(1.1),4)*np.exp(-5*t)*1.6+lp(noise(1.1),22)*np.exp(-3.2*t)*2.4)*np.minimum(1,t*90)
+    if n=='pfeife': t=t_(.75); return np.sin(2*np.pi*(2650*t)+3*np.sin(2*np.pi*34*t))*np.minimum(1,t*60)*np.clip((.75-t)*12,0,1)*.42
+    if n=='tropf': t=t_(.16); return np.sin(2*np.pi*(700*t+2600*t*t))*np.exp(-26*t)*.7
+    if n=='tritt': t=t_(.5); return (np.sin(2*np.pi*62*t)*np.exp(-9*t)+.5*np.sin(2*np.pi*410*t)*np.exp(-16*t)+.3*np.sin(2*np.pi*663*t)*np.exp(-12*t))*1.3
+    if n=='rutsch': t=t_(3.2); return (lp(noise(3.2),3)*.5+lp(noise(3.2),14)*1.2)*np.minimum(1,t*3)*np.clip((3.2-t)*3,0,1)*(.7+.3*np.sin(2*np.pi*2.3*t))
+    if n=='brett': t=t_(.3); return (np.sin(2*np.pi*88*t)*np.exp(-18*t)+lp(noise(.3),10)*np.exp(-30*t))*1.2
+    if n=='nach': t=t_(.4); return (np.sin(2*np.pi*1175*t)*np.exp(-9*t)+np.sin(2*np.pi*1568*t)*np.exp(-9*np.maximum(0,t-.1))*(t>.1))*.4
+    return _S9b(n)
+_say0=say
+def say(who,txt):
+    x=_say0(who,txt)
+    if FOLGE in ('laterne','bad') and who=='X':                    # Lautsprecher: schmal, leicht verzerrt, mit Hall
+        y=np.asarray(x,float); y=lp(y,5); y=y-lp(y,60); y=np.tanh(y*3.2)*.5; z=np.zeros(len(y)+int(.4*SR))
+        for d,a in ((0,1),(.07,.32),(.14,.2),(.23,.12)): i=int(d*SR); z[i:i+len(y)]+=y*a
+        return z*.9
+    if FOLGE=='laterne' and who=='Z': return np.asarray(x)[::-1]*.95
+    return x
+def grusel(P,n):                                     # Klassenraum-Summen, Durchsage-Gong, tiefer Dauerton, Spieluhr, Herzschlag
+    tt=np.arange(n)/SR; r=lambda a,b:np.clip((tt-a)/max(.01,b-a),0,1); aus=P['l5']['s']+1.5
+    mu=np.sin(2*np.pi*100*tt)*.012*(1-r(aus,aus+.05))+lp(rng.uniform(-1,1,n),12)*.04
+    d=sum(np.sin(2*np.pi*f*tt+.7*np.sin(2*np.pi*.08*tt*k))*a for k,(f,a) in enumerate(((49,.5),(49.5,.4),(58.27,.2),(73.4,.16),(98,.14)),1))
+    mu+=d*.17*(.35+.45*r(aus,aus+2)+.5*r(P['l8']['e'],P['l8']['e']+2)-.5*r(P['l9']['s'],P['l9']['s']+.5)+.4*r(P['l15']['s'],P['l18']['s'])-.5*r(P['l20']['s'],P['l21']['s'])+.6*r(P['l22']['s'],P['l22']['e']))
+    for q in ('l4','l12'):
+        for i,f in enumerate((659,523)): add(mu,pluck(f,1.6,2.2),P[q]['s']-1.15+i*.45,.34)
+    mel=(659,0,587,523,587,0,494,440,0,523,494,392,440,0,0,0);t=P['l14']['s']+.1;k=0
+    while t<P['l19']['e']: 
+        f=mel[k%16]
+        if f: add(mu,pluck(f*2,1.8,2.4),t,.17 if t<P['l15']['s'] else .07)
+        t+=.27+.012*(k%5);k+=1
+    pl=r(P['l9']['e'],P['l11']['s']); mu+=np.exp(-8*((tt*70/60)%1))*np.sin(2*np.pi*46*tt)*.16*pl
+    return mu
+W3['bad']={'K':(3,1.2,1.0,1.08),'D':(5,1.12,1.0,1.05),'B':(9,.98,1.04,1.12),'X':(6,.86,.92,1.12),'E':(8,1.12,1.0,1.05),'F':(2,1.0,.9,1.05)}
+EP2['bad']=[
+('b1','B','Achtung! Alle raus aus dem Wasser!',None,.9),
+('b2','X','Regel eins. Bleib im Wasser. Er ist kein Bademeister.','REGEL 1. Bleib im Wasser. Er ist kein Bademeister.',.35),
+('b3','K','Tim, alle gehen raus!',None,.3),
+('b4','K','Auf seinem Schild steht Olaf. Vorhin hieß er noch Sven.',None,.8),
+('b5','X','Regel zwei. Schau zum Hochsitz.','REGEL 2. Schau zum Hochsitz.',.9),
+('b6','K','Der echte Bademeister bewegt sich nicht.',None,.5),
+('b6b','K','Tim, das ist eine Puppe!',None,.5),
+('b7','B','Ihr zwei! Raus da! Letzte Warnung!',None,1.2),
+('b8','K','Die Umkleide ist abgeschlossen!',None,.5),
+('b9','E','Hilfe! Macht die Tür auf!',None,.3),
+('b10','K','Das ist Emil! Er ist eingesperrt!',None,.8),
+('b11','X','Regel drei. Tauch unter die Brücke. Kein Laut.','REGEL 3. Tauch unter die Brücke. Kein Laut.',3.4),
+('b12','K','Wo ist er?',None,.5),
+('b13','D','Genau über uns.',None,3.0),
+('b14','X','Regel vier. Lauf auf den Turm. Nimm die blaue Rutsche.','REGEL 4. Lauf auf den Turm. Nimm die blaue Rutsche.',.4),
+('b15','K','Da ist die Treppe! Komm!',None,1.9),
+('b16','K','Tim, schau mal runter. Das ist Frau Sommer!',None,.4),
+('b17','K','Sie gibt ihm die Schlüssel!',None,.6),
+('b18','B','Ihr kommt hier nicht weg!',None,.4),
+('b19','D','Los, Mia! Rutsch!',None,2.6),
+('b20','K','Da ist ein Gitter! Es ist zu!',None,.4),
+('b21','D','Die Nummer hat uns reingelegt.',None,.6),
+('b22','B','Ich bin direkt hinter euch.',None,2.9),
+('b23','B','Hört nicht auf das Handy! Jede Regel hat euch von den anderen weggebracht.',None,.9),
+('b24','X','Regel fünf. Er lügt. Nimm die Hand von Frau Sommer.','REGEL 5. Er lügt. Nimm die Hand von Frau Sommer.',.5),
+('b25','F','Kommt, Kinder. Gebt mir eure Hand.',None,.8),
+('b26','X','Regel sechs. Schau, wem diese Nummer gehört.','REGEL 6. Schau, wem diese Nummer gehört.',1.1),
+('b27','K','Tim, das ist deine eigene Nummer.',None,1.0),
+('q1','-',5.0,None,0)]
+SFX2['bad']=[('b1',-.1,'pfeife'),('b1',('e',.05),'pfeife'),('b3',-.1,'wisch'),('b4',0,'wisch'),('b5',('e',.0),'riser'),('b6',-.05,'wisch'),('b6b',-.15,'hit'),('b7',-.15,'pfeife'),('b7',('e',.2),'platsch'),('b8',-.35,'knock'),('b9',-.4,'knock'),('b9',('e',.0),'knock'),('b10',-.1,'hit'),('b11',('e',.3),'platsch'),('b12',-.25,'tropf'),('b13',-.3,'tropf')]+[('b13',('e',.25+i*.48),'brett') for i in range(5)]+[('b13',('e',2.5),'heart'),('b15',-.1,'wisch')]+[('b15',('e',.1+i*.26),'brett') for i in range(6)]+[('b16',-.1,'wisch'),('b17',('e',.0),'hit'),('b18',-.1,'hit'),('b19',('e',.1),'rutsch'),('b20',-.2,'tritt'),('b21',('e',.1),'heart'),('b22',-.3,'tritt'),('b22',('e',.3),'tritt'),('b22',('e',.9),'tritt'),('b22',('e',1.4),'tritt'),('b22',('e',1.6),'platsch'),('b23',-.4,'tropf'),('b25',-.1,'wisch'),('b26',('e',-.1),'riser'),('b27',-.15,'hit'),('b27',('e',.0),'heart'),('q1',0,'hit'),('q1',1.0,'click'),('q1',1.6,'click')]+[(b,-.32,'nach') for b in ('b2','b5','b11','b14','b24','b26')]
+def jagd(P,n):                                       # treibender Bass (108 Schläge), Wasserrauschen, unter Wasser dumpf, Stille unter der Brücke
+    tt=np.arange(n)/SR; r=lambda a,b:np.clip((tt-a)/max(.01,b-a),0,1); mu=np.zeros(n)
+    d=sum(np.sin(2*np.pi*f*tt+.6*np.sin(2*np.pi*.1*tt*k))*a for k,(f,a) in enumerate(((55,.5),(55.4,.4),(65.4,.22),(82.4,.18),(110,.12)),1))
+    tauch=(P['b11']['e']+.35,P['b12']['s']-.3); still=(P['b12']['s']-.3,P['b14']['s']-.4)
+    mu+=d*.15*(.45+.4*r(P['b5']['e'],P['b7']['s'])+.4*r(P['b14']['s'],P['b19']['s'])+.4*r(P['b26']['s'],P['q1']['s']))
+    b=60/108;t=0;k=0;bs=(55,55,65.4,55,49,49,65.4,73.4)
+    while t<n/SR-.3:
+        ruhe=still[0]<=t<still[1] or P['b22']['e']+1.7<=t<P['b24']['s'] or P['b26']['e']<=t<P['b27']['e']+.4
+        if not ruhe:
+            for q in range(4): add(mu,pluck(bs[(k//4)%8]*(2 if q==3 else 1),.22,14),t+q*b/4,.17)
+            add(mu,noise(.04)*np.exp(-90*t_(.04)),t+b/2,.07)
+            if k%2==0: add(mu,np.sin(2*np.pi*52*t_(.25))*np.exp(-14*t_(.25)),t,.35)
+        if k%8==0: add(mu,pluck((440,523,415,494)[(k//8)%4],2.4,1.8),t,.05)
+        t+=b;k+=1
+    w=np.clip(np.minimum((tt-tauch[0])*8,(tauch[1]-tt)*8),0,1); mu=mu*(1-w)+lp(mu,40)*2.2*w
+    mu+=lp(rng.uniform(-1,1,n),20)*(.05+.10*w)*(.7+.3*np.sin(2*np.pi*.4*tt)); return mu
 _src=open('audio2.py').read(); _b=_src[_src.index('def build2'):_src.rindex('for e in sys.argv')].replace("P['p7']['s']","P[KIPP[ep]]['s']").replace("P[id]['s']+o,.36)","(P[id]['s']+o if not isinstance(o,tuple) else P[id]['e']+o[1]),.36)")
-_b=_b.replace("    duck=1-","    if ep=='bus': mu=stimmung(P,n)\n    if ep=='bus2': mu=stimmung2(P,n)\n    if ep in ('oma','shem'): mu=huepf(P,n)\n    duck=1-");exec(_b)
+_b=_b.replace("    duck=1-","    if ep=='bus': mu=stimmung(P,n)\n    if ep=='bad': mu=jagd(P,n)\n    if ep=='laterne': mu=grusel(P,n)\n    if ep=='show': mu=elektro(P,n)\n    if ep=='bus2': mu=stimmung2(P,n)\n    if ep in ('oma','shem'): mu=huepf(P,n)\n    duck=1-");exec(_b)
 for e in _a or ['schule']: FOLGE=e; build2(e)
