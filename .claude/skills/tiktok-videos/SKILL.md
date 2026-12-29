@@ -53,6 +53,12 @@ description: Erstellt und verbessert deutsche animierte TikTok-Videos (9:16) in 
 | Reisebus-Thriller | `js/reise_b.js` (gebaut mit `mk_reise.py`), Ton `audio3.py reise` (Musik `fahrt`) | `reise` (Teil 1: Die Klassenfahrt, Ende: Wem glaubst du?) |
 | Knete-Komik mit roten Augen | `js/augen_b.js` (gebaut mit `mk_augen.py`), Ton `audio3.py augen` (Musik `disco`) | `augen` (Timo, Jule, sprechender Papagei, Ende: Was war im Zoo?) |
 | 2D-Grusel mit A-oder-B-Frage | `js/faehre_b.js` (reines Canvas 2D, rendert schnell), Ton `audio3.py faehre` (Musik `nebel`) | `faehre` (Die letzte Fähre, Auflösung: echte Fähren schaukeln, also ist B das Wesen) |
+| POV-Laden Teil 2 | `js/karten2_b.js`, Ton `audio3.py karten2` | `karten2` (Fortsetzung der Diamantkarte) |
+| Horror ohne Witze | `js/fenster_b.js`, Ton `audio3.py fenster` | `fenster` (Der Zettel, Teil 1) |
+| Fahrprüfung im Nebel | `js/fahr_b.js` (gebaut mit `mk_fahr.py`), Ton `audio3.py fahr` | `fahr` (Auto, Roller, Nebel; Pointe: Prüfung ist erst morgen) |
+| Hektik-Komik mit Countdown | `js/anne_b.js` (`mk_anne.py`), Ton `audio3.py anne` | `anne` (Anne kommt in 5 Minuten, Shem, rote Augen, Sofa auf Rädern) |
+| Was-wenn-Fahrt aus Ich-Sicht | `js/rad_b.js` (`mk_rad.py`), Ton `audio3.py rad` | `rad` (Fahrrad ohne Bremse, Tempoanzeige, Straße aus der Tempokurve) |
+| Traumwelt-Komik | `js/mathe_b.js` (`mk_mathe.py`), Ton `audio3.py mathe` (Musik `maerchen`) | `mathe` (Prüfung mit deinem Bro, Leuchtkeks, glutrote Augen, vier Welten) |
 | Profilbild | `node profil_bild.js <ziel.png> 40` mit `js/profil_b.js` | KnetKopfKino |
 | POV-Laden (neuester Look) | `js/karten_b.js`, Ton `audio3.py karten`, Schrift `js/schrift.css`, Ausgabe `runs.sh karten <name>` | `karten` (Teil 1: Can zieht 10.000 € und teilt nicht, in seiner leeren Packung steckt die Diamantkarte) |
 | POV-Story | `js/pov_b.js` (aus `pov.js`, `world.js`) | `pfand` |
@@ -62,3 +68,10 @@ description: Erstellt und verbessert deutsche animierte TikTok-Videos (9:16) in 
 Fertige Datei immer mit `bash engine/endcheck.sh <mp4> <name>` prüfen (Bildzahl, Lautstärke, Bilderbogen) und den Bilderbogen ansehen, bevor sie verschickt wird. Die Dateien `js/show.js`, `js/laterne.js` und `js/bad.js` lassen sich direkt bearbeiten; `mk_*.py` zeigt, wie sie aus älteren Folgen entstanden sind.
 
 Dunkle Szenen fürs Handy aufhellen: Farben heller anlegen oder beim Zusammenfügen `eq=gamma=1.38:contrast=1.06:saturation=1.08` auf die dunklen Teile legen.
+
+## Technik-Notizen
+- `W3[folge]` = (Stimme, Tonhöhe, Tempo, Lautstärke). Tonhöhe unter etwa .5 stürzt ab.
+- Undeutliche Sätze mit `ve/bin/python prob.py <folge> <rolle> "Satz A" "Satz B"` vergleichen und umformulieren. Sehr kurze Ausrufe klingen oft undeutlich, ein ganzer Satz hilft.
+- `fig.pose({auge})`: höher = weiter offen (.9 weit aufgerissen). Glutrote Augen: Material mit `toneMapped=false`, dunkelroter Farbe, rein rotem Leuchten und rotem Schein wie in `mathe.js`; zu viel Leuchten wird rosa.
+- Einzelbilder an bestimmten Sekunden: `node einzel.js <folge> js/<folge>_b.js bild.jpg t1,t2`. Vor dem Rendern jede neue Einstellung ansehen (Figur im Bild? etwas vor dem Mund?).
+- Auf Hintergrundjobs mit `kill -0 PID` warten, nie mit `pgrep -f` auf einen Text, der im eigenen Befehl steht.

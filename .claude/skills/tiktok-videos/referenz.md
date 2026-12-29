@@ -97,3 +97,18 @@ Gemessen an drei Beispielvideos (je 576×1024, 30 fps, ohne TikTok-Abspann).
 - **Kniff:** Der Hinweis zur Lösung fällt beiläufig kurz vor der Frage; Zuschauer schauen noch einmal und kommentieren
 - **Bild:** flaches 2D in Nachtblau, Uhrzeit und Zustandsanzeige oben, Zeitung, Karte, Meterangaben, Herzlinie, gelb leuchtende Schlagwörter
 - In allen drei Fällen eigene Geschichte, Figuren und Musik gemacht
+
+## Referenz per Link: Mathe-Prüfung mit dem Bro (84 s)
+- **Muster:** Alltagsort → Spicker auf leuchtendem Quatsch-Gegenstand → aufessen, rote Augen → Tisch bekommt ein Gesicht und haut ab → alle 5 s eine neue Traumwelt mit einer Figur und einem Wortwitz → „Noch eine Minute!“ → zurück in der Klasse, absurdes Bestergebnis → nächstes Fach
+- **Bild:** warmes Klassenzimmer gegen violette, blaue und rote Märchenwelt mit Burg, Laternen und Leuchtpunkten; weißer Blitz zwischen den Welten
+- **Text:** runde fette Schrift, zwei Zeilen, dicker schwarzer Rand, eine Farbe pro Sprecher, Schlüsselwörter gelb
+- **Ton:** a-Moll harmonisch, kaum Schlagzeug, Glocken und lange Flächen, geheimnisvoll
+
+## Referenz per Link: Was-wenn-Fahrt (Bobbycar)
+- **Muster:** Frage im ersten Bild → Fahrzeug wird schneller → Bremse weg → jede Station schlimmer (Auto überholen, Sprung, Freund weg, Sperrung, Tunnel, fehlende Brücke) → Cliffhanger
+- **Bild:** Ich-Sicht mit eigenen Händen, Tempoanzeige steigt durchgehend. **Text:** kursive Serifenschrift, Schlüsselwörter gelb
+
+## Referenz per Link: Mutter kommt in 5 Minuten
+- **Muster:** Anruf → Chaos → Countdown → alles in Höchsttempo → falsche Wohnung aufgeräumt → Mutter macht am Ende selbst mit
+- **Text:** Countdown oben, eine Farbe pro Sprecher
+- In allen Fällen eigene Geschichte, Figuren und Musik gemacht
