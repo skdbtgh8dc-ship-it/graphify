@@ -26,3 +26,8 @@ Gemessen an drei Beispielvideos (je 576×1024, 30 fps, ohne TikTok-Abspann).
 - Hook in den ersten 2 Sekunden: Zahl, Widerspruch oder Regel.
 - Länge über 60 s. Wichtiges nicht in die unteren 20 % und nicht an den rechten Rand (TikTok-Knöpfe).
 - Kommentar- oder Teilen-Anlass fest in die Geschichte einbauen.
+
+## Referenz per Link: @whatif.stickmen, Lehrer nennt dich Hassan (nur Seitendaten, Video noch nicht gesehen)
+- 106 s, Nische POV-Comic, 633.000 Aufrufe, 22.900 Likes, 2.751 Kommentare (Stand 2026-12-29)
+- Idee: Lehrer nennt dich Hassan, obwohl du Ali heißt. Du sagst laut deinen echten Namen, und genau das ist der Fehler: Zwei Männer fragen nach Ali.
+- Caption endet mit einer Frage an die Zuschauer, dazu der Hinweis „frei erfunden und animiert“. Hashtags: #whatif #pov #duentscheidest #schule
