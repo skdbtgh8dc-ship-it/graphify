@@ -27,7 +27,13 @@ Gemessen an drei Beispielvideos (je 576×1024, 30 fps, ohne TikTok-Abspann).
 - Länge über 60 s. Wichtiges nicht in die unteren 20 % und nicht an den rechten Rand (TikTok-Knöpfe).
 - Kommentar- oder Teilen-Anlass fest in die Geschichte einbauen.
 
-## Referenz per Link: @whatif.stickmen, Lehrer nennt dich Hassan (nur Seitendaten, Video noch nicht gesehen)
-- 106 s, Nische POV-Comic, 633.000 Aufrufe, 22.900 Likes, 2.751 Kommentare (Stand 2026-12-29)
-- Idee: Lehrer nennt dich Hassan, obwohl du Ali heißt. Du sagst laut deinen echten Namen, und genau das ist der Fehler: Zwei Männer fragen nach Ali.
-- Caption endet mit einer Frage an die Zuschauer, dazu der Hinweis „frei erfunden und animiert“. Hashtags: #whatif #pov #duentscheidest #schule
+## Referenz per Link: @whatif.stickmen, Lehrer nennt dich Hassan (Video, Untertitel und Ton ausgewertet)
+- 106 s, POV-Comic in 3D, etwa −11 LUFS (lauter als unsere −14), 633.000 Aufrufe, 2.751 Kommentare (Stand 2026-12-29)
+- **Figuren:** Köpfe ohne Augen und Mund, nur Haare, Brille, Bart, Stirnband als Erkennungszeichen. Dicke schwarze Kontur (deutlich dicker als unsere), weiche Farbverläufe und Schatten, schlanke Körper
+- **Raum:** volle Klasse (8–10 Schüler), Bücherregale, Uhr, Lautsprecher, Plakate, blaue Stühle, Wand unten türkis. Rotes Licht aus dem Lautsprecher bei Gefahr
+- **Untertitel:** weiß, das gerade gesprochene Wort hellgrün, darüber ein kleines farbiges Schild mit dem Namen des Sprechers (LEHRER, DU, LAUTSPRECHER). „TEIL 1“ oben links
+- **Kamera:** ruhige Halbnahe, Detailbilder (leerer Stuhl, Klassenbuch, Kopfhörer), Reißschwenks mit Bewegungsunschärfe
+- **Aufbau:** Haken „Schule im Jahr 2027“, Alltagswitz (0–14 s), erste Durchsage (15 s), Freund weg und alle vergessen ihn (33 s), zweite Durchsage (42 s), leise Erklärung vom Lehrer (53–80 s), Durchsage mit deinem Namen (82 s), Männer in der Tür, Zwickmühle (98 s)
+- **Kniff:** Der Witz vom Anfang (falscher Name) ist in Wahrheit Schutz. Eine Regel, die Angst macht: „Wer aufgerufen wird, kommt nie wieder. Und wer den Gong hört, vergisst ihn.“
+- **Schluss:** Frage mit zwei Antworten, bei denen BEIDE etwas kosten, die Folge steht unter jedem Knopf. Dazu ein gezeigtes Kommentarfeld, in das getippt wird
+- Eigene Geschichten schreiben, Handlung und Figuren nicht kopieren
