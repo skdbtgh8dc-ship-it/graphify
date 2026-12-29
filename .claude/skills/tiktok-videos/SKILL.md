@@ -58,7 +58,7 @@ description: Erstellt und verbessert deutsche animierte TikTok-Videos (9:16) in 
 | Fahrprüfung im Nebel | `js/fahr_b.js` (gebaut mit `mk_fahr.py`), Ton `audio3.py fahr` | `fahr` (Auto, Roller, Nebel; Pointe: Prüfung ist erst morgen) |
 | Hektik-Komik mit Countdown | `js/anne_b.js` (`mk_anne.py`), Ton `audio3.py anne` | `anne` (Anne kommt in 5 Minuten, Shem, rote Augen, Sofa auf Rädern) |
 | Was-wenn-Fahrt aus Ich-Sicht | `js/rad_b.js` (`mk_rad.py`), Ton `audio3.py rad` | `rad` (Fahrrad ohne Bremse, Tempoanzeige, Straße aus der Tempokurve) |
-| Traumwelt-Komik | `js/mathe_b.js` (`mk_mathe.py`), Ton `audio3.py mathe` (Musik `maerchen`) | `mathe` (Prüfung mit deinem Bro, Leuchtkeks, glutrote Augen, vier Welten) |
+| Traumwelt-Komik | `js/mathe_b.js` (`mk_mathe.py`), Ton `audio3.py mathe` (Musik `streicher`) | `mathe` (Prüfung mit deinem Bro, Leuchtkeks, glutrote Augen, vier Welten) |
 | Profilbild | `node profil_bild.js <ziel.png> 40` mit `js/profil_b.js` | KnetKopfKino |
 | POV-Laden (neuester Look) | `js/karten_b.js`, Ton `audio3.py karten`, Schrift `js/schrift.css`, Ausgabe `runs.sh karten <name>` | `karten` (Teil 1: Can zieht 10.000 € und teilt nicht, in seiner leeren Packung steckt die Diamantkarte) |
 | POV-Story | `js/pov_b.js` (aus `pov.js`, `world.js`) | `pfand` |

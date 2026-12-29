@@ -102,7 +102,7 @@ Gemessen an drei Beispielvideos (je 576×1024, 30 fps, ohne TikTok-Abspann).
 - **Muster:** Alltagsort → Spicker auf leuchtendem Quatsch-Gegenstand → aufessen, rote Augen → Tisch bekommt ein Gesicht und haut ab → alle 5 s eine neue Traumwelt mit einer Figur und einem Wortwitz → „Noch eine Minute!“ → zurück in der Klasse, absurdes Bestergebnis → nächstes Fach
 - **Bild:** warmes Klassenzimmer gegen violette, blaue und rote Märchenwelt mit Burg, Laternen und Leuchtpunkten; weißer Blitz zwischen den Welten
 - **Text:** runde fette Schrift, zwei Zeilen, dicker schwarzer Rand, eine Farbe pro Sprecher, Schlüsselwörter gelb
-- **Ton:** a-Moll harmonisch, kaum Schlagzeug, Glocken und lange Flächen, geheimnisvoll
+- **Ton:** TikTok-Sound von Morgath, langsame traurige Streicher, lange Töne mit Vibrato, Akkordwechsel etwa alle 2,2 s, kein Schlagzeug, keine Glocken
 
 ## Referenz per Link: Was-wenn-Fahrt (Bobbycar)
 - **Muster:** Frage im ersten Bild → Fahrzeug wird schneller → Bremse weg → jede Station schlimmer (Auto überholen, Sprung, Freund weg, Sperrung, Tunnel, fehlende Brücke) → Cliffhanger

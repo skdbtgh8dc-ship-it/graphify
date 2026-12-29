@@ -997,6 +997,40 @@ def maerchen(P,n):                                   # eigene Musik: a-Moll harm
     r_=np.random.default_rng(7);L=int(1.9*SR);ir=r_.normal(size=L)*np.exp(-3.1*np.arange(L)/SR);ir=np.convolve(ir,np.ones(5)/5,'same');ir/=np.sqrt((ir**2).sum());m=1<<int(np.ceil(np.log2(n+L)));hall=np.fft.irfft(np.fft.rfft(mu,m)*np.fft.rfft(ir,m),m)[:n]
     return mu*.8+hall*.5
 
+def streicher(P,n):                                  # eigene Musik: langsame, traurige Streicher (Dark Fantasy), lange Bögen, kein Schlagzeug, keine Glocken
+    r_=np.random.default_rng(11);T=n/SR;B=2.2;mu=np.zeros((2,n+SR*3))
+    N_=lambda m:440*2**((m-69)/12)
+    def bogen(f,d,vib=.006,an=.35,ab=.5,hell=5.5,von=None,stimmen=1):   # Streicherton: Obertöne, Korpus, Vibrato, Bogengeräusch
+        x=t_(d);y=np.zeros((2,len(x)));kor=lambda q:1+1.1*np.exp(-((q-290)/90)**2)+.9*np.exp(-((q-480)/120)**2)+.7*np.exp(-((q-1100)/260)**2)+.8*np.exp(-((q-2500)/600)**2)
+        for s in range(stimmen):
+            v=5.1+.7*r_.random();ff=f*(1+(r_.random()-.5)*.007*(stimmen>1))*(1+vib*np.clip((x-.25)/.5,0,1)*np.sin(2*np.pi*v*x+r_.random()*6)+.0012*np.sin(2*np.pi*.7*x+r_.random()*6))
+            if von: ff=ff*(von/f)**np.exp(-x/.055)
+            ph=2*np.pi*np.cumsum(ff)/SR+r_.random()*6;pan=.5+(r_.random()-.5)*.8*(stimmen>1);z=np.zeros(len(x))
+            for k in range(1,min(18,int(7500/f))+1): z+=np.sin(k*ph+k*k*.7)*kor(k*f)*np.exp(-k/hell)/k**.55
+            y[0]+=z*np.cos(pan*np.pi/2);y[1]+=z*np.sin(pan*np.pi/2)
+        ge=np.convolve(r_.normal(size=len(x)),np.ones(9)/9,'same')*.05;y+=ge
+        return y/stimmen**.6*np.clip(np.minimum(1-np.exp(-x/an*2.2),((d-x)/ab)),0,1)*(.86+.14*np.sin(np.pi*x/d))
+    def rein(y,t,g):
+        i=int(max(0,t)*SR);j=min(mu.shape[1],i+y.shape[1]);mu[:,i:j]+=y[:,:j-i]*g
+    AK=((38,(57,62,65,69)),(45,(57,60,64,69)),(41,(57,60,65,69)),(43,(55,59,62,67)),(38,(57,62,65,72)),(36,(55,60,64,67)),(46-12,(58,62,65,69)),(45,(57,61,64,69)))
+    ML=(((77,1.5),(76,.5),(74,2)),((72,1),(74,1),(76,2)),((81,2.5),(79,.75),(77,.75)),((74,3),(71,1)),((77,1),(81,1),(82,1),(81,1)),((79,2),(76,2)),((74,1.5),(77,1.5),(76,1)),((73,2),(76,2)))
+    t=-.25;k=0;vor=None
+    while t<T:
+        ba,ch=AK[k%8]
+        rein(bogen(N_(ba),B+.7,.003,.4,.7,4.2,stimmen=3),t,.15);rein(bogen(N_(ba+12),B+.7,.004,.4,.7,4.8,stimmen=3),t,.085)
+        for c in ch: rein(bogen(N_(c),B+.75,.0055,.5,.75,4.6,stimmen=4),t+.02*r_.random(),.034)
+        u=t
+        for m,l in ML[k%8]:
+            d=l*B/4;hoch=(k//8)%2
+            rein(bogen(N_(m),d+.22,.0095,.14,.24,7,von=vor),u,.062);u+=d;vor=N_(m)
+            if hoch: rein(bogen(N_(m-12),d+.25,.007,.2,.25,5.5),u-d,.04)
+        t+=B;k+=1
+    L=int(3.2*SR);m=1<<int(np.ceil(np.log2(mu.shape[1]+L)));aus=[]
+    for q in mu:
+        ir=np.convolve(r_.normal(size=L),np.ones(14)/14,'same')*np.exp(-2.1*np.arange(L)/SR);ir/=np.sqrt((ir**2).sum());aus.append(q*.62+.42*np.fft.irfft(np.fft.rfft(q,m)*np.fft.rfft(ir,m),m)[:len(q)])
+    y=(aus[0]+aus[1])[:n]*.5;y*=np.minimum(1,t_(T+1)[:n]/.15);y/=np.sqrt((y**2).mean());import os
+    return y*.135*(0 if os.environ.get('OHNE') else 1)
+
 _src=open('audio2.py').read(); _b=_src[_src.index('def build2'):_src.rindex('for e in sys.argv')].replace("P['p7']['s']","P[KIPP[ep]]['s']").replace("P[id]['s']+o,.36)","(P[id]['s']+o if not isinstance(o,tuple) else P[id]['e']+o[1]),.36)")
-_b=_b.replace("    duck=1-","    if ep=='bus': mu=stimmung(P,n)\n    if ep=='karten2': mu=finale(P,n)\n    if ep=='fenster': mu=nachts(P,n)\n    if ep=='fahr': mu=flott(P,n)\n    if ep=='anne': mu=hibbel(P,n)\n    if ep=='rad': mu=abfahrt(P,n)\n    if ep=='mathe': mu=maerchen(P,n)\n    if ep=='bad': mu=jagd(P,n)\n    if ep=='reise': mu=fahrt(P,n)\n    if ep=='augen': mu=disco(P,n)\n    if ep=='faehre': mu=nebel(P,n)\n    if ep=='laterne': mu=grusel(P,n)\n    if ep=='show': mu=elektro(P,n)\n    if ep=='bus2': mu=stimmung2(P,n)\n    if ep in ('oma','shem'): mu=huepf(P,n)\n    duck=1-");exec(_b)
+_b=_b.replace("    duck=1-","    if ep=='bus': mu=stimmung(P,n)\n    if ep=='karten2': mu=finale(P,n)\n    if ep=='fenster': mu=nachts(P,n)\n    if ep=='fahr': mu=flott(P,n)\n    if ep=='anne': mu=hibbel(P,n)\n    if ep=='rad': mu=abfahrt(P,n)\n    if ep=='mathe': mu=streicher(P,n)\n    if ep=='bad': mu=jagd(P,n)\n    if ep=='reise': mu=fahrt(P,n)\n    if ep=='augen': mu=disco(P,n)\n    if ep=='faehre': mu=nebel(P,n)\n    if ep=='laterne': mu=grusel(P,n)\n    if ep=='show': mu=elektro(P,n)\n    if ep=='bus2': mu=stimmung2(P,n)\n    if ep in ('oma','shem'): mu=huepf(P,n)\n    duck=1-");exec(_b)
 for e in _a or ['schule']: FOLGE=e; build2(e)
