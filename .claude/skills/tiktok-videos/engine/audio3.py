@@ -753,43 +753,43 @@ def nachts(P,n):                                     # dunkler Dauerton + ticken
     a=P['g6']['e'];st_=np.clip(np.minimum((tt-a)*9,(a+.55-tt)*9),0,1)*.95+np.clip(np.minimum((tt-s1)*5,(s2-tt)*20),0,1)*.98
     return mu*(1-np.clip(st_,0,.99))*1.15
 
-# ---------- Die Fahrprüfung (Erzähler-Comedy, eigene Figuren: Paul, Timo, Prüfer Kessler)
+# ---------- Die Fahrprüfung (Erzähler-Comedy, eigene Figuren: Paul, Memo, Prüfer Kessler)
 KIPP['fahr']='f1'
 W3['fahr']={'E':(9,1.12,1.06,1.1),'K':(6,1.0,1.08,1.12),'P':(5,1.08,1.0,1.08)}
 EP2['fahr']=[
 ('f1','E','Das ist Paul. Er hat heute Fahrprüfung.',None,.05),
-('f2','E','Sein Bruder Timo fährt mit dem Roller vor.',None,.1),
+('f2','E','Sein Bruder Memo fährt mit dem Roller vor.',None,.1),
 ('f3','E','Der Prüfer heißt Kessler.',None,.05),
 ('f4','E','Bei ihm besteht keiner. Seit neunzehnhundertachtundachtzig.','Bei ihm besteht keiner. Seit 1988.',.15),
 ('f5','E','Kessler prüft den Gurt. Dreimal.',None,.1),
 ('f6','K','Ein Fehler, und Sie laufen nach Hause!',None,.15),
 ('f7','P','Ganz ruhig, Chef.',None,.15),
-('f8','E','Paul hat nicht gelernt. Aber Timo hat eine Nebelmaschine.',None,.1),
+('f8','E','Paul hat nicht gelernt. Aber Memo hat eine Nebelmaschine.',None,.1),
 ('f9','E','Nebel links heißt links.',None,.12),
 ('f10','E','Nebel rechts heißt rechts.',None,.12),
 ('f11','E','Und ganz viel Nebel heißt: Bremsen!',None,.15),
 ('f12','E','Paul fährt perfekt. Kessler zittert schon.',None,.12),
 ('f13','E','Dann übersieht Paul eine rote Ampel.',None,.08),
-('f14','E','Timo macht einfach Nebel davor.',None,.15),
+('f14','E','Memo macht einfach Nebel davor.',None,.15),
 ('f15','K','Wo kommt denn der Nebel her?',None,.15),
 ('f16','P','November, Chef.',None,.2),
 ('f17','E','Siebzig in der Dreißigerzone.','70 in der Dreißigerzone.',.08),
-('f18','E','Timo macht aus der Drei eine Acht.','Timo macht aus der 3 eine 8.',.2),
+('f18','E','Memo macht aus der Drei eine Acht.','Memo macht aus der 3 eine 8.',.2),
 ('f19','E','Jetzt wird Kessler fies. Kreisverkehr.',None,.1),
 ('f20','E','Vier Wolken. Vierte Ausfahrt.',None,.2),
 ('f21','K','So. Und jetzt Autobahn!',None,.15),
 ('f22','E','Dort sind Roller aber verboten.',None,.1),
-('f23','E','Also steht Timo auf dem Abschleppwagen.',None,.15),
+('f23','E','Also steht Memo auf dem Abschleppwagen.',None,.15),
 ('f24','K','Der schon wieder!',None,.15),
 ('f25','E','Dann klemmt die Nebelmaschine.',None,.1),
 ('f26','E','Riesige Wolke. Zwölf Kilometer Stau.','Eine riesige Wolke. Zwölf Kilometer Stau!',.15),
 ('f27','E','Kessler misst die Rettungsgasse nach.',None,.15),
-('f28','E','Perfekt. Und wer fährt durch? Timo.',None,.2),
+('f28','E','Perfekt. Und wer fährt durch? Memo.',None,.2),
 ('f29','E','Null Fehler. Kessler macht den Mund auf.','0 Fehler. Kessler macht den Mund auf.',.35),
 ('f30','K','Nicht bestanden!',None,.3),
 ('f31','P','Was? Wieso das denn?',None,.2),
 ('f32','K','Ihre Prüfung ist doch erst morgen!',None,.6),
-('f33','P','Timo! Nebel!',None,.5),
+('f33','P','Memo! Nebel!',None,.5),
 ('q1','-',3.2,None,0)]
 SFX2['fahr']=[('f1',0,'jingle'),('f2',-.1,'whoosh'),('f3',-.08,'whoosh'),('f4',.6,'hit2'),('f4',('e',-.5),'print'),('f5',.7,'click'),('f5',1.1,'click'),('f5',1.45,'click'),('f6',-.1,'whoosh'),('f8',-.1,'whoosh'),('f8',1.6,'blow'),('f9',.1,'blow'),('f10',.1,'blow'),('f11',.2,'blow'),('f11',('e',-.3),'bremse'),('f12',-.1,'whoosh'),('f13',.6,'err'),('f14',.1,'blow'),('f15',-.1,'boing'),('f17',-.1,'whoosh'),('f18',-.1,'whoosh'),('f18',.9,'wisch'),('f18',('e',0),'ding'),('f19',-.1,'whoosh'),('f20',.1,'plopp'),('f20',.4,'plopp'),('f20',.7,'plopp'),('f20',1.0,'plopp'),('f21',-.1,'hit'),('f22',-.1,'err'),('f23',-.1,'whoosh'),('f23',1.2,'horn'),('f24',-.1,'boing'),('f25',.6,'knarz'),('f26',-.1,'boom'),('f26',1.1,'bremse'),('f26',1.5,'horn'),('f27',-.1,'whoosh'),('f27',.6,'ratsch'),('f28',.0,'ding'),('f28',1.6,'jingle'),('f29',-.1,'whoosh'),('f29',.4,'stift'),('f29',1.2,'trom'),('f30',-.1,'hit'),('f31',-.1,'whoosh'),('f32',('e',.05),'nach'),('f33',-.1,'whoosh'),('f33',.7,'blow'),('q1',-.1,'boom'),('q1',.3,'pop')]
 def flott(P,n):                                      # eigene flotte Ska-Musik, hält bei den Pointen an
