@@ -47,3 +47,12 @@ Gemessen an drei Beispielvideos (je 576×1024, 30 fps, ohne TikTok-Abspann).
 - **Untertitel:** Montserrat fett mit dicker schwarzer Kontur, eine Farbe pro Person (Freund gelb, Ich weiß, dritte Person lachsrot), Ausrufe in GROSSBUCHSTABEN, kein Wort hervorgehoben. „TEIL 1“ klein oben in der Mitte
 - **Start:** mitten in der Handlung, kein Vorspann
 - Eigene Geschichten schreiben, Handlung und Figuren nicht kopieren
+
+## Referenz per Link: @storiesde.du, Taxi 307 (Video, Untertitel und Ton ausgewertet)
+- 96 s, 30 fps, −17,7 LUFS, LRA 3, 305.300 Aufrufe, 16.400 Likes (Stand 2026-12-29), über 50 harte Schnitte (im Schnitt unter 2 s)
+- **Muster:** verschlüsselter Notruf ab Sekunde 0 → Codes werden Satz für Satz aufgelöst → Verdacht auf den Fahrer steigt (Türen zu, Suchmeldung) → Fahrer durchschaut den Anruf → Umkehr: er beschützt sie, die Gefahr sitzt hinter ihr → Täter gibt sich als Angehöriger aus → Polizei → stiller, trauriger Grund des Fahrers → letztes Bild mit neuer Gefahr, „Fall 2 kommt“
+- **Bild:** Kinolicht: warmes Hauptlicht gegen blaue Nacht, starke Hintergrundunschärfe mit Lichtkreisen, Regentropfen an der Scheibe, Vignette, feine Konturen, geformte Gesichter mit Nase, Lidern, Falten
+- **Einstellungen:** Armaturenbrett mit Fahrer vorn und Frau hinten, Nahaufnahmen, Rückspiegel, Notizblock, Suchmeldung, Karte von oben, Profil, Hausfassade
+- **Untertitel:** runde Schrift (Fredoka), weiß, nur das gesprochene Wort in der Farbe der Person, 2–4 Wörter
+- **Ton:** fast keine Melodie: tiefer Dauerton (55–120 Hz), Regen, einzelne Geräusche, viel Stille
+- Eigene Geschichten, Figuren und Musik machen, nichts kopieren

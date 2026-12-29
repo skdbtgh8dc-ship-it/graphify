@@ -3,7 +3,7 @@ import sys,re,st
 _a=sys.argv[1:]
 src=open('audio2.py').read().replace("for e in sys.argv[1:] or EP2: build2(e)","").replace("src=open('audio.py').read()","src=re.sub(r\"(?m)^(from piper|T=\\{).*$\",'',open('audio.py').read())").replace("P['p7']['s']","P[KIPP[ep]]['s']")
 import re; exec(src)
-KIPP={'pfand':'p7','schule':'s10b','schule2':'t10','schule3':'u8','karten':'q1'}
+KIPP={'pfand':'p7','schule':'s10b','schule2':'t10','schule3':'u8','karten':'q1','bus':'b1'}
 # Rolle: (sid, Tonhöhe, Tempo, Lautstärke)
 W3={'schule':{'D':(8,1.24,.93,1.05),'A':(7,1.62,1.0,1),'L':(5,1.7,.95,1.05),'I':(3,1.24,1.0,1),'T':(9,1,.94,1.05),'X':(6,.9,.93,1.1)}}
 _t=None; FOLGE='schule'
@@ -150,6 +150,76 @@ def S(n):
     if n=='glanz': return sum(np.pad(pluck(f,.9,5),(int(i*.06*SR),int((6-i)*.06*SR))) for i,f in enumerate((1046,1318,1568,2093,2637,3136)))*.4
     if n=='roll': t=t_(1.1); return lp(noise(1.1),4)*(.5+.5*np.sign(np.sin(2*np.pi*22*t)))*np.minimum(1,t*2)*.5
     return _S3(n)
+W3['bus']={'F':(3,1.1,1.04,1),'O':(8,.97,1.06,1),'Q':(8,.97,1.06,.95),'T':(6,.93,1.0,1.08),'S':(2,1,1.06,1),'X':(7,.92,1.04,1.05),'P':(9,1.0,1.08,1.1)}
+EP2['bus']=[
+('b1','F','Hallo! Ich möchte eine Pizza bestellen.',None,.18),
+('b2','O','Hier ist der Notruf der Polizei.',None,.2),
+('b3','F','Ja, genau! Eine große Pizza!',None,.35),
+('b4','O','Können Sie nicht frei sprechen?',None,.2),
+('b5','F','Genau. Und bitte richtig scharf.',None,.3),
+('b6','O','Ist der Mann in Ihrer Nähe?',None,.15),
+('b7','F','Ja, ganz vorne. Er schaut die ganze Zeit.',None,.25),
+('b8','O','Und wohin dürfen wir liefern?',None,.15),
+('b9','F','Zum Nachtbus. Linie sieben.','Zum Nachtbus. Linie 7.',.3),
+('b10','O','Können Sie aussteigen?',None,.45),
+('b11','F','Nein. Hier ist schon alles geschlossen.',None,.4),
+('b12','T','Die Türen bleiben zu.',None,.6),
+('b13','S','Ich habe den Bus! Den Fahrer kennen wir!',None,.2),
+('b14','S','Vor zwei Jahren ist dort eine junge Frau verschwunden.',None,1.5),
+('b15','T','Linie sieben? Das ist mein Bus.','Linie 7? Das ist mein Bus.',.3),
+('b16','T','Und so lange bestellt niemand eine Pizza.',None,.55),
+('b17','T','Das ist die Polizei, oder?',None,.7),
+('b18','F','Ja! Und die ist gleich hier!',None,.6),
+('b19','T','Sehr gut. Ich habe gehofft, dass Sie anrufen.',None,.4),
+('b20','T','Ganz ruhig bleiben. Nicht umdrehen.',None,.3),
+('b21','T','Hinter Ihnen sitzt einer. Seit Sie eingestiegen sind.',None,.35),
+('b22','F','Aber Sie starren doch mich an!',None,.25),
+('b23','T','Nicht Sie. Den Mann in der letzten Reihe.',None,.7),
+('b24','T','Drei Runden bin ich gefahren. Er steigt nicht aus.',None,.5),
+('b25','T','Und jetzt steht er auf.',None,1.6),
+('b26','X','Anhalten! Das ist meine Schwester!',None,.2),
+('b27','F','Den Mann kenne ich nicht!',None,.3),
+('b28','T','Komisch. Ihre Schwester bestellt gerade eine Pizza.',None,.35),
+('b29','Q','Guten Abend. Die Pizza ist da.',None,.3),
+('b30','Q','Schauen Sie mal nach draußen.',None,.45),
+('b31','P','Polizei! Hände nach oben!',None,.9),
+('b32','O','Kommen Sie gut nach Hause.',None,.6),
+('b33','T','Ich fahre erst, wenn oben das Licht angeht.',None,.4),
+('b34','T','Vor zwei Jahren habe ich nicht gewartet.',None,2.6),
+('b35','T','Mach das Licht an. Bitte.',None,2.2),
+('b36','Q','Hier ist noch einmal die Polizei.',None,.3),
+('b37','Q','Der Mann im Bus war nicht allein.',None,.5),
+('q1','-',4.2,None,0)]
+SFX2['bus']=[('b1',0,'hit'),('b2',-.1,'click'),('b5',('e',.1),'heart'),('b7',-.05,'hit'),('b9',('e',.0),'stift'),('b10',('e',.05),'heart'),('b11',-.25,'click'),('b11',('e',.05),'schloss'),('b13',-.35,'step'),('b14',('e',.05),'hit'),('b14',('e',.5),'riser'),('b15',-.3,'wisch'),('b17',('e',.0),'heart'),('b18',('e',.05),'hit'),('b20',('e',.05),'heart'),('b21',('e',-.8),'hit'),('b23',('e',.0),'riser'),('b25',('e',.1),'step'),('b25',('e',.6),'step'),('b25',('e',1.1),'step'),('b25',('e',1.3),'hit'),('b26',-.1,'bremse'),('b28',0,'wisch'),('b29',-.15,'click'),('b30',('e',.0),'siren2'),('b31',-.1,'hit'),('b31',('e',.15),'klick2'),('b33',-.3,'tuerbus'),('b34',('e',.9),'wind'),('b35',('e',.7),'klick2'),('b35',('e',1.2),'vib'),('b35',('e',1.75),'vib'),('b37',('e',.0),'hit'),('q1',.2,'heart'),('q1',.9,'klick2'),('q1',1.5,'hit')]
+_S4=S
+def S(n):
+    if n=='stift': t=t_(.9); return lp(noise(.9),3)*(np.sin(2*np.pi*4.5*t)**2)*.35
+    if n=='schloss': t=t_(.5); return (np.sin(2*np.pi*140*t)*np.exp(-26*t)+noise(.5)*np.exp(-70*t)*.6+np.roll(noise(.5)*np.exp(-70*t),int(.12*SR))*.5)*1.1
+    if n=='wisch': t=t_(1.1); return lp(noise(1.1),7)*np.sin(np.pi*t/1.1)**2*.8
+    if n=='bremse': t=t_(1.4); return (lp(noise(1.4),5)*.7+np.sin(2*np.pi*(820-90*t)*t)*.09)*np.minimum(1,t*12)*np.exp(-1.6*t)
+    if n=='siren2': t=t_(3.0); f=np.where((t%1.0)<.5,440,587); return lp(np.sign(np.sin(2*np.pi*np.cumsum(f)/SR)),14)*np.sin(np.pi*t/3)**.7*.16
+    if n=='klick2': t=t_(.1); return noise(.1)*np.exp(-90*t)*.6
+    if n=='tuerbus': t=t_(1.3); return lp(noise(1.3),2)*np.exp(-3*t)*.5+np.pad(S('thud'),(int(.7*SR),0))[:len(t)]*.7 if len(S('thud'))+int(.7*SR)>=len(t) else lp(noise(1.3),2)*np.exp(-3*t)*.5
+    if n=='vib': t=t_(.42); return lp(np.sign(np.sin(2*np.pi*165*t)),8)*.4*np.minimum(1,(.42-t)*40)
+    if n=='wind': t=t_(2.2); return lp(noise(2.2),22)*np.sin(np.pi*t/2.2)*1.3
+    return _S4(n)
+_say=say
+def say(who,txt):
+    x=_say(who,txt)
+    if who=='Q': y=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/SR); x=np.fft.irfft(y*np.clip((f-300)/150,0,1)*np.clip((3400-f)/500,0,1),len(x)); x=np.tanh(x*2.6)*.5
+    return x
+def stimmung(P,n):                                   # eigene dunkle Musik: tiefer Dauerton, Regen, spärliche Töne
+    tt=np.arange(n)/SR; r=lambda a,b:np.clip((tt-a)/max(.01,b-a),0,1)
+    d=sum(np.sin(2*np.pi*f*tt+.8*np.sin(2*np.pi*.09*tt*k))*a for k,(f,a) in enumerate(((58.27,.5),(58.7,.35),(69.3,.16),(116.5,.16),(87.3,.12)),1))*(.75+.25*np.sin(2*np.pi*.11*tt))
+    span=.55+.45*r(P['b12']['s'],P['b15']['s'])-.25*r(P['b19']['s'],P['b19']['e'])+.4*r(P['b21']['s'],P['b26']['s'])-.75*r(P['b31']['e'],P['b32']['e'])+.5*r(P['b36']['s'],P['q1']['s']+1)
+    rain=(rng.uniform(-1,1,n)-lp(rng.uniform(-1,1,n),3))*.010+lp(rng.uniform(-1,1,n),12)*.05
+    inn=np.clip(r(0,.3),0,1); mu=d*.17*span+rain*inn
+    puls=np.exp(-7*((tt*56/60)%1))*np.sin(2*np.pi*49*tt)*.16*np.clip(r(P['b20']['s'],P['b24']['s'])-r(P['b31']['s'],P['b31']['e']),0,1); mu+=puls
+    t=1.2;k=0
+    while t<P['b31']['s']: add(mu,pluck((233.1,277.2,261.6,349.2,220)[k%5],2.6,1.6),t,.05); t+=(3.1,4.3,2.7)[k%3];k+=1
+    t=P['b32']['s'];k=0                                 # Heimweg: warme, einzelne Töne
+    while t<P['b35']['e']: add(mu,pluck((233.1,277.2,349.2,415.3,349.2,311.1)[k%6],2.8,1.3),t,.085); add(mu,pluck((116.5,87.3,92.5)[k//2%3],3,1.1),t,.07 if k%2==0 else 0); t+=1.15;k+=1
+    return mu
 _src=open('audio2.py').read(); _b=_src[_src.index('def build2'):_src.rindex('for e in sys.argv')].replace("P['p7']['s']","P[KIPP[ep]]['s']").replace("P[id]['s']+o,.36)","(P[id]['s']+o if not isinstance(o,tuple) else P[id]['e']+o[1]),.36)")
-exec(_b)
+_b=_b.replace("    duck=1-","    if ep=='bus': mu=stimmung(P,n)\n    duck=1-");exec(_b)
 for e in _a or ['schule']: FOLGE=e; build2(e)
