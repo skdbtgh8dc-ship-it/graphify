@@ -46,6 +46,8 @@ description: Erstellt und verbessert deutsche animierte TikTok-Videos (9:16) in 
 | POV-Schule | `js/schule_b.js`, `js/schule2_b.js`, Ton `audio3.py`, Ausgabe `runs.sh <folge> <name>` | `schule`, `schule2` (Teil 2: Mehmet sagt seinen Namen, der Lehrer heißt selbst Mehmet und flieht durchs Fenster), `schule3` (Finale: Schulhof und Schuppen, die Männer sind von der Stadtbücherei) |
 | Gruselsage | `js/grusel.js` | `aufhocker` |
 | Nacht-Thriller | `js/bus_b.js`, Ton `audio3.py bus` (eigene dunkle Musik `stimmung()`), Kontrolle `schnitte.js` (ein Bild je Schnitt), Ausgabe `runs.sh bus <name>` | `bus` (Teil 1: Notruf als Pizza-Bestellung, der Busfahrer wirkt verdächtig und ist der Beschützer) |
+| Knete-Komik | `js/oma_b.js` (Bausteine in `js/knete.js`), Ton `audio3.py oma` (eigene Musik `huepf()`), Kontrolle `schnitte.js`, Ausgabe `runs.sh oma <name>` | `oma` (Teil 1: Hochzeitstorte im Polizeiauto) |
+| Profilbild | `node profil_bild.js <ziel.png> 40` mit `js/profil_b.js` | KnetKopfKino |
 | POV-Laden (neuester Look) | `js/karten_b.js`, Ton `audio3.py karten`, Schrift `js/schrift.css`, Ausgabe `runs.sh karten <name>` | `karten` (Teil 1: Can zieht 10.000 € und teilt nicht, in seiner leeren Packung steckt die Diamantkarte) |
 | POV-Story | `js/pov_b.js` (aus `pov.js`, `world.js`) | `pfand` |
 

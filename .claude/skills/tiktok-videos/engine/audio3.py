@@ -3,7 +3,7 @@ import sys,re,st
 _a=sys.argv[1:]
 src=open('audio2.py').read().replace("for e in sys.argv[1:] or EP2: build2(e)","").replace("src=open('audio.py').read()","src=re.sub(r\"(?m)^(from piper|T=\\{).*$\",'',open('audio.py').read())").replace("P['p7']['s']","P[KIPP[ep]]['s']")
 import re; exec(src)
-KIPP={'pfand':'p7','schule':'s10b','schule2':'t10','schule3':'u8','karten':'q1','bus':'b1'}
+KIPP={'pfand':'p7','schule':'s10b','schule2':'t10','schule3':'u8','karten':'q1','bus':'b1','oma':'o1'}
 # Rolle: (sid, Tonhöhe, Tempo, Lautstärke)
 W3={'schule':{'D':(8,1.24,.93,1.05),'A':(7,1.62,1.0,1),'L':(5,1.7,.95,1.05),'I':(3,1.24,1.0,1),'T':(9,1,.94,1.05),'X':(6,.9,.93,1.1)}}
 _t=None; FOLGE='schule'
@@ -220,6 +220,74 @@ def stimmung(P,n):                                   # eigene dunkle Musik: tief
     t=P['b32']['s'];k=0                                 # Heimweg: warme, einzelne Töne
     while t<P['b35']['e']: add(mu,pluck((233.1,277.2,349.2,415.3,349.2,311.1)[k%6],2.8,1.3),t,.085); add(mu,pluck((116.5,87.3,92.5)[k//2%3],3,1.1),t,.07 if k%2==0 else 0); t+=1.15;k+=1
     return mu
+W3['oma']={'E':(8,1.3,1.16,1.08),'N':(8,1.3,1.16,1.08),'M':(7,1.6,1.12,1.05),'O':(1,1.12,1.06,1.08),'V':(6,1.0,1.1,1.1),'P':(9,1.05,1.12,1.1),'R':(9,1.12,1.12,1.1)}
+EP2['oma']=[
+('o1','E','Ich und Memo essen heimlich die Hochzeitstorte.',None,.04),
+('o2','E','Die Hochzeit ist morgen. Und sein Papa ist Polizist.',None,.08),
+('o3','M','Bruder, chill! Er kommt erst in fünf Minuten.',None,.05),
+('o4','M','Und er bringt nur ein paar Kollegen mit.',None,.1),
+('o5','E','Schnell! Die Torte in das Polizeiauto. Klappe zu!',None,.1),
+('o6','M','Bruder, da sucht kein Polizist.',None,.45),
+('o7','E','Es klingelt. Es ist die ganze Wache!',None,.1),
+('o8','E','Zehn Polizisten. Ein Tisch. Und wir.','10 Polizisten. Ein Tisch. Und wir.',.12),
+('o9','O','Essen ist fertig!',None,.08),
+('o10','E','Memos Oma gibt mir zwanzig Knödel.','Memos Oma gibt mir 20 Knödel.',.05),
+('o11','E','Aber nach drei Stockwerken Torte hast du null Hunger.',None,.08),
+('o12','O','Iss, mein Junge! Du bist ja ganz dünn!',None,.1),
+('o13','V','Warum hat der Kleine Sahne am Ohr?',None,.1),
+('o14','M','Das ist Sonnencreme!',None,.15),
+('o15','E','Es ist Dezember.',None,.2),
+('o16','E','Memo kaut seit zehn Minuten auf der Serviette.',None,.08),
+('o17','E','Die Knödel müssen weg. Alle in meinen Pulli!',None,.1),
+('o18','O','Aufgegessen! Noch ein Teller!',None,.1),
+('o19','E','Vierzig Knödel. Dann platzt mein Pulli.','40 Knödel. Dann platzt mein Pulli.',.35),
+('o20','E','Es regnet Knödel. Direkt auf das Polizeiauto.',None,.05),
+('o21','E','Und die Sirene geht an!',None,.1),
+('o22','P','Einsatz! Alle raus!',None,.08),
+('o23','E','Zehn Polizisten rennen los. Mit Serviette im Kragen.','10 Polizisten rennen los. Mit Serviette im Kragen.',.1),
+('o24','M','Geschafft!',None,.3),
+('o25','V','Moment. Das kommt doch von hier.',None,.25),
+('o26','E','Er macht die Klappe auf.',None,.35),
+('o27','V','Was ist das denn?',None,.15),
+('o28','O','Mein Nachtisch!',None,.12),
+('o29','E','Oma verteilt die Torte. An die ganze Wache.',None,.08),
+('o30','E','Um Mitternacht verhaftet Memos Papa den Kühlschrank.',None,.08),
+('o31','V','Sie haben das Recht, zu schweigen!',None,.12),
+('o32','R','Oma, was ist da drin?',None,.1),
+('o33','O','Liebe. Und fünf Kilo Zucker.','Liebe. Und 5 Kilo Zucker.',.2),
+('o34','M','Und die Hochzeit morgen?',None,.35),
+('o35','O','Welche Hochzeit?',None,1.3)]
+SFX2['oma']=[('o1',-.05,'pop'),('o1',.5,'mampf'),('o1',1.3,'mampf'),('o2',0,'whoosh'),('o2',('e',-1.0),'trom2'),('o3',0,'whoosh'),('o5',0,'whoosh'),('o5',('e',-.25),'thud'),('o6',('e',.1),'klingel'),('o7',.9,'tuer'),('o7',('e',-.3),'hit2'),('o8',0,'pop'),('o8',1.0,'pop'),('o8',1.6,'boing'),('o9',-.05,'ding'),('o10',('e',-.5),'thud'),('o11',0,'whoosh'),('o12',-.05,'whoosh'),('o13',-.05,'hit2'),('o14',-.05,'boing'),('o15',0,'whoosh'),('o16',.3,'mampf'),('o16',1.1,'mampf'),('o17',.9,'pop'),('o17',1.3,'pop'),('o17',1.7,'pop'),('o18',-.05,'ding'),('o19',.3,'riser2'),('o19',('e',.0),'plopp'),('o20',.2,'boing'),('o20',.7,'pop'),('o20',1.1,'pop'),('o20',1.5,'thud'),('o21',.35,'tatue'),('o22',.2,'tatue'),('o23',.1,'lauf'),('o23',1.1,'lauf'),('o24',-.05,'ding'),('o25',-.1,'rip'),('o25',('e',.0),'heart'),('o26',.3,'knarz'),('o26',('e',.0),'hit2'),('o28',-.05,'ding'),('o29',0,'whoosh'),('o30',0,'whoosh'),('o30',('e',-.35),'klick3'),('o31',-.05,'hit2'),('o33',-.05,'glanz'),('o34',-.05,'pop'),('o35',-.15,'rip'),('o35',('e',.15),'boing'),('o35',('e',.55),'tada')]
+_S5=S
+def S(n):
+    if n=='mampf': t=t_(.3); return lp(noise(.3),5)*(np.exp(-22*t)+.9*np.exp(-26*np.abs(t-.15)))*1.3
+    if n=='trom2': t=t_(.5); return np.sin(2*np.pi*(90*t+6*np.exp(-20*t)))*np.exp(-9*t)*.9
+    if n=='hit2': t=t_(.7); return np.sin(2*np.pi*(62*t+4*(1-np.exp(-18*t))))*np.exp(-6*t)*.9+lp(noise(.7),25)*np.exp(-12*t)*1.4
+    if n=='klingel': return np.concatenate([pluck(988,.28,6),pluck(784,.7,4)])*.8
+    if n=='riser2': t=t_(1.6); return np.sin(2*np.pi*(180*t+190*t*t))*(t/1.6)**2*.3*(.6+.4*np.sin(2*np.pi*14*t))
+    if n=='plopp': t=t_(.3); return (np.sin(2*np.pi*(260*t+900*t*t))*np.exp(-13*t)+lp(noise(.3),4)*np.exp(-40*t))*1.2
+    if n=='tatue': t=t_(1.6); f=np.where((t%.8)<.4,440,587); return lp(np.sign(np.sin(2*np.pi*np.cumsum(f)/SR)),7)*.26*np.minimum(1,(1.6-t)*8)
+    if n=='lauf': t=t_(.9); return lp(noise(.9),18)*2.6*np.maximum(0,np.sin(2*np.pi*9*t))**6
+    if n=='knarz': t=t_(.5); return lp(((np.cumsum(170+120*t+40*np.sin(2*np.pi*11*t))/SR)%1)*2-1,5)*np.sin(np.pi*t/.5)*.35
+    if n=='klick3': t=t_(.25); return (np.sin(2*np.pi*2300*t)*np.exp(-45*t)+np.sin(2*np.pi*3100*t)*np.exp(-60*np.abs(t-.09)))*.45
+    return _S5(n)
+def huepf(P,n):                                          # eigene fröhlich-freche Musik: Tuba-Bass, Zupfer, Schnipser (101 Schläge je Minute)
+    mu=np.zeros(n);b=60/101;t=0;k=0;ak=[(65.4,(262,330,392)),(65.4,(262,330,392)),(87.3,(262,349,440)),(98,(247,294,392))];mel=[784,0,659,784,880,784,659,0,587,659,698,587,659,0,523,0]
+    def tuba(f): x=t_(.3); return lp(np.sin(2*np.pi*f*x)+.45*np.sin(4*np.pi*f*x)+.2*np.sin(6*np.pi*f*x),3)*np.exp(-7*x)*np.minimum(1,x*90)
+    pausen=[(P['o15']['s']-.05,P['o15']['e']+.15),(P['o25']['s']-.1,P['o27']['e']+.05),(P['o35']['s']-.15,P['o35']['e']+.45)];eng=(P['o20']['s'],P['o24']['e'])
+    while t<n/SR-.05:
+        r,cc=ak[(k//4)%4];still=any(a<=t<z for a,z in pausen);wild=eng[0]<=t<eng[1]
+        if not still:
+            add(mu,tuba(r if k%2==0 else r*1.498),t,.34)
+            for f in cc: add(mu,pluck(f,.16,18),t+b/2,.085)
+            if k%2: add(mu,lp(noise(.05),2)*np.exp(-60*t_(.05)),t,.35)
+            add(mu,noise(.03)*np.exp(-120*t_(.03)),t+b/2,.10)
+            m=mel[k%16]
+            if m: add(mu,pluck(m,.3,9),t,.10)
+            if wild:
+                for q in range(4): add(mu,pluck(cc[q%3]*2,.1,24),t+q*b/4,.08)
+        t+=b;k+=1
+    return mu
 _src=open('audio2.py').read(); _b=_src[_src.index('def build2'):_src.rindex('for e in sys.argv')].replace("P['p7']['s']","P[KIPP[ep]]['s']").replace("P[id]['s']+o,.36)","(P[id]['s']+o if not isinstance(o,tuple) else P[id]['e']+o[1]),.36)")
-_b=_b.replace("    duck=1-","    if ep=='bus': mu=stimmung(P,n)\n    duck=1-");exec(_b)
+_b=_b.replace("    duck=1-","    if ep=='bus': mu=stimmung(P,n)\n    if ep=='oma': mu=huepf(P,n)\n    duck=1-");exec(_b)
 for e in _a or ['schule']: FOLGE=e; build2(e)

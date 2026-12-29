@@ -56,3 +56,12 @@ Gemessen an drei Beispielvideos (je 576×1024, 30 fps, ohne TikTok-Abspann).
 - **Untertitel:** runde Schrift (Fredoka), weiß, nur das gesprochene Wort in der Farbe der Person, 2–4 Wörter
 - **Ton:** fast keine Melodie: tiefer Dauerton (55–120 Hz), Regen, einzelne Geräusche, viel Stille
 - Eigene Geschichten, Figuren und Musik machen, nichts kopieren
+
+## Referenz (hochgeladen): @babytoni01, zwei Kleinkinder am Tisch voller Polizisten (Bild, Untertitel und Ton ausgewertet)
+- 63 s Inhalt, 30 fps, −10,8 LUFS, 63 Schnitte (etwa jede Sekunde einer)
+- **Muster:** Ich-Erzähler mit Geheimnis ab Sekunde 0 → Versteck an der dümmsten Stelle (Spielzeug-Polizeiauto) → ganze Wache kommt zum Essen → Oma füllt den Teller immer weiter, Zahlen steigen → Kinder verstecken Essen, Kleidung platzt → Essen fällt auf das Auto, Sirene → alle rennen raus, „Zu früh gefreut“ → Klappe auf → Oma hält es für ihre Zutat → alle essen davon → absurde Polizei-Pointe → Schlusssatz der Oma dreht alles
+- **Kniff:** ein kleiner Gegenstand, ein Raum, jeder Satz ein eigener Witz mit eigenem Bild
+- **Bild:** weicher 3D-Knete-Look ohne Konturen, helles warmes Licht, weiche Schatten; riesige runde Kinderköpfe mit glänzenden Augen, eckige Polizistenköpfe, volle bunte Küche
+- **Text:** breite fette Schrift, weiß mit gelben Schlüsselwörtern, 1–3 Wörter, dazu große schräge gelbe Comic-Wörter (Zahlen und Geräusche)
+- **Ton:** schnelle Erzählerstimme, fröhlich-freche Zupfmusik (rund 101 Schläge je Minute), Musikstopp vor den Pointen
+- Drogen bei Kinderfiguren nicht übernehmen: harmloses Geheimnis nehmen (bei uns die Hochzeitstorte). Eigene Geschichte, Figuren und Musik
