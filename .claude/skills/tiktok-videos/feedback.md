@@ -3,6 +3,7 @@ Neueste Einträge oben. Jede „Dauerregel“ gilt für alle künftigen Videos.
 
 | Datum | Feedback | Dauerregel | Nische |
 |---|---|---|---|
+| 2026-12-29 | „Das erste Video war gut. Aber die Stimmen sind nicht gut.“ | Die alten Piper-Stimmen (Thorsten, Kerstin) nicht mehr verwenden. Neue Stimmen aus `engine/proben.py` (Nr. 1–20, Supertonic 3); welche Nummer zu welcher Rolle gehört, wählt der Nutzer (Auswahl offen). Bei neuen Rollen zuerst Stimmproben schicken | alle |
 | 2026-12-29 | „alles soll auf Deutsch sein“ | Sprache, Texte im Bild, Antworten und Captions immer auf Deutsch | alle |
 | 2026-12-29 | „analysiere die richtig, jede Kleinigkeit“ | Referenzvideos immer komplett auswerten: Bild pro Sekunde, Schnitte, Sprache, Text, Ton | alle |
 | 2026-12-29 | „wenn ich dir Feedback gebe, dass du es verbesserst immer“ | Feedback sofort umsetzen, hier eintragen, neue Fassung schicken | alle |

@@ -38,6 +38,8 @@ export function person(o){
  sph(.042,mat(o.nose||'#e8ae86',.6),[0,-.03,.245],hd,[1,.9,1]);
  // Haare: Kugelkappe mit Ausschnitt fürs Gesicht
  if(!o.bald){const c=mesh(new THREE.SphereGeometry(.262,40,24,0,Math.PI*2,0,Math.PI*.42),hair,[0,.012,-.012],hd,[-.33,0,0]);c.scale.set(.97,1.08,1);hair.side=THREE.DoubleSide;}
+ if(o.curly)for(let i=0;i<26;i++){const a=i*2.4,e=.35+h(i)*1.1;sph(.062+h(i+.3)*.02,hair,[Math.sin(a)*Math.cos(e)*.25,.05+Math.sin(e)*.235,Math.cos(a)*Math.cos(e)*.235-.03],hd)}
+ if(o.quiff)for(let i=0;i<5;i++)sph(.07,hair,[(i-2)*.065,.235+.02*Math.cos(i-2),.1+.02*Math.cos(i-2)],hd,[1,.95,1.25]);
  if(o.mullet){const c=sph(.15,hair,[0,-.17,-.16],hd,[1.15,1.35,.62]);for(let i=0;i<5;i++)sph(.06,hair,[(i-2)*.07,.205+.015*Math.cos(i-2),.13],hd,[1,.75,1.1])}
  if(o.bun){sph(.105,hair,[0,.29,-.07],hd);for(const s of[-1,1])sph(.09,hair,[s*.205,.03,-.06],hd,[.6,1.4,1])}
  if(o.helmet){const m=mat(o.helmet,.25);const c=mesh(new THREE.SphereGeometry(.285,40,20,0,Math.PI*2,0,Math.PI*.5),m,[0,.06,0],hd);cyl(.33,.34,.025,m,[0,.065,.03],hd);box(.04,.05,.5,'#fff176',[0,.33,0],hd,.02);}

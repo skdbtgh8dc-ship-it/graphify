@@ -21,7 +21,7 @@ description: Erstellt und verbessert deutsche animierte TikTok-Videos (9:16) in 
 | Feedback | Stelle |
 |---|---|
 | zu schnell / zu langsam | `V` (Tempo) und Pausen in `EP` / `EP2` |
-| Stimme gefällt nicht | `V`: Modell, Emotion, Tonhöhe |
+| Stimme gefällt nicht | Neue Proben mit `engine/proben.py` erzeugen und schicken, Nutzer wählt die Nummer; danach `V` und `say()` anpassen |
 | Musik zu laut / leise | `g`, `duck` in `audio.py`; `mu*duck*.75` in `audio2.py` |
 | Untertitel (Größe, Ort, Farbe) | Ende von `main.js` / `grusel.js`, `hud()` in `pov.js` |
 | langweiliger Anfang | erste Zeile und erste Einstellung neu; Pointe andeuten |
@@ -42,7 +42,7 @@ description: Erstellt und verbessert deutsche animierte TikTok-Videos (9:16) in 
 
 | Nische | Skript | Folgen als Vorlage |
 |---|---|---|
-| 3D-Komik | `js/bundle.js` (aus `main.js`, `world.js`) | `einkauf`, `grill` |
+| 3D-Komik | `js/bundle.js` (aus `main.js`, `world.js`) | `einkauf`, `grill`, `klasse` |
 | Gruselsage | `js/grusel.js` | `aufhocker` |
 | POV-Story | `js/pov_b.js` (aus `pov.js`, `world.js`) | `pfand` |
 

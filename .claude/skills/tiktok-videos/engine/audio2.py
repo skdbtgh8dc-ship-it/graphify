@@ -1,5 +1,5 @@
 import sys
-src=open('audio.py').read().replace("for e in EP: build(e)",""); exec(src)
+src=open('audio.py').read().replace("for e in sys.argv[1:] or EP: build(e)",""); exec(src)
 V.update({'H':('high',0,.93,.95),'D':('emo',4,.92,1.06),'M':('ker',0,.92,1.07),'K':('ker',0,.9,.96),'C':('emo',4,.9,.86)})
 _S=S
 def S(n):

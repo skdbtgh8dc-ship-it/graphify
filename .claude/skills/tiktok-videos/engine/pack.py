@@ -1,5 +1,5 @@
 import json,os,shutil,subprocess
-T={'einkauf':('17 Tüten auf einmal','js/bundle.js'),'grill':('Der Grillmeister','js/bundle.js'),'aufhocker':('Der Aufhocker','js/grusel.js'),'pfand':('Der Pfandautomat Teil 1','js/pov_b.js')}
+T={'klasse':('Ist doch alles das Gleiche','js/bundle.js'),'einkauf':('17 Tüten auf einmal','js/bundle.js'),'grill':('Der Grillmeister','js/bundle.js'),'aufhocker':('Der Aufhocker','js/grusel.js'),'pfand':('Der Pfandautomat Teil 1','js/pov_b.js')}
 for e,(t,js) in T.items():
     d=f'projekte/{e}'; os.makedirs(d+'/assets',exist_ok=True)
     subprocess.run(['ffmpeg','-v','error','-y','-i',f'out/{e}.wav','-af','loudnorm=I=-14:TP=-1.2:LRA=9','-ar','48000','-b:a','192k',f'{d}/assets/ton.m4a'],check=True)
