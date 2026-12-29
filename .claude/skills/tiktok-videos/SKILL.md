@@ -64,6 +64,7 @@ description: Erstellt und verbessert deutsche animierte TikTok-Videos (9:16) in 
 | Kulissen-Thriller | `js/take_b.js` (`mk_take.py`), Ton `audio3.py take` (Musik `studio`) | `take` (Klappe 42: Stadt löst sich auf, Regieraum, Halle, Schleife am Ende) |
 | Fortsetzungen | `js/<folge>_b.js`, Ton `audio3.py <folge>` | `shem2`, `laterne2`, `bad2`, `reise2`, `fenster2` (`mk_fenster2.py`), `bruder2` (`mk_bruder2.py`); übernehmen Figuren und Räume aus Teil 1 und ersetzen nur Schnittliste und Szenen |
 | Fakten-Horror | `js/silv_b.js` (`mk_silv.py`), Ton `audio3.py silv` (Musik `nulluhr`) | `silv` (Null Uhr; wartet auf die Adam-Stimme) |
+| Was-wenn-Höhe aus Ich-Sicht | `js/pogo_b.js` (`mk_pogo.py`), Ton **`ton_pogo.py`** (feste Zeiten, Sprungplan `J` steuert Bild und Ton) | `pogo` (Pogo-Stick, 2 bis 200 m, große Stadt aus `InstancedMesh`) |
 | Profilbild | `node profil_bild.js <ziel.png> 40` mit `js/profil_b.js` | KnetKopfKino |
 | POV-Laden (neuester Look) | `js/karten_b.js`, Ton `audio3.py karten`, Schrift `js/schrift.css`, Ausgabe `runs.sh karten <name>` | `karten` (Teil 1: Can zieht 10.000 € und teilt nicht, in seiner leeren Packung steckt die Diamantkarte) |
 | POV-Story | `js/pov_b.js` (aus `pov.js`, `world.js`) | `pfand` |
@@ -75,6 +76,7 @@ Fertige Datei immer mit `bash engine/endcheck.sh <mp4> <name>` prüfen (Bildzahl
 Dunkle Szenen fürs Handy aufhellen: Farben heller anlegen oder beim Zusammenfügen `eq=gamma=1.38:contrast=1.06:saturation=1.08` auf die dunklen Teile legen.
 
 ## Technik-Notizen
+- Lebt ein Video von Stille und Lärm (wie `pogo`), `ton.m4a` nach `pack.py` mit fester Verstärkung (`volume` und `alimiter`) neu schreiben, sonst hebt `loudnorm` die Stille an.
 - Reihenfolge vor dem Rendern: `audio3.py`, `asr3.py`, `schnitte.js`, dann **`pack.py <folge>`** und erst danach `runs.sh`. Ohne `pack.py` fehlt der Ton und es entsteht keine Datei.
 - Nahaufnahmen von Armen immer mit deutlicher Hand (Finger, Daumen, Nägel) und Ärmel zeigen. Neue Figuren nie in hautfarbener Hose.
 - `W3[folge]` = (Stimme, Tonhöhe, Tempo, Lautstärke). Tonhöhe unter etwa .5 stürzt ab.

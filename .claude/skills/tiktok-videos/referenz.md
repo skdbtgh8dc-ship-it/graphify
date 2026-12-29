@@ -127,3 +127,9 @@ Gemessen an drei Beispielvideos (je 576×1024, 30 fps, ohne TikTok-Abspann).
 - **Muster:** Fröhlicher Satz bricht ab („In dieser Stadt hat jeder…“) → Unfall → Kamera springt in den Regieraum → Stadt löst sich auf → leere Halle → „Bleib einfach stehen“ → Flucht hinter die Kulissen → „Wir sind Schauspieler, so wie du“ → heimliche Notiz auf dem Arm → Gedächtnis gelöscht → neue Stadt, gleicher Satz → die Notiz
 - **Kniff:** Ende führt zurück zum Anfang (Schleife), die Zuschauer wissen mehr als die Figur
 - **Bild:** 34 Schnitte, heile Stadt bunt, Halle graublau, Alarm rot. **Text:** ein Wort auf einmal, Farbe je Rolle (Junge gelb, Regie weiß, Schauspieler hellblau), knapp unter der Mitte. **Ton:** fröhliches Zupfen, dann dunkler Dauerton, schneller Puls auf der Flucht
+
+## Referenz per Link: @dash.animations, Pogo-Stick springt jedes Mal höher (45 s, 525.000 Aufrufe)
+- **Muster:** Frage „Was, wenn …“ → acht Sprünge, Höhe etwa verdoppelt (2, 4, 8, 16, 32, 60, 100, 200 m) → je Sprung ein neues Detail (Storch, Riss, Kirchturm, ganze Stadt, Wildgänse) → Feder bricht am höchsten Punkt → freier Fall → Schwarzbild kurz vor dem Boden
+- **Landungen bei:** 0,45 / 1,75 / 4,15 / 6,5 / 10,3 / 15,5 / 22,6 / 31,75 / 44,7 s
+- **Bild:** kein Schnitt, Blick beim Abspringen und Fallen nach unten (Lenker, Hände, Beine), oben zum Horizont; Höhenanzeige links, im Fallen rot
+- **Text:** Dialog in Anführungszeichen wird gesprochen, Erzähltext ist nur geschrieben. **Ton:** keine Musik, Federn, Wind nach Tempo, oben fast still
