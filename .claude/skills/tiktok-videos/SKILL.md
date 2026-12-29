@@ -76,6 +76,7 @@ Fertige Datei immer mit `bash engine/endcheck.sh <mp4> <name>` prüfen (Bildzahl
 Dunkle Szenen fürs Handy aufhellen: Farben heller anlegen oder beim Zusammenfügen `eq=gamma=1.38:contrast=1.06:saturation=1.08` auf die dunklen Teile legen.
 
 ## Technik-Notizen
+- Große Höhen: die Nahgrenze der Kamera (`cam.near`) mit der Höhe wachsen lassen, sonst flackern Straßen und Wiesen ineinander (siehe `pogo.js`).
 - Lebt ein Video von Stille und Lärm (wie `pogo`), `ton.m4a` nach `pack.py` mit fester Verstärkung (`volume` und `alimiter`) neu schreiben, sonst hebt `loudnorm` die Stille an.
 - Reihenfolge vor dem Rendern: `audio3.py`, `asr3.py`, `schnitte.js`, dann **`pack.py <folge>`** und erst danach `runs.sh`. Ohne `pack.py` fehlt der Ton und es entsteht keine Datei.
 - Nahaufnahmen von Armen immer mit deutlicher Hand (Finger, Daumen, Nägel) und Ärmel zeigen. Neue Figuren nie in hautfarbener Hose.
