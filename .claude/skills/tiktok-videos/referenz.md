@@ -122,3 +122,8 @@ Gemessen an drei Beispielvideos (je 576×1024, 30 fps, ohne TikTok-Abspann).
 - **Muster:** Kleine nette Geste an einen stummen Riesen → ein Jahr später unschuldig im Gefängnis → alle gegen dich → er steht auf, Stille → er beschützt dich mit einem Blick → Luxuszelle → neuer Gegner muss sich setzen → Freilassung → „Mir gehört das Gefängnis“
 - **Kniff:** Die Münze hängt als Anhänger an seiner Kette. Sehr kurze Hauptsätze in Du-Form, Schnitt alle 1,3 s, jeder Satz ein eigenes Bild
 - **Bild:** hell, Orange gegen Weiß, Boss in Schwarz, viele gleiche Figuren in Reihen. **Text:** ein Wort auf einmal, Schlusswort gelb und größer. **Ton:** etwa 82 BPM, d-Moll, dunkler Beat mit gezupfter Gitarre
+
+## Referenz per Link: @neyroblox23, die Stadt ist nur Kulisse (65 s, 8,2 Mio. Aufrufe)
+- **Muster:** Fröhlicher Satz bricht ab („In dieser Stadt hat jeder…“) → Unfall → Kamera springt in den Regieraum → Stadt löst sich auf → leere Halle → „Bleib einfach stehen“ → Flucht hinter die Kulissen → „Wir sind Schauspieler, so wie du“ → heimliche Notiz auf dem Arm → Gedächtnis gelöscht → neue Stadt, gleicher Satz → die Notiz
+- **Kniff:** Ende führt zurück zum Anfang (Schleife), die Zuschauer wissen mehr als die Figur
+- **Bild:** 34 Schnitte, heile Stadt bunt, Halle graublau, Alarm rot. **Text:** ein Wort auf einmal, Farbe je Rolle (Junge gelb, Regie weiß, Schauspieler hellblau), knapp unter der Mitte. **Ton:** fröhliches Zupfen, dann dunkler Dauerton, schneller Puls auf der Flucht

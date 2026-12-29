@@ -3,6 +3,8 @@ Neueste Einträge oben. Jede „Dauerregel“ gilt für alle künftigen Videos.
 
 | Datum | Feedback | Dauerregel | Nische |
 |---|---|---|---|
+| 2026-12-29 | Link @neyroblox23 (Stadt ist eine Filmkulisse): „Mach das 1zu1 nach auf deutsch“ | Gleicher Ablauf und gleiche Einstellungen, eigene Knetfiguren statt Spielfiguren, eigener Text und eigene Musik. Neue Links kommen vor offene Fortsetzungen. Fassung `engine/js/take.js`. Rückmeldung steht aus | Knete-Thriller |
+| 2026-12-29 | „Ja mach alle teil 2“ | Fortsetzungen lösen die Frage aus Teil 1 auf, greifen einen Gegenstand wieder auf und enden mit neuer Wendung. Fassungen: `shem2`, `laterne2`, `bad2`, `reise2`, `fenster2`, `bruder2`. Rückmeldung steht aus | alle |
 | 2026-12-29 | Link @eckigerzaehlt (50 Cent, Gefängnis), ohne eigene Worte | Gleicher Ablauf in Knete-Qualität, eigener Gegenstand (Euro am Parkautomaten) und eigener Text. Fassung `engine/js/boss.js`. Rückmeldung steht aus | Boss-Story |
 | 2026-12-29 | Link @uberlebenskunstler1 (falscher Bruder), ohne eigene Worte | Kommt nur ein Link, das Video in der Knete-Qualität des Kanals nachbauen: gleicher Ablauf, eigener Text, eigene Musik, ernst bleiben. Fassung `engine/js/bruder.js`. Rückmeldung steht aus | Horror |
 | 2026-12-29 | „er soll Memo heißen“, „ich brauche schneller das Video“ | Die Lieblingsfigur (schwarze Haare, Goldkette, Zigarette am Ohr, rote Augen) heißt Memo. Videos immer mit `RW=720` rendern (Standard in `runs.sh`): 3D kleiner, Schrift scharf, etwa ein Drittel schneller | alle |

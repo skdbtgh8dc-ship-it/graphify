@@ -61,6 +61,9 @@ description: Erstellt und verbessert deutsche animierte TikTok-Videos (9:16) in 
 | Boss-Story | `js/boss_b.js` (`mk_boss.py`), Ton `audio3.py boss` (Musik `hofgang`) | `boss` (Der Euro: Gefängnis-Boss mit Vollbart, Goldkette, Tattoos; `menge()` zeichnet viele Figuren schnell) |
 | Regel-Horror | `js/bruder_b.js` (`mk_bruder.py`), Ton `audio3.py bruder` (Musik `unheil`) | `bruder` (Der falsche Bruder: sechs Anzeichen, zwei Regeln, A oder B) |
 | Traumwelt-Komik | `js/mathe_b.js` (`mk_mathe.py`), Ton `audio3.py mathe` (Musik `streicher`) | `mathe` (Prüfung mit deinem Bro, Leuchtkeks, glutrote Augen, vier Welten) |
+| Kulissen-Thriller | `js/take_b.js` (`mk_take.py`), Ton `audio3.py take` (Musik `studio`) | `take` (Klappe 42: Stadt löst sich auf, Regieraum, Halle, Schleife am Ende) |
+| Fortsetzungen | `js/<folge>_b.js`, Ton `audio3.py <folge>` | `shem2`, `laterne2`, `bad2`, `reise2`, `fenster2` (`mk_fenster2.py`), `bruder2` (`mk_bruder2.py`); übernehmen Figuren und Räume aus Teil 1 und ersetzen nur Schnittliste und Szenen |
+| Fakten-Horror | `js/silv_b.js` (`mk_silv.py`), Ton `audio3.py silv` (Musik `nulluhr`) | `silv` (Null Uhr; wartet auf die Adam-Stimme) |
 | Profilbild | `node profil_bild.js <ziel.png> 40` mit `js/profil_b.js` | KnetKopfKino |
 | POV-Laden (neuester Look) | `js/karten_b.js`, Ton `audio3.py karten`, Schrift `js/schrift.css`, Ausgabe `runs.sh karten <name>` | `karten` (Teil 1: Can zieht 10.000 € und teilt nicht, in seiner leeren Packung steckt die Diamantkarte) |
 | POV-Story | `js/pov_b.js` (aus `pov.js`, `world.js`) | `pfand` |
@@ -72,6 +75,8 @@ Fertige Datei immer mit `bash engine/endcheck.sh <mp4> <name>` prüfen (Bildzahl
 Dunkle Szenen fürs Handy aufhellen: Farben heller anlegen oder beim Zusammenfügen `eq=gamma=1.38:contrast=1.06:saturation=1.08` auf die dunklen Teile legen.
 
 ## Technik-Notizen
+- Reihenfolge vor dem Rendern: `audio3.py`, `asr3.py`, `schnitte.js`, dann **`pack.py <folge>`** und erst danach `runs.sh`. Ohne `pack.py` fehlt der Ton und es entsteht keine Datei.
+- Nahaufnahmen von Armen immer mit deutlicher Hand (Finger, Daumen, Nägel) und Ärmel zeigen. Neue Figuren nie in hautfarbener Hose.
 - `W3[folge]` = (Stimme, Tonhöhe, Tempo, Lautstärke). Tonhöhe unter etwa .5 stürzt ab.
 - Undeutliche Sätze mit `ve/bin/python prob.py <folge> <rolle> "Satz A" "Satz B"` vergleichen und umformulieren. Sehr kurze Ausrufe klingen oft undeutlich, ein ganzer Satz hilft.
 - `fig.pose({auge})`: höher = weiter offen (.9 weit aufgerissen). Glutrote Augen: Material mit `toneMapped=false`, dunkelroter Farbe, rein rotem Leuchten und rotem Schein wie in `mathe.js`; zu viel Leuchten wird rosa.
