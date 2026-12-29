@@ -58,6 +58,7 @@ description: Erstellt und verbessert deutsche animierte TikTok-Videos (9:16) in 
 | Fahrprüfung im Nebel | `js/fahr_b.js` (gebaut mit `mk_fahr.py`), Ton `audio3.py fahr` | `fahr` (Auto, Roller, Nebel; Pointe: Prüfung ist erst morgen) |
 | Hektik-Komik mit Countdown | `js/anne_b.js` (`mk_anne.py`), Ton `audio3.py anne` | `anne` (Anne kommt in 5 Minuten, Shem, rote Augen, Sofa auf Rädern) |
 | Was-wenn-Fahrt aus Ich-Sicht | `js/rad_b.js` (`mk_rad.py`), Ton `audio3.py rad` | `rad` (Fahrrad ohne Bremse, Tempoanzeige, Straße aus der Tempokurve) |
+| Boss-Story | `js/boss_b.js` (`mk_boss.py`), Ton `audio3.py boss` (Musik `hofgang`) | `boss` (Der Euro: Gefängnis-Boss mit Vollbart, Goldkette, Tattoos; `menge()` zeichnet viele Figuren schnell) |
 | Regel-Horror | `js/bruder_b.js` (`mk_bruder.py`), Ton `audio3.py bruder` (Musik `unheil`) | `bruder` (Der falsche Bruder: sechs Anzeichen, zwei Regeln, A oder B) |
 | Traumwelt-Komik | `js/mathe_b.js` (`mk_mathe.py`), Ton `audio3.py mathe` (Musik `streicher`) | `mathe` (Prüfung mit deinem Bro, Leuchtkeks, glutrote Augen, vier Welten) |
 | Profilbild | `node profil_bild.js <ziel.png> 40` mit `js/profil_b.js` | KnetKopfKino |
@@ -76,3 +77,5 @@ Dunkle Szenen fürs Handy aufhellen: Farben heller anlegen oder beim Zusammenfü
 - `fig.pose({auge})`: höher = weiter offen (.9 weit aufgerissen). Glutrote Augen: Material mit `toneMapped=false`, dunkelroter Farbe, rein rotem Leuchten und rotem Schein wie in `mathe.js`; zu viel Leuchten wird rosa.
 - Einzelbilder an bestimmten Sekunden: `node einzel.js <folge> js/<folge>_b.js bild.jpg t1,t2`. Vor dem Rendern jede neue Einstellung ansehen (Figur im Bild? etwas vor dem Mund?).
 - Auf Hintergrundjobs mit `kill -0 PID` warten, nie mit `pgrep -f` auf einen Text, der im eigenen Befehl steht.
+
+- Nach dem Rendern in `endcheck.sh` auch die Spitze prüfen (unter −1 dB); `pack.py` begrenzt sie.

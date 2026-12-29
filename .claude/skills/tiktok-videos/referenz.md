@@ -117,3 +117,8 @@ Gemessen an drei Beispielvideos (je 576×1024, 30 fps, ohne TikTok-Abspann).
 - **Muster:** Vertrauter Mensch kommt nach Hause → Hund knurrt → falscher Spitzname → Regel 1 → Fangfrage zu etwas, das es nie gab → Regel 2 → nachts eine Stunde im Flur → Merkmal auf der falschen Seite → Tasche: Ausweis mit fremdem Namen, zerstörtes Handy → er steht in der Tür und kennt den richtigen Spitznamen → A oder B
 - **Bild:** Zähler „ANZEICHEN n/6“ mit sechs Symbolen durchgehend oben, jedes Anzeichen blinkt mit Schild auf, Regeln auf schwarzem Balken, Uhrzeiten und Jahreszahlen als Schild, Schnitt etwa alle 2 s
 - **Text:** ganze Zeile sichtbar, noch nicht Gesprochenes grau, Schlüsselwörter rot. **Ton:** ruhiger Erzähler in Du-Form, dunkler Dauerton mit langsamem Puls, Stille vor den Schrecken
+
+## Referenz per Link: @eckigerzaehlt, 50 Cent und das Gefängnis (72 s)
+- **Muster:** Kleine nette Geste an einen stummen Riesen → ein Jahr später unschuldig im Gefängnis → alle gegen dich → er steht auf, Stille → er beschützt dich mit einem Blick → Luxuszelle → neuer Gegner muss sich setzen → Freilassung → „Mir gehört das Gefängnis“
+- **Kniff:** Die Münze hängt als Anhänger an seiner Kette. Sehr kurze Hauptsätze in Du-Form, Schnitt alle 1,3 s, jeder Satz ein eigenes Bild
+- **Bild:** hell, Orange gegen Weiß, Boss in Schwarz, viele gleiche Figuren in Reihen. **Text:** ein Wort auf einmal, Schlusswort gelb und größer. **Ton:** etwa 82 BPM, d-Moll, dunkler Beat mit gezupfter Gitarre

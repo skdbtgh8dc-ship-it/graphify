@@ -1169,6 +1169,65 @@ def unheil(P,n):                                     # eigene Musik: tiefer Daue
     import os
     return mu*lu*np.clip((T-tt)/1.2,0,1)*(0 if os.environ.get('OHNE') else 1)
 
+# ---------- Der Euro (Gefängnis-Boss, eigene Fassung)
+KIPP['boss']='b4'
+W3['boss']={'E':(9,1.0,1.08,1.12),'B':(8,.82,.92,1.2),'G':(5,.84,.98,1.12),'N':(7,.92,1.0,1.12),'D':(2,1.0,1.02,1.1),'K':(5,1.16,1.02,1.1)}
+EP2['boss']=[
+('z1','E','Ein fremder Mann steht am Parkautomaten. Ihm fehlt genau ein Euro.',None,.1),
+('z2','E','Du gibst ihm deinen.',None,.15),
+('z3','E','Der Mann ist riesig. Und er sagt kein Wort.',None,.12),
+('z4','E','Er merkt sich nur dein Gesicht.',None,.25),
+('z5','E','Ein Jahr später verhaftet die Polizei den Falschen. Nämlich dich.',None,.15),
+('z6','E','Du kommst in das härteste Gefängnis im ganzen Land.',None,.25),
+('z7','E','Im Speisesaal drehen sich dreihundert Köpfe zu dir um.',None,.12),
+('z8','E','Einer zieht dir einfach dein Tablett weg.',None,.1),
+('g1','G','Dein Essen ist jetzt mein Essen!',None,.2),
+('z9','E','Alle lachen. Da steht ganz hinten jemand auf.',None,.3),
+('z10','E','Plötzlich ist es still. Sogar die Wärter schauen auf ihre Schuhe.',None,.2),
+('z11','E','Es ist der Mann vom Parkautomaten. Dein Euro hängt an seiner Kette.',None,.25),
+('b1','B','Wer hat ihm das Tablett weggenommen?',None,.35),
+('z12','E','Du bekommst es sofort zurück. Und von allen anderen den Nachtisch dazu.',None,.2),
+('z13','E','In deiner Zelle liegt nur eine alte Matratze.',None,.12),
+('z14','E','Der Boss schaut den Wärter an. Nur ganz kurz.',None,.2),
+('z15','E','Am nächsten Tag hast du ein großes Bett, einen Fernseher, und der Wärter klingelt, bevor er reinkommt.',None,.25),
+('z16','E','Dann kommt ein Neuer. Acht Wärter müssen ihn festhalten.',None,.12),
+('n1','N','Der Kleine da arbeitet ab heute für mich!',None,.3),
+('z17','E','Der Boss klappt langsam sein Buch zu. Hinter ihm stehen dreihundert Männer auf.',None,.3),
+('b2','B','Du setzt dich jetzt hin.',None,.4),
+('z18','E','Der Neue setzt sich hin. Die acht Wärter auch.',None,.25),
+('z19','E','Dann kommt die Direktorin.',None,.08),
+('d1','D','Das war ein Irrtum. Sie dürfen nach Hause.',None,.2),
+('z20','E','Dreihundert Männer trommeln zum Abschied. Nur für dich.',None,.25),
+('z21','E','Der Boss bringt dich bis zum Tor.',None,.12),
+('k1','K','Warum hast du mir eigentlich geholfen?',None,.35),
+('b3','B','Alle sind an mir vorbeigegangen. Nur du nicht.',None,.35),
+('z22','E','Das Tor geht auf. Und er geht einfach mit raus.',None,.2),
+('k2','K','Warte mal. Darfst du das denn überhaupt?',None,.35),
+('b4','B','Ich war hier nie eingesperrt. Das Gefängnis gehört mir.',None,.2),
+('q1','-',2.0,None,0)]
+SFX2['boss']=[('z1',-.05,'whoosh'),('z2',.35,'glanz'),('z3',-.05,'boom'),('z4',-.08,'whoosh'),('z5',-.1,'siren2'),('z5',('e',-.6),'hit'),('z6',-.08,'whoosh'),('z6',('e',-.25),'boom'),('z7',-.1,'whoosh'),('z8',.9,'rutsch'),('g1',-.08,'hit2'),('z9',-.06,'whoosh'),('z9',('e',-.35),'boom'),('z10',-.05,'click'),('z11',-.08,'step'),('z11',.5,'step'),('z11',('e',-.9),'glanz'),('b1',-.1,'boom'),('z12',-.05,'whoosh'),('z12',2.0,'pop'),('z12',2.4,'pop'),('z12',2.8,'pop'),('z13',-.08,'whoosh'),('z14',('e',-.4),'ding'),('z15',-.08,'tada'),('z15',('e',-1.6),'klingel'),('z16',-.1,'tuer'),('z16',1.4,'step'),('n1',-.08,'hit2'),('z17',1.2,'brett'),('z17',('e',-.9),'riser2'),('b2',-.12,'boom'),('z18',.9,'tritt'),('z18',('e',-.4),'tritt'),('z19',-.08,'whoosh'),('d1',('e',0),'print'),('z20',.1,'trom'),('z20',1.1,'trom2'),('z20',2.0,'trom'),('z21',-.08,'whoosh'),('z22',.0,'knarz'),('k2',-.06,'whoosh'),('b4',-.1,'boom'),('q1',-.35,'hit'),('q1',.0,'glanz')]
+def hofgang(P,n):                                    # eigene Musik: 82 BPM, d-Moll, gezupfte Gitarre, tiefer 808-Bass, trockene Klatsche, Hi-Hats; Pausen vor den Auftritten des Bosses
+    r_=np.random.default_rng(21);mu=np.zeros(n+SR*3);T=n/SR;b=60/82;N_=lambda m:440*2**((m-69)/12);tt=np.arange(n)/SR
+    CH=((38,(62,65,69)),(34,(62,65,70)),(43,(62,67,70)),(33,(61,64,69)));ME=((74,None,72,69),(70,None,69,65),(67,70,None,69),(64,None,61,None))
+    def gi(m,d,v): f=N_(m);x_=t_(d);y=sum(np.sin(2*np.pi*f*k*x_+k)*np.exp(-(1.6+.95*k)*x_)/k**1.15 for k in range(1,9))*np.minimum(1,x_/.003);return v*y[:int(d*SR)]*np.minimum(1,(d-t_(d))[:int(d*SR)]/.05)
+    def ba(m,d): x=t_(d);f=N_(m);return np.tanh(1.7*np.sin(2*np.pi*(f*x+.9*(1-np.exp(-26*x)))))*np.exp(-1.5*x)*np.minimum(1,(d-x)/.05)
+    k=0;t=0.
+    while t<T:
+        q=k%16;ba_,ch=CH[(k//16)%4];ml=ME[(k//16)%4];z=k//16
+        if q in(0,3,6,8,11,14): add(mu,gi(ch[(0,1,2,1,2,0)[(0,3,6,8,11,14).index(q)]]-(12 if q in(0,8) else 0),1.3,.30),t+.006*r_.random(),1)
+        if q%4==0 and ml[q//4] and z%2==1: add(mu,gi(ml[q//4],1.6,.36),t,1)
+        if z>=1:
+            if q in(0,7,10): add(mu,ba(ba_,b*(1.4 if q==0 else .7)),t,.34)
+            if q in(0,10): x=t_(.22);add(mu,np.sin(2*np.pi*(46*x+3.4*(1-np.exp(-34*x))))*np.exp(-15*x),t,.42)
+            if q in(4,12): x=t_(.2);c=noise(.2);c=c-np.convolve(c,np.ones(12)/12,'same');add(mu,c*np.exp(-22*x),t,.17)
+            if q%2==0 or q in(13,15): x=t_(.05);c=noise(.05);c=c-np.convolve(c,np.ones(5)/5,'same');add(mu,c*np.exp(-95*x),t,.055+.02*(q%4==0))
+        k+=1;t=k*b/4
+    mu=mu[:n];lu=np.ones(n)
+    for a,x0,x1 in(('z9',2.1,None),('b1',-.35,None),('b2',-.45,None),('b4',-.4,None)):
+        s0=P[a]['s']+x0;e0={'z9':P['z11']['s'],'b1':P['b1']['e']+.1,'b2':P['b2']['e']+.15,'b4':P['b4']['e']-.1}[a];lu*=1-.88*np.clip(np.minimum((tt-s0)*16,(e0-tt)*16),0,1)
+    L=int(1.1*SR);ir=r_.normal(size=L)*np.exp(-5*np.arange(L)/SR);ir/=np.sqrt((ir**2).sum());m=1<<int(np.ceil(np.log2(n+L)));mu=mu*.9+np.fft.irfft(np.fft.rfft(mu,m)*np.fft.rfft(ir,m),m)[:n]*.16;mu/=np.sqrt((mu**2).mean());import os
+    return mu*.10*lu*np.clip((T-tt)/1.0,0,1)*(0 if os.environ.get('OHNE') else 1)
+
 _src=open('audio2.py').read(); _b=_src[_src.index('def build2'):_src.rindex('for e in sys.argv')].replace("P['p7']['s']","P[KIPP[ep]]['s']").replace("P[id]['s']+o,.36)","(P[id]['s']+o if not isinstance(o,tuple) else P[id]['e']+o[1]),.36)")
-_b=_b.replace("    duck=1-","    if ep=='bus': mu=stimmung(P,n)\n    if ep=='karten2': mu=finale(P,n)\n    if ep=='fenster': mu=nachts(P,n)\n    if ep=='fahr': mu=flott(P,n)\n    if ep=='anne': mu=hibbel(P,n)\n    if ep=='rad': mu=abfahrt(P,n)\n    if ep=='mathe': mu=streicher(P,n)\n    if ep=='papa': mu=abschied(P,n)\n    if ep=='bruder': mu=unheil(P,n)\n    if ep=='bad': mu=jagd(P,n)\n    if ep=='reise': mu=fahrt(P,n)\n    if ep=='augen': mu=disco(P,n)\n    if ep=='faehre': mu=nebel(P,n)\n    if ep=='laterne': mu=grusel(P,n)\n    if ep=='show': mu=elektro(P,n)\n    if ep=='bus2': mu=stimmung2(P,n)\n    if ep in ('oma','shem'): mu=huepf(P,n)\n    duck=1-");exec(_b)
+_b=_b.replace("    duck=1-","    if ep=='bus': mu=stimmung(P,n)\n    if ep=='karten2': mu=finale(P,n)\n    if ep=='fenster': mu=nachts(P,n)\n    if ep=='fahr': mu=flott(P,n)\n    if ep=='anne': mu=hibbel(P,n)\n    if ep=='rad': mu=abfahrt(P,n)\n    if ep=='mathe': mu=streicher(P,n)\n    if ep=='papa': mu=abschied(P,n)\n    if ep=='bruder': mu=unheil(P,n)\n    if ep=='boss': mu=hofgang(P,n)\n    if ep=='bad': mu=jagd(P,n)\n    if ep=='reise': mu=fahrt(P,n)\n    if ep=='augen': mu=disco(P,n)\n    if ep=='faehre': mu=nebel(P,n)\n    if ep=='laterne': mu=grusel(P,n)\n    if ep=='show': mu=elektro(P,n)\n    if ep=='bus2': mu=stimmung2(P,n)\n    if ep in ('oma','shem'): mu=huepf(P,n)\n    duck=1-");exec(_b)
 for e in _a or ['schule']: FOLGE=e; build2(e)
