@@ -3,7 +3,7 @@ import sys,re,st
 _a=sys.argv[1:]
 src=open('audio2.py').read().replace("for e in sys.argv[1:] or EP2: build2(e)","").replace("src=open('audio.py').read()","src=re.sub(r\"(?m)^(from piper|T=\\{).*$\",'',open('audio.py').read())").replace("P['p7']['s']","P[KIPP[ep]]['s']")
 import re; exec(src)
-KIPP={'pfand':'p7','schule':'s10b','schule2':'t10','schule3':'u8','karten':'q1','bus':'b1','oma':'o1'}
+KIPP={'pfand':'p7','schule':'s10b','schule2':'t10','schule3':'u8','karten':'q1','bus':'b1','oma':'o1','bus2':'n1','shem':'o1'}
 # Rolle: (sid, Tonhöhe, Tempo, Lautstärke)
 W3={'schule':{'D':(8,1.24,.93,1.05),'A':(7,1.62,1.0,1),'L':(5,1.7,.95,1.05),'I':(3,1.24,1.0,1),'T':(9,1,.94,1.05),'X':(6,.9,.93,1.1)}}
 _t=None; FOLGE='schule'
@@ -206,7 +206,7 @@ def S(n):
 _say=say
 def say(who,txt):
     x=_say(who,txt)
-    if who=='Q': y=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/SR); x=np.fft.irfft(y*np.clip((f-300)/150,0,1)*np.clip((3400-f)/500,0,1),len(x)); x=np.tanh(x*2.6)*.5
+    if who in 'QB': y=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/SR); x=np.fft.irfft(y*np.clip((f-300)/150,0,1)*np.clip((3400-f)/500,0,1),len(x)); x=np.tanh(x*2.6)*.5
     return x
 def stimmung(P,n):                                   # eigene dunkle Musik: tiefer Dauerton, Regen, spärliche Töne
     tt=np.arange(n)/SR; r=lambda a,b:np.clip((tt-a)/max(.01,b-a),0,1)
@@ -288,6 +288,60 @@ def huepf(P,n):                                          # eigene fröhlich-frec
                 for q in range(4): add(mu,pluck(cc[q%3]*2,.1,24),t+q*b/4,.08)
         t+=b;k+=1
     return mu
+W3['bus2']={**W3['bus'],'M':(9,.9,1.0,1.08),'B':(6,.93,1.02,1.0),'L':(2,1.14,.98,.95)}
+EP2['bus2']=[
+('n1','Q','Der Mann im Bus war nicht allein.',None,.2),
+('n2','Q','Der zweite wartet in ihrer Wohnung.',None,.35),
+('n3','T','Darum geht das Licht nicht an.',None,.35),
+('n4','Q','Bleiben Sie im Bus sitzen! Wir brauchen acht Minuten!',None,.25),
+('n5','T','So viel Zeit hatte Lena auch nicht.',None,1.5),
+('n6','M','Kein Wort.',None,.9),
+('n7','M','Wer ist da unten?',None,.2),
+('n8','F','Das weiß ich nicht.',None,.25),
+('n9','M','Antworte ihm. Er soll verschwinden.',None,.6),
+('n10','B','Guten Abend! Hier ist Ihre Pizza.',None,.7),
+('n11','F','Oh! Die habe ich ganz vergessen.',None,.3),
+('n12','B','War es die scharfe Pizza?',None,.25),
+('n13','F','Nein. Diesmal ganz mild.',None,.3),
+('n14','T','Das heißt, er hat keine Waffe.',None,.35),
+('n15','B','Und für wie viele Personen?',None,.25),
+('n16','F','Nur für zwei.',None,.3),
+('n17','T','Dann ist er allein mit ihr.',None,.45),
+('n18','M','Das dauert zu lange!',None,.3),
+('n19','B','Ich finde die Tür nicht. Machen Sie bitte das Licht an.',None,.35),
+('n20','M','Kein Licht!',None,.35),
+('n21','F','Zu spät.',None,1.3),
+('n22','T','Dritter Stock. Das helle Fenster.',None,.2),
+('n23','O','Wir sehen es. Zugriff!',None,.35),
+('n24','P','Polizei! Auf den Boden!',None,.8),
+('n25','M','Um die Frau ging es doch gar nicht.',None,.3),
+('n26','O','Worum ging es dann?',None,.4),
+('n27','M','Um den Nachtbus.',None,1.1),
+('n28','T','Das Licht ist an, Lena.',None,.35),
+('n29','T','Dieses Mal habe ich gewartet.',None,1.5),
+('n30','L','Ich weiß. Ich habe es gesehen.',None,1.2),
+('n31','T','Lena?',None,.6),
+('n32','L','Nicht umdrehen.',None,.6),
+('n33','L','Fahren Sie los. Der dritte steht vor der Tür.',None,.5),
+('q1','-',3.6,None,0)]
+SFX2['bus2']=[('n1',-.1,'click'),('n2',('e',.0),'hit'),('n3',('e',.05),'heart'),('n4',0,'wisch'),('n5',('e',.15),'tuerbus'),('n5',('e',.8),'step'),('n5',('e',1.15),'step'),('n6',-.2,'hit'),('n6',('e',.2),'klingel'),('n8',('e',.0),'heart'),('n9',('e',.1),'step'),('n9',('e',.4),'click'),('n10',('e',.05),'heart'),('n11',-.1,'wisch'),('n14',-.1,'hit'),('n17',-.1,'hit'),('n18',-.1,'wisch'),('n19',('e',-.3),'riser'),('n20',-.05,'hit'),('n21',('e',.15),'schloss'),('n21',('e',.2),'hit'),('n22',-.1,'wisch'),('n23',('e',.05),'siren2'),('n24',-.12,'thud'),('n24',('e',.2),'klick2'),('n27',-.1,'heart'),('n27',('e',.05),'hit'),('n27',('e',.55),'wind'),('n29',('e',.35),'tuerbus'),('n29',('e',1.0),'schloss'),('n30',('e',.1),'hit'),('n30',('e',.5),'heart'),('n31',('e',.1),'heart'),('n32',('e',.0),'riser'),('n33',('e',.0),'hit'),('q1',.3,'heart'),('q1',.9,'knock'),('q1',1.7,'hit')]
+def stimmung2(P,n):                                  # dunkler Dauerton, Regen, Puls beim Klingel-Dialog, warme Töne am Foto, dann Stille
+    tt=np.arange(n)/SR; r=lambda a,b:np.clip((tt-a)/max(.01,b-a),0,1)
+    d=sum(np.sin(2*np.pi*f*tt+.8*np.sin(2*np.pi*.09*tt*k))*a for k,(f,a) in enumerate(((58.27,.5),(58.7,.35),(69.3,.16),(116.5,.16),(87.3,.12)),1))*(.75+.25*np.sin(2*np.pi*.11*tt))
+    span=.7+.3*r(P['n5']['s'],P['n6']['s'])+.4*r(P['n17']['s'],P['n21']['s'])-.8*r(P['n24']['e'],P['n25']['s'])+.4*r(P['n26']['e'],P['n27']['e'])-.55*r(P['n28']['s']-.4,P['n28']['s'])+.9*r(P['n29']['e'],P['n32']['e'])
+    rain=(rng.uniform(-1,1,n)-lp(rng.uniform(-1,1,n),3))*.010+lp(rng.uniform(-1,1,n),12)*.05
+    mu=d*.17*span+rain*np.clip(r(0,.3),0,1)
+    pl=np.clip(r(P['n9']['e'],P['n11']['s'])-r(P['n21']['e'],P['n21']['e']+.4),0,1)
+    mu+=np.exp(-7*((tt*66/60)%1))*np.sin(2*np.pi*49*tt)*.18*pl
+    t=.8;k=0
+    while t<P['n24']['s']: add(mu,pluck((233.1,277.2,261.6,349.2,220)[k%5],2.6,1.6),t,.05); t+=(2.6,3.4,2.2)[k%3];k+=1
+    t=P['n28']['s']-.4;k=0
+    while t<P['n29']['e']+.6: add(mu,pluck((233.1,277.2,349.2,415.3)[k%4],2.8,1.3),t,.085); add(mu,pluck((116.5,87.3)[k//2%2],3,1.1),t,.07 if k%2==0 else 0); t+=1.0;k+=1
+    return mu
+W3['shem']=W3['oma']
+_neu={'o1':('Ich und Memo haben heimlich Schem Schem.','Ich und Memo haben heimlich Shem Shem.'),'o2':('Das ganze Päckchen. Und sein Papa ist Polizist.',None),'o5':('Schnell! Das Schem Schem in das Polizeiauto. Klappe zu!','Schnell! Das Shem Shem in das Polizeiauto. Klappe zu!'),'o11':('Aber ich denke nur an das Schem Schem.','Aber ich denke nur an das Shem Shem.'),'o13':('Warum ist der Kleine so weiß im Gesicht?',None),'o28':('Da ist ja mein Mehl!',None),'o29':('Oma macht daraus neue Knödel. Für die ganze Wache.',None),'o33':('Liebe. Und ganz viel Mehl.',None),'o34':('Oma, das heißt Schem Schem!','Oma, das heißt Shem Shem!'),'o35':('Das Wort habt ihr doch von mir.',None)}
+EP2['shem']=[(i,w,*_neu.get(i,(a,b)),p) for i,w,a,b,p in EP2['oma']]
+SFX2['shem']=[x for x in SFX2['oma'] if not (x[0]=='o1' and x[2]=='mampf')]+[('o1',.45,'plopp'),('o1',1.2,'plopp')]
 _src=open('audio2.py').read(); _b=_src[_src.index('def build2'):_src.rindex('for e in sys.argv')].replace("P['p7']['s']","P[KIPP[ep]]['s']").replace("P[id]['s']+o,.36)","(P[id]['s']+o if not isinstance(o,tuple) else P[id]['e']+o[1]),.36)")
-_b=_b.replace("    duck=1-","    if ep=='bus': mu=stimmung(P,n)\n    if ep=='oma': mu=huepf(P,n)\n    duck=1-");exec(_b)
+_b=_b.replace("    duck=1-","    if ep=='bus': mu=stimmung(P,n)\n    if ep=='bus2': mu=stimmung2(P,n)\n    if ep in ('oma','shem'): mu=huepf(P,n)\n    duck=1-");exec(_b)
 for e in _a or ['schule']: FOLGE=e; build2(e)

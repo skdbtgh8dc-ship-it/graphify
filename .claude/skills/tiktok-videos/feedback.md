@@ -3,6 +3,7 @@ Neueste Einträge oben. Jede „Dauerregel“ gilt für alle künftigen Videos.
 
 | Datum | Feedback | Dauerregel | Nische |
 |---|---|---|---|
+| 2026-12-29 | „Die Torte ist falsch, statt der Torte Mehl in ein Päckchen, das durchsichtig ist, und die zwei Kinder sollen es Shem Shem nennen“ | Den geheimen Gegenstand der Vorlage sichtbar ähnlich halten (durchsichtiges Päckchen, Spitzname), Auflösung harmlos: Es ist Omas Mehl. Kinderfiguren konsumieren nichts. Fassung: `engine/js/shem.js`, Ton `audio3.py shem` | Knete-Komik |
 | 2026-12-29 | „mache mir mal ein Profilbild für TikTok und einen passenden Namen“ | Vorschlag geschickt: KnetKopfKino (@knetkopfkino), Junge mit 3D-Brille und Popcorn im Knete-Look (`engine/js/profil.js`). Rückmeldung des Nutzers steht aus | Kanal |
 | 2026-12-29 | „nachdem Video … auch 1:1 gleich. Natürlich kannst du ein paar Änderungen machen, aber Prinzip soll gleich bleiben. Und die Musik im Hintergrund soll auch so sein“ (@babytoni01) | Knete-Look aus `engine/js/oma.js`, jede Sekunde ein neues Bild, Schilder erst nach dem Laden der Schrift zeichnen, Gegenstände vor Gesichtern klein halten | Knete-Komik |
 | 2026-12-29 | „Mach's auch 1:1 gleich. Ein paar Änderungen kannst du gerne machen … Musik im Hintergrund soll auch so bleiben“ (Link @storiesde.du, Taxi 307) | Prinzip, Aufbau, Schnitt, Licht und Musikstimmung der Vorlage übernehmen; Figuren, Ort, Dialoge und Musik selbst machen. Reihenfolge der Aufträge einhalten: erst ein Video fertig, dann das nächste | Thriller |
