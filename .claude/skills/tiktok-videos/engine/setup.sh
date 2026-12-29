@@ -5,5 +5,5 @@ python3 -m venv ve; ve/bin/pip -q install numpy piper-tts sherpa-onnx soundfile 
 (cd js; npm init -y >/dev/null; npm i three esbuild)
 B=https://github.com/k2-fsa/sherpa-onnx/releases/download
 for u in tts-models/vits-piper-de_DE-thorsten-high tts-models/vits-piper-de_DE-thorsten_emotional-medium tts-models/vits-piper-de_DE-kerstin-low tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11 asr-models/sherpa-onnx-whisper-small; do curl -sL $B/$u.tar.bz2 | tar xj -C models & done; wait
-(cd js; for p in main:bundle pov:pov_b schule:schule_b schule2:schule2_b schule3:schule3_b karten:karten_b bus:bus_b bus2:bus2_b oma:oma_b shem:shem_b show:show_b laterne:laterne_b bad:bad_b profil:profil_b; do node_modules/.bin/esbuild ${p%%:*}.js --bundle --outfile=${p##*:}.js --log-level=warning; done)
+(cd js; for p in main:bundle pov:pov_b schule:schule_b schule2:schule2_b schule3:schule3_b karten:karten_b bus:bus_b bus2:bus2_b oma:oma_b shem:shem_b show:show_b laterne:laterne_b bad:bad_b reise:reise_b augen:augen_b faehre:faehre_b profil:profil_b; do node_modules/.bin/esbuild ${p%%:*}.js --bundle --outfile=${p##*:}.js --log-level=warning; done)
 echo "Fertig: $PWD"

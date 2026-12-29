@@ -81,3 +81,19 @@ Gemessen an drei Beispielvideos (je 576×1024, 30 fps, ohne TikTok-Abspann).
 - **Kniff:** jede Regel klingt hilfreich und macht die Lage schlimmer
 - **Bild:** heller Sommertag gegen bedrohliche Handlung, Wasserlinie dicht an der Kamera, Handy in der Schutzhülle in der eigenen Hand
 - In allen drei Fällen eigene Geschichte, Figuren und Musik gemacht
+
+## Referenz per Link: @obst.telenovela, POV Reisebus (160 s)
+- **Muster:** Ausflug mit falscher Begleitperson, Regeln von unbekannter Nummer, Halt an der Raststätte, am Ende widersprechen sich die Helfer
+- **Bild:** enger Bus mit Blick aus der Sitzreihe, Freunde auf den Nachbarsitzen, Rückspiegel zeigt die Augen des Fahrers
+- **Kamera:** Im Bus aus dem Gang filmen, sonst verdecken Köpfe und Kopfstützen die Hauptperson
+
+## Referenz per Link: @unterderhaut.tv, „Der Hund weiß alles“ Teil 3 (73 s)
+- **Muster:** Peinlicher Besuch (Polizei) trifft auf ertappte Familie, jede Ausrede macht es schlimmer, das sprechende Tier verrät alles, letzter Satz öffnet ein neues Rätsel
+- **Bild:** Knete, gestreifte Wand, türkises Sofa, karierte Tischdecke, Nahaufnahmen im Sekundentakt, rote Augen
+- **Text:** weiße Großbuchstaben mit dickem schwarzem Rand, zwei bis drei Wörter. **Ton:** flotter Elektropop
+
+## Referenz per Link: @longstoryshort4732, letzte Gondel (88 s)
+- **Muster:** Letzte Fahrt verpasst → unheimliches Fahrzeug → es ist ein Wesen → eine Regel → Lauf ins Offene, Regel fällt aus → 1, 2, 3 → Rettung → zwei gleiche Fahrzeuge, A oder B
+- **Kniff:** Der Hinweis zur Lösung fällt beiläufig kurz vor der Frage; Zuschauer schauen noch einmal und kommentieren
+- **Bild:** flaches 2D in Nachtblau, Uhrzeit und Zustandsanzeige oben, Zeitung, Karte, Meterangaben, Herzlinie, gelb leuchtende Schlagwörter
+- In allen drei Fällen eigene Geschichte, Figuren und Musik gemacht

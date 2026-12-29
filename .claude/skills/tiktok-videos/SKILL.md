@@ -50,6 +50,9 @@ description: Erstellt und verbessert deutsche animierte TikTok-Videos (9:16) in 
 | Knete-Quizshow | `js/show_b.js`, Ton `audio3.py show` (Musik `elektro()`) | `show` (Horst auf Shem gewinnt die Quizshow, kauft den Sender) |
 | Klassenzimmer-Thriller | `js/laterne_b.js`, Ton `audio3.py laterne` (Musik `grusel()`, Rolle X = Lautsprecher, Z = rückwärts gesprochen) | `laterne` (Teil 1: Der Laternenmann, Ende: mit Novak gehen oder in der Klasse bleiben) |
 | Schwimmbad-Thriller | `js/bad_b.js`, Ton `audio3.py bad` (Musik `jagd()`) | `bad` (Teil 1: Die sechs Regeln, Ende: Handy oder Bademeister vertrauen) |
+| Reisebus-Thriller | `js/reise_b.js` (gebaut mit `mk_reise.py`), Ton `audio3.py reise` (Musik `fahrt`) | `reise` (Teil 1: Die Klassenfahrt, Ende: Wem glaubst du?) |
+| Knete-Komik mit roten Augen | `js/augen_b.js` (gebaut mit `mk_augen.py`), Ton `audio3.py augen` (Musik `disco`) | `augen` (Timo, Jule, sprechender Papagei, Ende: Was war im Zoo?) |
+| 2D-Grusel mit A-oder-B-Frage | `js/faehre_b.js` (reines Canvas 2D, rendert schnell), Ton `audio3.py faehre` (Musik `nebel`) | `faehre` (Die letzte Fähre, Auflösung: echte Fähren schaukeln, also ist B das Wesen) |
 | Profilbild | `node profil_bild.js <ziel.png> 40` mit `js/profil_b.js` | KnetKopfKino |
 | POV-Laden (neuester Look) | `js/karten_b.js`, Ton `audio3.py karten`, Schrift `js/schrift.css`, Ausgabe `runs.sh karten <name>` | `karten` (Teil 1: Can zieht 10.000 € und teilt nicht, in seiner leeren Packung steckt die Diamantkarte) |
 | POV-Story | `js/pov_b.js` (aus `pov.js`, `world.js`) | `pfand` |
@@ -57,3 +60,5 @@ description: Erstellt und verbessert deutsche animierte TikTok-Videos (9:16) in 
 **Achtung:** Die Sprachausgabe fällt bei jedem Lauf minimal anders aus. Nach neuem Ton immer das ganze Video neu rendern und `pack.py` erneut ausführen, sonst passen Mund und Untertitel nicht. Reine Bildänderungen brauchen keinen neuen Ton.
 
 Fertige Datei immer mit `bash engine/endcheck.sh <mp4> <name>` prüfen (Bildzahl, Lautstärke, Bilderbogen) und den Bilderbogen ansehen, bevor sie verschickt wird. Die Dateien `js/show.js`, `js/laterne.js` und `js/bad.js` lassen sich direkt bearbeiten; `mk_*.py` zeigt, wie sie aus älteren Folgen entstanden sind.
+
+Dunkle Szenen fürs Handy aufhellen: Farben heller anlegen oder beim Zusammenfügen `eq=gamma=1.38:contrast=1.06:saturation=1.08` auf die dunklen Teile legen.
