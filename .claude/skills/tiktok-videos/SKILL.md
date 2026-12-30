@@ -47,6 +47,6 @@ description: Erstellt und verbessert deutsche animierte TikTok-Videos (9:16) in 
 | Gruselsage | `js/grusel.js` | `aufhocker` |
 | POV-Story | `js/pov_b.js` (aus `pov.js`, `world.js`) | `pfand` |
 
-**Feste Figuren des Nutzers** stehen in `js/figuren.js` (bisher: Mert, Leonid, Finn, Utku) und werden in Folgen mit `person(FIG.mert)` verwendet. Figurenblatt: `js/blatt.js` zu `js/blatt_b.js` bündeln, dann `node blatt.js mert mert.png`.
+**Feste Figuren des Nutzers** stehen in `js/figuren.js` (bisher: Mert, Leonid, Finn, Utku, Viktor) und werden in Folgen mit `person(FIG.mert)` verwendet. Figurenblatt: `js/blatt.js` zu `js/blatt_b.js` bündeln, dann `node blatt.js mert mert.png`.
 
 **Achtung:** Die Sprachausgabe fällt bei jedem Lauf minimal anders aus. Nach neuem Ton immer das ganze Video neu rendern und `pack.py` erneut ausführen, sonst passen Mund und Untertitel nicht. Reine Bildänderungen brauchen keinen neuen Ton.
