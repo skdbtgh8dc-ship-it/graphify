@@ -1,7 +1,7 @@
 // Figurenblatt: window.blatt('mert') -> Canvas 1080x1920
 import {THREE,V,person,stage,mesh,mat} from './world.js';import {FIG} from './figuren.js';
 window.blatt=k=>{const W=1080,H=1920,cv=document.createElement('canvas'),{r,sc,sun,cam}=stage(cv,W,H),o=FIG[k];
- sc.background=new THREE.Color('#f0b95a');sun.position.set(3,7,8);mesh(new THREE.CircleGeometry(30,48),mat('#f0b95a',.95),[0,0,0],sc,[-Math.PI/2,0,0]);
+ sc.background=new THREE.Color(o.grund||'#f0b95a');sun.position.set(3,7,8);mesh(new THREE.CircleGeometry(30,48),mat(o.grund||'#f0b95a',.95),[0,0,0],sc,[-Math.PI/2,0,0]);
  const c=person(o);sc.add(c.g);const out=document.createElement('canvas');out.width=W;out.height=H;const g=out.getContext('2d');
  const shot=(x,y,w,h,pose,p,t,f)=>{r.setSize(w,h,false);cam.aspect=w/h;cam.fov=f;cam.position.set(...p);cam.lookAt(V(...t));cam.updateProjectionMatrix();c.pose(pose);r.render(sc,cam);g.drawImage(cv,x,y,w,h)};
  const st={smile:.7,lid:.3,brow:-.25,mouth:.16,hip:.06,hl:[-(o.hand||.36),.8,.1],hr:[o.hand||.36,.8,.1],fl:[-.13*(o.bein||1),0,0],fr:[.13*(o.bein||1),0,0]};

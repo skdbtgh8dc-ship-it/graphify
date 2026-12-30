@@ -52,6 +52,10 @@ export function person(o){
   row(.42,-1.22,11,.03,.045);row(.6,1.25,11,.02,.008)}
  // Bauch, Pausbacken und Doppelkinn
  const BA=o.bauch&&[.27*o.bauch,.27,.25*o.bauch,.17,.07];if(BA){sph(1,shirt,[0,BA[3],BA[4]],up,BA.slice(0,3));for(const s of[-1,1])sph(.14,skin,[s*.125,-.1,.085],hd);sph(.17,skin,[0,-.19,.045],hd,[1.15,.62,1])}
+ // Pony: lockere Strähnen fallen vom Wirbel nach vorne in die Stirn
+ if(o.pony)for(let i=0;i<44;i++){const f=i<22,k=f?(i/21-.5)*2:((i-22)/21-.5)*2,ph=f?k*1.25:Math.PI+k*1.85,e=f?.93+.3*Math.abs(k)**3+(h(i+.4)-.5)*.2+(i==9||i==13?.12:0):1.5+h(i)*.12,sw=(h(i+.7)-.35)*.22,P=[];
+  for(let j=0;j<=7;j++){const v=j/7,t=mix(.06,e,v),q=.262+.034*Math.sin(Math.PI*Math.min(1,v*.75+.2))+(f?.022*v**3:0),a=ph+sw*v*v;P.push(V(Math.sin(a)*Math.sin(t)*q*.98,Math.cos(t)*q*1.06+.012,Math.cos(a)*Math.sin(t)*q-.012))}
+  const R=.024+h(i+.2)*.008;mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),22,R,10),hair,null,hd);sph(R,hair,P[7].toArray(),hd);sph(R,hair,P[0].toArray(),hd)}
  // Halskette aus Gliedern, liegt auf dem Oberkörper
  if(o.kette){const m=new THREE.MeshStandardMaterial({color:o.kette===1?'#f2b632':o.kette,roughness:.22,metalness:.75}),n=BA?58:46,kz=(x,y,z)=>{if(!BA||z<0)return z;const k=1-(x/BA[0])**2-((y-BA[3])/BA[1])**2;return k>0?Math.max(z,BA[4]+BA[2]*Math.sqrt(k)+.012):z};for(let i=0;i<n;i++){const a=i/n*Math.PI*2,f=(1+Math.cos(a))/2,y=BA?mix(.585,.385,f**2.2):mix(.585,.4,f**1.3),r=(y>.425?Math.sqrt(Math.max(0,.19**2-(y-.425)**2)):.19)+.012;const q=sph(.0165,m,[Math.sin(a)*r*1.08*W,y,kz(Math.sin(a)*r*1.08*W,y,Math.cos(a)*r*.86*W)],up,[1.15,.85,.8]);q.rotation.y=a}
   if(o.adler){const y=.285,z=kz(0,y,.2*.86*W),s=Math.atan2(z-kz(0,y+.07,.2*.86*W),.07);adler(up,[0,y,z+.014],[-s,0,0])}}
