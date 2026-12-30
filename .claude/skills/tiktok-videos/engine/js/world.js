@@ -56,6 +56,17 @@ export function person(o){
  if(o.pony)for(let i=0;i<44;i++){const f=i<22,k=f?(i/21-.5)*2:((i-22)/21-.5)*2,ph=f?k*1.25:Math.PI+k*1.85,e=f?.93+.3*Math.abs(k)**3+(h(i+.4)-.5)*.2+(i==9||i==13?.12:0):1.5+h(i)*.12,sw=(h(i+.7)-.35)*.22,P=[];
   for(let j=0;j<=7;j++){const v=j/7,t=mix(.06,e,v),q=.262+.034*Math.sin(Math.PI*Math.min(1,v*.75+.2))+(f?.022*v**3:0),a=ph+sw*v*v;P.push(V(Math.sin(a)*Math.sin(t)*q*.98,Math.cos(t)*q*1.06+.012,Math.cos(a)*Math.sin(t)*q-.012))}
   const R=.024+h(i+.2)*.008;mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),22,R,10),hair,null,hd);sph(R,hair,P[7].toArray(),hd);sph(R,hair,P[0].toArray(),hd)}
+ // Nach hinten gekämmt: Strähnen von der Stirn über den Kopf in den Nacken
+ if(o.zurueck)for(let i=0;i<31;i++){const k=(i-15)/15,a=k*1.22,b0=.86-.3*k*k,P=[];for(let j=0;j<=10;j++){const v=j/10,b=mix(b0,-1.85,v),q=.243+.05*Math.sin(Math.PI*Math.min(1,v*.85+.04))**.6*(1-.5*k*k)+.003*(i%2);P.push(V(Math.sin(a)*q*.98,Math.cos(a)*Math.cos(b)*q*1.06+.012,Math.cos(a)*Math.sin(b)*q-.008))}
+  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),32,.0165,8),hair,null,hd);sph(.0165,hair,P[0].toArray(),hd);sph(.0165,hair,P[10].toArray(),hd)}
+ // Dünner, lückiger Schnurrbart aus einzelnen Härchen
+ if(o.flaum){const m=mat(o.flaum,.9);for(const s of[-1,1])for(let i=0;i<10;i++){const x=.012+i*.0085,y=-.083-.0022*i+(h(i+s)-.5)*.006,z=Math.sqrt(Math.max(0,1-(x/.233)**2-(y/.257)**2))*.233+.003;mesh(new THREE.CapsuleGeometry(.0034,.022-.001*i,4,8),m,[s*x,y,z],hd,[.25,0,s*(.25+i*.07)])}}
+ // Offene Übergangsjacke über einem Shirt: Shirt-Streifen, Kanten, Kragen, Taschen
+ if(o.jacke){const in_=mat(o.jacke,.85),zi=mat('#8b8f98',.3,.7),su=(x,y)=>{const t=y>.425?Math.sqrt(Math.max(0,.19**2-(y-.425)**2)):y<.155?Math.sqrt(Math.max(0,.19**2-(y-.155)**2)):.19;return Math.sqrt(Math.max(0,t*t-(x/(1.08*W))**2))*.86*W},wd=y=>.052+.02*ss(.3,.5,y);
+  for(let i=0;i<48;i++){const y=mix(.55,0,i/47);for(let j=-3;j<=3;j++){const x=j/3*wd(y);box(.028,.014,.008,in_,[x,y,su(x,y)+.001],up,0,[0,x*4,0])}}
+  for(const s of[-1,1]){const P=[];for(let i=0;i<=12;i++){const y=mix(.55,-.005,i/12),x=s*(wd(y)+.012);P.push(V(x,y,su(x,y)+.006))}mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),40,.015,10),shirt,null,up);for(let i=0;i<44;i++){const y=mix(.5,.0,i/43),x=s*(wd(y)-.003);box(.009,.007,.008,zi,[x,y,su(x,y)+.009],up,.002)}
+   box(.012,.09,.01,zi,[s*.135,.17,su(.135,.17)+.002],up,.003,[0,s*.7,s*-.3])}
+  const c=mesh(new THREE.TorusGeometry(.125,.026,12,40,Math.PI*1.62),shirt,[0,.575,0],up);c.rotation.set(Math.PI/2+.1,0,-Math.PI*1.31);c.scale.z=2}
  // Halskette aus Gliedern, liegt auf dem Oberkörper
  if(o.kette){const m=new THREE.MeshStandardMaterial({color:o.kette===1?'#f2b632':o.kette,roughness:.22,metalness:.75}),n=BA?58:46,kz=(x,y,z)=>{if(!BA||z<0)return z;const k=1-(x/BA[0])**2-((y-BA[3])/BA[1])**2;return k>0?Math.max(z,BA[4]+BA[2]*Math.sqrt(k)+.012):z};for(let i=0;i<n;i++){const a=i/n*Math.PI*2,f=(1+Math.cos(a))/2,y=BA?mix(.585,.385,f**2.2):mix(.585,.4,f**1.3),r=(y>.425?Math.sqrt(Math.max(0,.19**2-(y-.425)**2)):.19)+.012;const q=sph(.0165,m,[Math.sin(a)*r*1.08*W,y,kz(Math.sin(a)*r*1.08*W,y,Math.cos(a)*r*.86*W)],up,[1.15,.85,.8]);q.rotation.y=a}
   if(o.adler){const y=.285,z=kz(0,y,.2*.86*W),s=Math.atan2(z-kz(0,y+.07,.2*.86*W),.07);adler(up,[0,y,z+.014],[-s,0,0])}}
