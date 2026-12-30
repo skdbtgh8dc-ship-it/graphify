@@ -1759,7 +1759,7 @@ def bande(P,n):                                      # eigener frecher Beat: Bas
     return mu*np.clip((n/SR-tt)/.4,0,1)
 
 # ---- Die letzte Reihe Teil 2: nur aus gespeicherten Aufnahmen
-KIPP['reihe3']='w1';VE['reihe3']=dict(VE['reihe2']);VE['reihe3']['J']=('will','nerdy, whiny, nasal',1.05,.88,1.32);HART['reihe3']='EMULVFW';W3['reihe3']=dict(W3['reihe2']);W3['reihe3']['J']=(9,1,1,1)
+KIPP['reihe3']='w1';VE['reihe3']=dict(VE['reihe2']);VE['reihe3']['J']=('will','nerdy, whiny, nasal',1.05,.88,1.2);HART['reihe3']='EMULVFW';W3['reihe3']=dict(W3['reihe2']);W3['reihe3']['J']=(9,1,1,1)
 EP2['reihe3']=[('r1','W','Rache!',None,.95),('w0','-',1.9,None,0),('l2','L','Die habe ich die ganze Nacht geknetet.',None,.12),('v1','V','Zieht, Jungs! Zieht!',None,.35),('h1','-',1.7,None,0),
 ('f2','F','Die ist für jedes Mal Petzen!',None,.15),('e1','E','Klar. Gleich petzen sie wieder.',None,.15),('k1','K','Herr Brandt! Da hinten ist ein Handy an!',None,.06),('a1','A','Herr Brandt! Da hinten kaut einer Kaugummi!',None,.12),
 ('t1','T','Ruhe da hinten!',None,.15),('v2','V','Juckt uns nicht.',None,.15),('f1','F','Drei, zwei, eins, Feuer!',None,.25),('w1','-',2.7,None,0),('u2','U','Hä? Was?',None,.1),('w2','-',3.1,None,0),
