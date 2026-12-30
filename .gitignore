@@ -49,3 +49,5 @@ paper/
 # .csproj files on open
 tests/fixtures/**/obj/
 tests/fixtures/**/bin/
+# Local secrets written by `elevenlabs onboard`
+/.env
