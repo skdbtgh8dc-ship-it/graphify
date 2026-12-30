@@ -17,6 +17,7 @@ def sprich(txt,sid,sp):                                    # Sätze werden gemer
 ELV={'harry':'SOYHLrjzK2X1ezoPC6cr','callum':'N2lVS1w4EtoT3dr4eOWO','charlie':'IKne3meq5aSn9XLyUdCD','liam':'TX3LPaxmHKxFdv7VOQHJ','bill':'pqHfZKP75CvOlQylNhV4','eric':'cjVigY5qzO86Huf0OWal','will':'bIHbv24MWmeRgasZH58o','adam':'pNInz6obpgDQGcFmaJgB','asozial':'lryn0e97z3VQnqVPuKAg','kaan':'aTaj6nXgCGGQxP6HgAWP','lenny':'1v4EEmDK8lv1h5PIQPBD','gerhard':'AF3c6M1Rxx8bySdvd2FN','lisa':'fnEWQRqybvtowAMZuhpV','stofftier':'0bzVcjKKcXOd30njKFbJ','quirky':'D2z0vTYS2LVarc0bUt1u'}
 VE={}
 TEILE={}
+HART={};KLANG=''                                              # HART[folge]: Rollen mit mehr Brust und Biss
 def elf(txt,v,regie='',g=1.1,tempo=1.0,hoch=1.0):
     if (v,txt) in TEILE:                                      # ersten Satz aus einer fertigen Aufnahme schneiden
         x=elf(TEILE[v,txt],v,regie,g,tempo,hoch);e=np.convolve(np.abs(x),np.ones(1200)/1200,'same');p=len(txt)/len(TEILE[v,txt]);a,b=int(len(x)*max(.1,p-.17)),int(len(x)*min(.9,p+.2));k=a+int(np.argmin(e[a:b]));x=x[:k].copy();x[-300:]*=np.linspace(1,0,300);return x
@@ -26,11 +27,14 @@ def elf(txt,v,regie='',g=1.1,tempo=1.0,hoch=1.0):
         c=subprocess.run(['curl','-s','-m','90','-o',f+'.t','-w','%{http_code}','-X','POST',f'https://api.elevenlabs.io/v1/text-to-speech/{ELV[v]}?output_format=mp3_44100_128','-H','Content-Type: application/json','-d',b],capture_output=True,text=True).stdout
         if c!='200': raise SystemExit('ElevenLabs '+c+' '+open(f+'.t',errors='ignore').read()[:300])
         os.replace(f+'.t',f)
-    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-af',f'aresample=44100,asetrate={int(44100*hoch)},aresample=44100,atempo={tempo/hoch}','-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout,np.float32).astype(float)
-    e=np.convolve(np.abs(x),np.ones(400)/400,'same');i=np.where(e>.012)[0];x=x[max(0,i[0]-300):i[-1]+900]
+    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-af',f'aresample=44100,asetrate={int(44100*hoch)},aresample=44100,atempo={tempo/hoch}'+KLANG,'-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout,np.float32).astype(float)
+    e=np.convolve(np.abs(x),np.ones(400)/400,'same');i=np.where(e>(.022 if KLANG else .012))[0];x=x[max(0,i[0]-300):i[-1]+900]
     return np.tanh(x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.16)*.95*g
 def say(who,txt):
-    if who in VE.get(FOLGE,{}): return elf(txt,*VE[FOLGE][who])
+    if who in VE.get(FOLGE,{}):
+        global KLANG
+        KLANG=',highpass=f=60,equalizer=f=130:t=q:w=.9:g=4,equalizer=f=420:t=q:w=1:g=-2.5,acompressor=threshold=.08:ratio=5:attack=4:release=90:makeup=2,volume=1.7,asoftclip=type=tanh:oversample=4,equalizer=f=2800:t=q:w=1:g=3.5,equalizer=f=5200:t=q:w=1:g=1.5' if who in HART.get(FOLGE,'') else ''
+        return elf(txt,*VE[FOLGE][who])
     if who=='C' and 'C' not in W3[FOLGE]:                                           # alle Kinder im Chor
         xs=[say(k,txt) for k in 'AID']; n=int(np.median([len(x) for x in xs])); return np.tanh(sum(np.interp(np.linspace(0,len(x)-1,n),np.arange(len(x)),x) for x in xs)*.55)
     sid,p,sp,g=W3[FOLGE][who]; x,sr=sprich(txt,sid,sp/p); x=np.asarray(x,float); r=sr*p/SR
@@ -1721,10 +1725,11 @@ SFX2['reihe']=[('e1',-.05,'klingel'),('e2',.0,'pop'),('e3',-.08,'whoosh'),('k1',
 KIPP['reihe2']='w2'
 VE['reihe2']={**VE['reihe'],'W':('harry','flüstert geheimnisvoll, verschwörerisch',1.3,1.04)}
 W3['reihe2']={k:(9,1,1,1) for k in 'EMULVFKATDW'}
-_r={x[0]:x for x in EP2['reihe']}
+_r={x[0]:x for x in EP2['reihe']};HART['reihe2']='EMULVFW'
 TEILE.update({('charlie','Macht die nass!'):'Macht die nass! Dann fliegen die besser.',('harry','Yeter lan!'):'Yeter lan! Operation Papierkugel!'})
-VE['reihe2'].update({'W':('harry','',1.3,.9),'G':('will','nerdy, whiny, nasal',1.0,1.6,1.42),'H':('eric','nerdy, whiny, nasal',1.06,1.55,1.12)})
+VE['reihe2'].update({'W':('harry','',1.3,.82),'G':('will','nerdy, whiny, nasal',1.0,1.6,1.42),'H':('eric','nerdy, whiny, nasal',1.06,1.55,1.12)})
 W3['reihe2'].update(G=(9,1,1,1),H=(9,1,1,1))
+for _k,_h in dict(E=.8,M=.82,U=.76,L=.86,V=.8,F=.75,W=.8).items(): _v=list(VE['reihe2'][_k])+[1.0]*(5-len(VE['reihe2'][_k]));_v[4]=_h;VE['reihe2'][_k]=tuple(_v)
 EP2['reihe2']=[('e1','E','Klasse neun A. Das hier ist die letzte Reihe.','Klasse 9a. Das hier ist die letzte Reihe.',.12),_r['e2'],('e3','E','Und ganz vorne:',None,.6),_r['e4'],_r['k1'],_r['a1'],_r['k2'],
 _r['t4'],_r['m1'],_r['u1'],('l1','L','Aber nass. Nass fliegt besser, Bruder.',None,.2),_r['f1'],('w1','-',2.1,None,0),_r['k3'],
 ('u3','L','Macht die nass!',None,.1),('w3','-',3.2,None,0),_r['a2'],_r['t2'],('w4','-',2.3,None,.0),_r['k6'],_r['e5'],_r['m2'],('l2','L','Die habe ich die ganze Nacht geknetet.',None,.2),_r['f2'],_r['w2'],_r['t3'],_r['k7'],_r['t5'],('m3','M','Oha, Digga! Das war die Selfiekamera!',None,.45),

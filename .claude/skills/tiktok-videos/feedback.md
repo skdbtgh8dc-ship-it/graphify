@@ -44,3 +44,5 @@ Neueste Einträge oben. Jede „Dauerregel“ gilt für alle künftigen Videos.
 - Letzte Reihe: keine orangen oder roten Haare, auch keine orange Mütze (wirkt wie Haare); genau ein Blonder, sonst braun oder schwarz. Der Große trägt schwarze Mütze und schwarzen Jogginganzug.
 - Keine Namen, die zu echten Leuten gehören könnten. Kein Rauchen oder Dampfen bei Schülern (Ersatz: Kaugummiblase).
 - ElevenLabs: Guthaben (10.000 im Monat) war am 30.12. leer. Regieanweisungen zählen mit. Vor dem Erzeugen mit `fehlt.py`-Logik prüfen, welche Sätze neu sind; Sätze aus dem Cache wiederverwenden, `TEILE` schneidet den ersten Satz aus einer fertigen Aufnahme.
+- Stimmen der Jungs und des Erzählers waren zu hell und zu weich: `HART[folge]` (Bass, Kompressor, Sättigung) plus `hoch` .75 bis .86. Kostet kein Guthaben. Mit `tief.py` Tonhöhe und Verständlichkeit gegen die alte Fassung prüfen.
+- Akzente nur leicht und natürlich gesprochen, nie als Witz über eine Herkunft; braucht neue Aufnahmen.
