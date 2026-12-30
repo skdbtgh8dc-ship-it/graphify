@@ -68,7 +68,7 @@ export function person(o){
    box(.012,.09,.01,zi,[s*.135,.17,su(.135,.17)+.002],up,.003,[0,s*.7,s*-.3])}
   const c=mesh(new THREE.TorusGeometry(.125,.026,12,40,Math.PI*1.62),shirt,[0,.575,0],up);c.rotation.set(Math.PI/2+.1,0,-Math.PI*1.31);c.scale.z=2}
  // Boxerschnitt: Seiten auf kurz (Farbe o.boxer), oben dichte kurze Stoppeln
- if(o.boxer){const n=1100,im=new THREE.InstancedMesh(new THREE.CapsuleGeometry(.0062,.02,3,6),hair,n),M=new THREE.Matrix4(),Q=new THREE.Quaternion();im.castShadow=true;im.frustumCulled=false;
+ if(o.boxer){const n=1100,im=new THREE.InstancedMesh(new THREE.CapsuleGeometry(.0062,.02,3,6),hair,n),M=new THREE.Matrix4(),Q=new THREE.Quaternion();im.frustumCulled=false;
   const top=mesh(new THREE.SphereGeometry(.266,40,20,0,Math.PI*2,0,Math.PI*.27),hair,[0,.012,-.012],hd,[-.2,0,0]);top.scale.set(.97,1.08,1);
   for(let i=0;i<n;i++){const t=Math.acos(1-(1-Math.cos(Math.PI*.285))*(i+.5)/n),a=i*2.39996,d=V(Math.sin(t)*Math.cos(a),Math.cos(t),Math.sin(t)*Math.sin(a)).applyEuler(new THREE.Euler(-.2,0,0));const up_=d.clone().lerp(V(0,1,.15),.45).normalize();Q.setFromUnitVectors(Y,up_);M.compose(V(d.x*.262,d.y*.29+.012,d.z*.27-.012),Q,V(1,.8+h(i)*.5,1));im.setMatrixAt(i,M)}hd.add(im)}
  // Trikot-Aufdruck: Schriftzug und Flaggenstreifen, liegt rund auf der Brust
@@ -90,7 +90,7 @@ export function person(o){
  const mouth=sph(.055,mat('#7c1f2b',.5),[0,-.125,.205],hd,[1,.2,.5]);
  const ton=sph(.032,mat('#e2606b',.5),[0,-.15,.215],hd,[1,.4,.5]);
  if(o.stache){for(const s of[-1,1])mesh(new THREE.CapsuleGeometry(.026*o.stache,.075*o.stache,6,14),mat(o.brow||'#b9832c',.85),[s*.047*o.stache,o.stache>1?-.088:-.078,.24],hd,[.1,s*.3,Math.PI/2+s*(o.stache>1?-.3:.32)])}
- if(o.glasses){for(const s of[-1,1])mesh(new THREE.TorusGeometry(.075,.009,8,28),'#c2185b',[s*.09,.05,.252],hd);box(.04,.012,.012,'#c2185b',[0,.055,.262],hd,.004)}
+ if(o.glasses){const GB=typeof o.glasses=='string'?o.glasses:'#c2185b';for(const s of[-1,1])mesh(new THREE.TorusGeometry(.075,.009,8,28),GB,[s*.09,.05,.252],hd);box(.04,.012,.012,GB,[0,.055,.262],hd,.004)}
  const soot=[];[[-.62,-.2],[.62,-.25],[.05,.62],[-.42,.72],[.5,.66],[-.3,-.75],[.32,-.72],[-.95,.1],[.98,.05],[.0,-.62],[-.78,-.5],[.8,-.52],[.22,.8],[-1.1,-.25],[1.1,-.2],[-.12,.85]].forEach(([a,e],i)=>{const n=V(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e));const s=sph(.045+h(i+.2)*.03,mat('#4a423d',.95),[n.x*.231,n.y*.255,n.z*.231],hd,[1.15,.85,.16]);s.quaternion.setFromUnitVectors(V(0,0,1),n.clone());s.visible=false;soot.push(s)});
  const phones=new THREE.Group();hd.add(phones);mesh(new THREE.TorusGeometry(.285,.018,10,30,Math.PI),'#ff2d78',[0,.01,-.02],phones);for(const s of[-1,1])cyl(.085,.085,.07,'#ff2d78',[s*.265,-.01,-.02],phones,[0,0,Math.PI/2]);phones.visible=false;
  const sleeve=mat(o.sleeve||o.shirt,.75);
