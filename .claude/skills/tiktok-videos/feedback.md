@@ -46,3 +46,5 @@ Neueste Einträge oben. Jede „Dauerregel“ gilt für alle künftigen Videos.
 - ElevenLabs: Guthaben (10.000 im Monat) war am 30.12. leer. Regieanweisungen zählen mit. Vor dem Erzeugen mit `fehlt.py`-Logik prüfen, welche Sätze neu sind; Sätze aus dem Cache wiederverwenden, `TEILE` schneidet den ersten Satz aus einer fertigen Aufnahme.
 - Stimmen der Jungs und des Erzählers waren zu hell und zu weich: `HART[folge]` (Bass, Kompressor, Sättigung) plus `hoch` .75 bis .86. Kostet kein Guthaben. Mit `tief.py` Tonhöhe und Verständlichkeit gegen die alte Fassung prüfen.
 - Akzente nur leicht und natürlich gesprochen, nie als Witz über eine Herkunft; braucht neue Aufnahmen.
+- Teil 2 (`reihe3`) entstand ohne Guthaben nur aus gespeicherten Aufnahmen: `inv.py` listet, welche Sätze schon da sind. Vor jedem neuen Skript zuerst dort nachsehen.
+- Pointen nie mit der schnellen Quietsch-Einstellung sprechen: Tempo höchstens .9, sonst versteht man sie nicht.
