@@ -40,6 +40,12 @@ export function person(o){
  if(!o.bald){const c=mesh(new THREE.SphereGeometry(.262,40,24,0,Math.PI*2,0,Math.PI*.42),hair,[0,.012,-.012],hd,[-.33,0,0]);c.scale.set(.97,1.08,1);hair.side=THREE.DoubleSide;}
  if(o.curly)for(let i=0;i<26;i++){const a=i*2.4,e=.35+h(i)*1.1;sph(.062+h(i+.3)*.02,hair,[Math.sin(a)*Math.cos(e)*.25,.05+Math.sin(e)*.235,Math.cos(a)*Math.cos(e)*.235-.03],hd)}
  if(o.quiff)for(let i=0;i<5;i++)sph(.07,hair,[(i-2)*.065,.235+.02*Math.cos(i-2),.1+.02*Math.cos(i-2)],hd,[1,.95,1.25]);
+ // Seitenscheitel: Strähnen laufen vom Scheitel (Figur links) über den Kopf zur anderen Seite
+ if(o.scheitel){const at=(a,z,r)=>{const k=Math.sqrt(Math.max(.05,1-(z/.27)**2));return V(Math.sin(a)*r*k,Math.cos(a)*r*1.06*k+.01,z-.012)};
+  const row=(a0,a1,n,r0,lift)=>{for(let i=0;i<n;i++){const u=i/(n-1),z=mix(.135,-.2,u),e=mix(a0+(a1-a0)*.62,a1,Math.min(1,u*2.6)),P=[];for(let j=0;j<=8;j++){const v=j/8,a=mix(a0,e,v);P.push(at(a,z+(u<.3?.02*Math.sin(v*Math.PI)*(1-u/.3):0),.258+lift*Math.sin(Math.PI*Math.min(1,v*.8+.18))))}mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),24,r0,10),hair,null,hd);sph(r0,hair,P[0].toArray(),hd);sph(r0,hair,P[8].toArray(),hd)}};
+  row(.42,-1.22,11,.03,.045);row(.6,1.25,11,.02,.008)}
+ // Halskette aus Gliedern, liegt auf dem Oberkörper
+ if(o.kette){const m=new THREE.MeshStandardMaterial({color:o.kette===1?'#f2b632':o.kette,roughness:.22,metalness:.75}),n=46;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,f=(1+Math.cos(a))/2,y=mix(.585,.4,f**1.3),r=(y>.425?Math.sqrt(Math.max(0,.19**2-(y-.425)**2)):.19)+.012;const q=sph(.0165,m,[Math.sin(a)*r*1.08*W,y,Math.cos(a)*r*.86*W],up,[1.15,.85,.8]);q.rotation.y=a}}
  if(o.mullet){const c=sph(.15,hair,[0,-.17,-.16],hd,[1.15,1.35,.62]);for(let i=0;i<5;i++)sph(.06,hair,[(i-2)*.07,.205+.015*Math.cos(i-2),.13],hd,[1,.75,1.1])}
  if(o.bun){sph(.105,hair,[0,.29,-.07],hd);for(const s of[-1,1])sph(.09,hair,[s*.205,.03,-.06],hd,[.6,1.4,1])}
  if(o.helmet){const m=mat(o.helmet,.25);const c=mesh(new THREE.SphereGeometry(.285,40,20,0,Math.PI*2,0,Math.PI*.5),m,[0,.06,0],hd);cyl(.33,.34,.025,m,[0,.065,.03],hd);box(.04,.05,.5,'#fff176',[0,.33,0],hd,.02);}
