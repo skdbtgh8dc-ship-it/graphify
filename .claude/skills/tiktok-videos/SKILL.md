@@ -63,7 +63,7 @@ description: Erstellt und verbessert deutsche animierte TikTok-Videos (9:16) in 
 | Traumwelt-Komik | `js/mathe_b.js` (`mk_mathe.py`), Ton `audio3.py mathe` (Musik `streicher`) | `mathe` (Prüfung mit deinem Bro, Leuchtkeks, glutrote Augen, vier Welten) |
 | Kulissen-Thriller | `js/take_b.js` (`mk_take.py`), Ton `audio3.py take` (Musik `studio`) | `take` (Klappe 42: Stadt löst sich auf, Regieraum, Halle, Schleife am Ende) |
 | Fortsetzungen | `js/<folge>_b.js`, Ton `audio3.py <folge>` | `shem2`, `laterne2`, `bad2`, `reise2`, `fenster2` (`mk_fenster2.py`), `bruder2` (`mk_bruder2.py`); übernehmen Figuren und Räume aus Teil 1 und ersetzen nur Schnittliste und Szenen |
-| Fakten-Horror | `js/silv_b.js` (`mk_silv.py`), Ton `audio3.py silv` (Musik `nulluhr`) | `silv` (Null Uhr; wartet auf die Adam-Stimme) |
+| Fakten-Horror | `js/silv_b.js` (`mk_silv.py`), Ton `audio3.py silv` (Musik `nulluhr`) | `silv` (Null Uhr, erste Folge mit Adam) |
 | Was-wenn-Höhe aus Ich-Sicht | `js/pogo_b.js` (`mk_pogo.py`), Ton **`ton_pogo.py`** (feste Zeiten, Sprungplan `J` steuert Bild und Ton) | `pogo` (Pogo-Stick, 2 bis 200 m, große Stadt aus `InstancedMesh`) |
 | Profilbild | `node profil_bild.js <ziel.png> 40` mit `js/profil_b.js` | KnetKopfKino |
 | POV-Laden (neuester Look) | `js/karten_b.js`, Ton `audio3.py karten`, Schrift `js/schrift.css`, Ausgabe `runs.sh karten <name>` | `karten` (Teil 1: Can zieht 10.000 € und teilt nicht, in seiner leeren Packung steckt die Diamantkarte) |
@@ -75,21 +75,20 @@ Fertige Datei immer mit `bash engine/endcheck.sh <mp4> <name>` prüfen (Bildzahl
 
 Dunkle Szenen fürs Handy aufhellen: Farben heller anlegen oder beim Zusammenfügen `eq=gamma=1.38:contrast=1.06:saturation=1.08` auf die dunklen Teile legen.
 
-## Wunschstimmen (ElevenLabs v4, Proben des Nutzers vom 30.12.2026)
-Immer verwenden, sobald der Zugang steht. Mittlere Tonhöhe gemessen, Zuordnung zu Alter und Geschlecht ist eine Schätzung danach und muss mit den Namen im ElevenLabs-Konto abgeglichen werden.
+## Wunschstimmen (ElevenLabs, immer verwenden)
+In `audio3.py` je Folge eintragen: `VE['folge']={'Rolle':('stimme','englische Regieanweisung',Lautstärke,Tempo)}`, danach wie gewohnt `audio3.py folge`. Modell `eleven_v4`, jeder Satz wird nur einmal erzeugt und in `proben/cache` gemerkt (spart Guthaben). Der Schlüssel liegt als Network secret in der Umgebung `graphify-tiktok-videos`; nie im Chat annehmen, nie in Dateien schreiben.
 
-| Probe | Tonhöhe | Einsatz |
-|---|---|---|
-| Adam | 101 Hz | tiefer Erzähler |
-| Stimme_3 | 110 Hz | gruselig, tief (Bösewicht, Flüstern an der Tür) |
-| Stimme_2 | 155 Hz | gruselig, mittel |
-| Stimme_1 | 189 Hz | gruselig, hoch |
-| Stimme_1_2 | 166 Hz | frech, asozial (Memo) |
-| Stimme_4 | 205 Hz | frech, höher |
-| Stimme_5 | 242 Hz | frech, sehr hoch |
-| Hallo 02_09_14 und 02_09_11 | 148 und 150 Hz | normale tiefere Stimmen |
-| Hallo 02_09_06, 02_08_58, 02_09_03 | 206, 214, 223 Hz | normale hohe Stimmen (Frau, Mama) |
-| Hallo 02_09_01 | 283 Hz | Kind |
+| Name in `ELV` | Stimme | Einsatz | im kostenlosen Tarif |
+|---|---|---|---|
+| `adam` | Adam | Erzähler, ernste Rollen; mit Anweisung auch panisch, kalt, drohend | ja |
+| `asozial` | Asozial (Proll) | Memo, freche Rollen | ja |
+| `kaan` | Kiez Kaan | Straßen-Sprüche | nein (402) |
+| `lenny` | Lenny | tiefer Erzähler, Grusel | nein |
+| `gerhard` | Gerhard | alter Mann | nein |
+| `lisa` | Lisa, 82 Jahre | alte Frau, gruselig | nein |
+| `stofftier`, `quirky` | Axel Jones, Quirky | Kind, Tier, Trickfigur | nein |
+
+Stimmen aus der Bibliothek brauchen einen bezahlten Tarif. Fertige Standardstimmen (z. B. Sarah, Jessica, Laura für Frauen) gehen immer. Vor langen Folgen an das Monatsguthaben denken.
 
 ## Technik-Notizen
 - Große Höhen: die Nahgrenze der Kamera (`cam.near`) mit der Höhe wachsen lassen, sonst flackern Straßen und Wiesen ineinander (siehe `pogo.js`).

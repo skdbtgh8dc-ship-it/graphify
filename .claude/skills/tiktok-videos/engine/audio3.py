@@ -13,7 +13,21 @@ def sprich(txt,sid,sp):                                    # Sätze werden gemer
     if not os.path.exists(f):
         _t=_t or st.lade(); x,sr=st.sprich(_t,txt,sid,sp,14); np.savez(f,x=x,sr=sr)
     d=np.load(f); return d['x'],int(d['sr'])
+# ---- ElevenLabs: Stimmen des Nutzers. VE[folge][rolle]=(Stimme, Regieanweisung, Lautstärke, Tempo). Der Schlüssel kommt aus den Network secrets, nie hier eintragen
+ELV={'adam':'pNInz6obpgDQGcFmaJgB','asozial':'lryn0e97z3VQnqVPuKAg','kaan':'aTaj6nXgCGGQxP6HgAWP','lenny':'1v4EEmDK8lv1h5PIQPBD','gerhard':'AF3c6M1Rxx8bySdvd2FN','lisa':'fnEWQRqybvtowAMZuhpV','stofftier':'0bzVcjKKcXOd30njKFbJ','quirky':'D2z0vTYS2LVarc0bUt1u'}
+VE={}
+def elf(txt,v,regie='',g=1.1,tempo=1.0):
+    import subprocess,json
+    b=json.dumps(dict(text=(f'[{regie}] ' if regie else '')+txt,model_id='eleven_v4',language_code='de'),ensure_ascii=False);f='proben/cache/el_'+hashlib.md5((ELV[v]+b).encode()).hexdigest()+'.mp3'
+    if not os.path.exists(f):
+        c=subprocess.run(['curl','-s','-m','90','-o',f+'.t','-w','%{http_code}','-X','POST',f'https://api.elevenlabs.io/v1/text-to-speech/{ELV[v]}?output_format=mp3_44100_128','-H','Content-Type: application/json','-d',b],capture_output=True,text=True).stdout
+        if c!='200': raise SystemExit('ElevenLabs '+c+' '+open(f+'.t',errors='ignore').read()[:300])
+        os.replace(f+'.t',f)
+    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-af',f'atempo={tempo}','-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout,np.float32).astype(float)
+    e=np.convolve(np.abs(x),np.ones(400)/400,'same');i=np.where(e>.012)[0];x=x[max(0,i[0]-300):i[-1]+900]
+    return np.tanh(x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.16)*.95*g
 def say(who,txt):
+    if who in VE.get(FOLGE,{}): return elf(txt,*VE[FOLGE][who])
     if who=='C' and 'C' not in W3[FOLGE]:                                           # alle Kinder im Chor
         xs=[say(k,txt) for k in 'AID']; n=int(np.median([len(x) for x in xs])); return np.tanh(sum(np.interp(np.linspace(0,len(x)-1,n),np.arange(len(x)),x) for x in xs)*.55)
     sid,p,sp,g=W3[FOLGE][who]; x,sr=sprich(txt,sid,sp/p); x=np.asarray(x,float); r=sr*p/SR
@@ -1230,6 +1244,7 @@ def hofgang(P,n):                                    # eigene Musik: 82 BPM, d-M
 
 # ---------- Null Uhr (Silvester im Auto, eigene Fassung). Alle Sätze eine Stimme: Adam, sobald Dateien in adam/ liegen
 KIPP['silv']='r1'
+VE['silv']={'J':('adam','excited',1.12,1.06),'A':('adam','shouting, panicked',1.15,1.05),'F':('adam','urgent, scared',1.12,1.05),'L':('adam','nervous',1.12),'R':('adam','cold, robotic announcement',1.12),'D':('adam','low, menacing',1.14)}
 W3['silv']={k:(9,1.0,1.08,1.12) for k in 'JAFL'}|{'R':(9,.94,1.0,1.14),'D':(9,.96,.94,1.12)}
 EP2['silv']=[
 ('j1','J','Nur noch drei Sekunden, Leute!',None,.25),
