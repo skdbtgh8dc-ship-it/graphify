@@ -12,7 +12,25 @@ def roh(txt,sid,sp,lang):
     if not os.path.exists(f):
         _tt=_tt or st.lade(); g=sherpa_onnx.GenerationConfig(); g.sid=sid; g.speed=sp; g.num_steps=16; g.extra['lang']=lang; a=_tt.generate(txt,g); np.savez(f,x=np.array(a.samples),sr=a.sample_rate)
     d=np.load(f); return d['x'].astype(float),int(d['sr'])
+# Erzähler: tief, ruhig, ohne Akzent (Vorbild ElevenLabs „Adam“). SLOT = feste Länge je Satz, damit das Bild passt.
+# Liegt stimmen/erzaehler_<n>.wav (n=1,2,3; mono) vor, wird diese Aufnahme benutzt.
+SLOT={'Die letzte Reihe, lan. Die Kanacks!':(1,1.52726),'Klasse neun A, Bruder. Alle achtzehn. Viermal sitzengeblieben, Digga!':(2,3.70624),'Und ganz vorne, Bruder: die zwei Petzen!':(3,2.04982)}
+def erz(txt):
+    n,z=SLOT[txt]; f=f'stimmen/erzaehler_{n}.wav'; N=int(round(z*SR))
+    if os.path.exists(f): x,sr=sf.read(f); x=x if x.ndim==1 else x.mean(1); x=_schnitt(np.interp(np.arange(0,len(x)-1,sr/SR),np.arange(len(x)),x))
+    else:
+        sp=1.15
+        for _ in range(9):
+            x=_roh2(txt,sp)
+            if .9*N<len(x)<=N: break
+            sp=round(sp*min(1.25,max(.85,len(x)/(.96*N))),3)
+    x=x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.16; x=x+.45*lp(x,60); lv=np.sqrt(np.convolve(x*x,np.ones(2500)/2500,'same'))+.02; x=x*(.14/lv)**.3
+    x=np.tanh(x*1.3); x=x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.18; print('Erzähler',n,round(len(x)/SR,2),'->',z)
+    return np.interp(np.linspace(0,len(x)-1,N),np.arange(len(x)),x) if len(x)>N else np.pad(x,(0,N-len(x)))
+def _schnitt(x): e=np.convolve(np.abs(x),np.ones(400)/400,'same'); i=np.where(e>.012)[0]; return x[max(0,i[0]-300):i[-1]+900]
+def _roh2(txt,sp,p=.83): x,sr=roh(txt,7,sp/p,'de'); r=sr*p/SR; return _schnitt(np.interp(np.arange(0,len(x)-1,r),np.arange(len(x)),x))
 def say(who,txt):
+    if who=='E': return erz(txt)
     sid,p,sp,g,lang,dr=W4[who]; x,sr=roh(txt,sid,sp/p,lang); r=sr*p/SR
     x=np.interp(np.arange(0,len(x)-1,r),np.arange(len(x)),x); e=np.convolve(np.abs(x),np.ones(400)/400,'same'); i=np.where(e>.012)[0]; x=x[max(0,i[0]-300):i[-1]+900]
     x=x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.16
