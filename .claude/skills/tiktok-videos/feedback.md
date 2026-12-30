@@ -38,3 +38,9 @@ Neueste Einträge oben. Jede „Dauerregel“ gilt für alle künftigen Videos.
 - Freche Gruppe = eigene Stimme pro Figur (asozial, harry, callum, liam, charlie), Nerds = will/eric, Quietschstimme über den sechsten Wert in `VE` (1.42).
 - Türkische Sprüche ja (lan, yeter, hadi lan), AMK nur mit Piepton (`piep`) und „A*K“ im Untertitel. Harte sexuelle Beleidigungen gegen Mütter nicht.
 - Breite Einstellung mit fünf Figuren: Blickwinkel 62, Abstand 5,6, Sitzabstand 0,62.
+
+## 30.12. – Die letzte Reihe, neue Fassung
+- Gut fand der Nutzer: Selfie-Beweisfotos. Zu viel waren die Papierkugeln: lieber mehrere verschiedene Streiche (Wasser, Bottle Flip, Petz-Liste) als eine lange Schlacht.
+- Letzte Reihe: keine orangen oder roten Haare, auch keine orange Mütze (wirkt wie Haare); genau ein Blonder, sonst braun oder schwarz. Der Große trägt schwarze Mütze und schwarzen Jogginganzug.
+- Keine Namen, die zu echten Leuten gehören könnten. Kein Rauchen oder Dampfen bei Schülern (Ersatz: Kaugummiblase).
+- ElevenLabs: Guthaben (10.000 im Monat) war am 30.12. leer. Regieanweisungen zählen mit. Vor dem Erzeugen mit `fehlt.py`-Logik prüfen, welche Sätze neu sind; Sätze aus dem Cache wiederverwenden, `TEILE` schneidet den ersten Satz aus einer fertigen Aufnahme.
