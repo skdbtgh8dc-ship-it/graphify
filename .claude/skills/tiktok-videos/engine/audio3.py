@@ -14,16 +14,16 @@ def sprich(txt,sid,sp):                                    # Sätze werden gemer
         _t=_t or st.lade(); x,sr=st.sprich(_t,txt,sid,sp,14); np.savez(f,x=x,sr=sr)
     d=np.load(f); return d['x'],int(d['sr'])
 # ---- ElevenLabs: Stimmen des Nutzers. VE[folge][rolle]=(Stimme, Regieanweisung, Lautstärke, Tempo). Der Schlüssel kommt aus den Network secrets, nie hier eintragen
-ELV={'adam':'pNInz6obpgDQGcFmaJgB','asozial':'lryn0e97z3VQnqVPuKAg','kaan':'aTaj6nXgCGGQxP6HgAWP','lenny':'1v4EEmDK8lv1h5PIQPBD','gerhard':'AF3c6M1Rxx8bySdvd2FN','lisa':'fnEWQRqybvtowAMZuhpV','stofftier':'0bzVcjKKcXOd30njKFbJ','quirky':'D2z0vTYS2LVarc0bUt1u'}
+ELV={'harry':'SOYHLrjzK2X1ezoPC6cr','callum':'N2lVS1w4EtoT3dr4eOWO','charlie':'IKne3meq5aSn9XLyUdCD','liam':'TX3LPaxmHKxFdv7VOQHJ','bill':'pqHfZKP75CvOlQylNhV4','eric':'cjVigY5qzO86Huf0OWal','will':'bIHbv24MWmeRgasZH58o','adam':'pNInz6obpgDQGcFmaJgB','asozial':'lryn0e97z3VQnqVPuKAg','kaan':'aTaj6nXgCGGQxP6HgAWP','lenny':'1v4EEmDK8lv1h5PIQPBD','gerhard':'AF3c6M1Rxx8bySdvd2FN','lisa':'fnEWQRqybvtowAMZuhpV','stofftier':'0bzVcjKKcXOd30njKFbJ','quirky':'D2z0vTYS2LVarc0bUt1u'}
 VE={}
-def elf(txt,v,regie='',g=1.1,tempo=1.0):
+def elf(txt,v,regie='',g=1.1,tempo=1.0,hoch=1.0):
     import subprocess,json
     b=json.dumps(dict(text=(f'[{regie}] ' if regie else '')+txt,model_id='eleven_v4',language_code='de'),ensure_ascii=False);f='proben/cache/el_'+hashlib.md5((ELV[v]+b).encode()).hexdigest()+'.mp3'
     if not os.path.exists(f):
         c=subprocess.run(['curl','-s','-m','90','-o',f+'.t','-w','%{http_code}','-X','POST',f'https://api.elevenlabs.io/v1/text-to-speech/{ELV[v]}?output_format=mp3_44100_128','-H','Content-Type: application/json','-d',b],capture_output=True,text=True).stdout
         if c!='200': raise SystemExit('ElevenLabs '+c+' '+open(f+'.t',errors='ignore').read()[:300])
         os.replace(f+'.t',f)
-    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-af',f'atempo={tempo}','-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout,np.float32).astype(float)
+    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-af',f'aresample=44100,asetrate={int(44100*hoch)},aresample=44100,atempo={tempo/hoch}','-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout,np.float32).astype(float)
     e=np.convolve(np.abs(x),np.ones(400)/400,'same');i=np.where(e>.012)[0];x=x[max(0,i[0]-300):i[-1]+900]
     return np.tanh(x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.16)*.95*g
 def say(who,txt):
@@ -277,6 +277,7 @@ def S(n):
     if n=='mampf': t=t_(.3); return lp(noise(.3),5)*(np.exp(-22*t)+.9*np.exp(-26*np.abs(t-.15)))*1.3
     if n=='trom2': t=t_(.5); return np.sin(2*np.pi*(90*t+6*np.exp(-20*t)))*np.exp(-9*t)*.9
     if n=='hit2': t=t_(.7); return np.sin(2*np.pi*(62*t+4*(1-np.exp(-18*t))))*np.exp(-6*t)*.9+lp(noise(.7),25)*np.exp(-12*t)*1.4
+    if n=='piep': t=t_(.42); return np.sin(2*np.pi*1000*t)*np.clip(t*200,0,1)*np.clip((.42-t)*200,0,1)*.42
     if n=='klingel': return np.concatenate([pluck(988,.28,6),pluck(784,.7,4)])*.8
     if n=='riser2': t=t_(1.6); return np.sin(2*np.pi*(180*t+190*t*t))*(t/1.6)**2*.3*(.6+.4*np.sin(2*np.pi*14*t))
     if n=='plopp': t=t_(.3); return (np.sin(2*np.pi*(260*t+900*t*t))*np.exp(-13*t)+lp(noise(.3),4)*np.exp(-40*t))*1.2
@@ -1677,6 +1678,61 @@ def heimkehr(P,n):                                   # Teil 2: düster, Lauf dur
     a=P['c21']['s']-.35;st_=np.clip(np.minimum((tt-a)*10,(P['c21']['e']-.4-tt)*8),0,1)*.85+np.clip(np.minimum((tt-P['c26']['s']+.5)*6,(P['c26']['e']-tt)*8),0,1)*.7
     return mu*(1-np.clip(st_,0,.95))*1.1*np.clip((n/SR-tt)/.6,0,1)
 
+KIPP['reihe']='w2'
+VE['reihe']={'E':('adam','lässig, erzählend',1.12,1.1),'M':('asozial','',1.12,1.08),'U':('harry','rotzig, Straßenslang, frech',1.12,1.1),'L':('charlie','frech, Straßenslang, tief',1.14,1.08),'V':('callum','rau, tief, genervt, Straßenslang',1.12,1.1),'F':('liam','frech, rotzig, laut, jung',1.12,1.1),'K':('will','nerdy, whiny, nasal',1.0,1.16,1.42),'A':('eric','nerdy, whiny, nasal',1.06,1.14,1.12),'T':('bill','streng, genervt',1.12,1.08),'D':('lenny_ersatz','tief, ruhig, drohend',1.14)}
+ELV['lenny_ersatz']='nPczCjzI2devNBz1zQrb'
+W3['reihe']={k:(9,1,1,1) for k in 'EMULVFKATD'}
+EP2['reihe']=[
+('e1','E','Klasse acht C. Das hier ist die letzte Reihe.','Klasse 8c. Das hier ist die letzte Reihe.',.12),
+('e2','E','Fünf Jungs. Null Hausaufgaben.',None,.15),
+('e3','E','Und ganz vorne: Marco und Kroko.',None,.15),
+('e4','E','Die zwei verpetzen uns. Jeden Tag.',None,.12),
+('k1','K','Herr Brandt! Da hinten ist ein Handy an!',None,.06),
+('a1','A','Herr Brandt! Da hinten kaut einer Kaugummi!',None,.06),
+('k2','K','Herr Brandt! Da hinten atmet einer zu laut!',None,.15),
+('t1','T','Nachsitzen! Alle fünf!',None,.2),
+('v1','V','Juckt uns nicht, lan!',None,.15),
+('t4','T','Dann rufe ich eure Eltern an!',None,.15),
+('m1','M','Juckt uns auch nicht, Digga!',None,.45),
+('u1','U','Yeter lan! Operation Papierkugel!',None,.2),
+('l1','L','Macht die nass! Dann fliegen die besser.',None,.7),
+('f1','F','Drei, zwei, eins, Feuer!',None,.0),
+('w1','-',2.8,None,0),
+('k3','K','Ihh! Die Kugeln sind nass!',None,.1),
+('a2','A','Herr Brandt! Hier drinnen regnet es!',None,.15),
+('t2','T','Quatsch. Drinnen regnet es nicht.',None,1.0),
+('k6','K','Ich mache jetzt Beweisfotos!',None,1.5),
+('e5','E','Ab da haben wir ein bisschen übertrieben.',None,.15),
+('m2','M','Ein bisschen?',None,1.45),
+('l2','L','Hadi lan! Die habe ich die ganze Nacht geknetet.',None,.2),
+('f2','F','Und die hier ist fürs Petzen!',None,.2),
+('w2','-',3.6,None,0),
+('t3','T','Wer war das?',None,.35),
+('k7','K','Ich habe alles fotografiert!',None,.9),
+('t5','T','Da bist ja nur du drauf.',None,.2),
+('m3','M','Oha, Digga! Das war die Selfiekamera!',None,1.0),
+('d1','D','Letzte Reihe. Mitkommen.',None,.5),
+('q1','-',2.8,None,0)]
+SFX2['reihe']=[('e1',-.05,'klingel'),('e2',.0,'pop'),('e3',-.08,'whoosh'),('k1',-.08,'whoosh'),('a1',-.08,'whoosh'),('k2',-.08,'whoosh'),('t1',-.05,'hit2'),('v1',-.08,'whoosh'),('t4',-.05,'hit2'),('m1',-.06,'whoosh'),('m1',('e',.02),'boing'),('u1',-.05,'hit2'),('l1',-.08,'whoosh'),('l1',.9,'platsch'),('f1',-.08,'whoosh')]+[('w1',.05+i*.17,'whoosh') for i in range(8)]+[('w1',.4+i*.25,'klatsch') for i in range(9)]+[('k3',-.05,'klatsch'),('a2',-.05,'whoosh'),('t2',-.05,'whoosh'),('t2',('e',.3),'whoosh'),('t2',('e',.5),'klatsch'),('k6',-.05,'whoosh'),('k6',('e',.1),'click'),('k6',('e',.4),'click'),('k6',('e',.7),'click'),('k6',('e',1.0),'whoosh'),('k6',('e',1.15),'klatsch'),('e5',-.05,'whoosh'),('m2',('e',.02),'piep'),('m2',('e',.55),'boom'),('q1',.3,'piep'),('l2',-.05,'thud'),('f2',-.05,'whoosh'),('f2',.4,'knarz'),('f2',1.0,'knarz'),('w2',.0,'boing'),('w2',.05,'whoosh'),('w2',.3,'wind'),('w2',2.2,'platsch'),('w2',2.2,'boom'),('w2',2.25,'klatsch'),('k7',-.05,'whoosh'),('t5',-.05,'whoosh'),('m3',-.05,'boing'),('m3',('e',.35),'tuer'),('d1',-.1,'hit'),('q1',0,'hit2'),('q1',.7,'pop')]
+def bande(P,n):                                      # eigener frecher Beat: Bass, Klatschen, gezupftes Riff; Stille vor den Treffern, dunkler Schluss
+    tt=np.arange(n)/SR;mu=np.zeros(n);b=60/98;t=0;k=0;W=P['w2']['s'];dunkel=P['m3']['e']+.3
+    while t<dunkel:
+        if not(P['t3']['s']-.1<t<P['m3']['s']) and not(W+.25<t<W+2.2) and not(P['m2']['s']-.1<t<P['m2']['e']+.1):
+            q=k%16
+            if q in(0,6,10): add(mu,np.sin(2*np.pi*(46*t_(.35)+4*(1-np.exp(-24*t_(.35)))))*np.exp(-9*t_(.35)),t,.5)
+            if q in(4,12): add(mu,(noise(.12)*np.exp(-32*t_(.12))),t,.16)
+            if q%2==0: add(mu,noise(.03)*np.exp(-150*t_(.03)),t,.055)
+            f=(55,55,65.4,49)[(k//16)%4]
+            if q in(0,3,6,10,13): add(mu,pluck(f,.5,5),t,.36)
+            if P['e4']['s']<t: 
+                r=(0,None,3,None,5,None,3,0,None,0,7,None,5,None,3,None)[q]
+                if r is not None: add(mu,pluck(220*2**(r/12),.3,11),t,.13)
+        t+=b/4;k+=1
+    d=sum(a*np.sin(2*np.pi*f*tt+np.sin(2*np.pi*.13*tt+f)) for f,a in((41.2,.5),(61.7,.3),(65.4,.15),(82.4,.15)))
+    mu+=d*.2*np.clip((tt-dunkel)*2,0,1);t=dunkel+.3
+    while t<n/SR-.4: add(mu,np.sin(2*np.pi*(40*t_(.6)+3*(1-np.exp(-22*t_(.6)))))*np.exp(-6*t_(.6)),t,.36);add(mu,pluck((330,311,247)[int((t-dunkel)/.98)%3],1.6,2.6),t+.3,.09);t+=.98
+    return mu*np.clip((n/SR-tt)/.4,0,1)
+
 _src=open('audio2.py').read(); _b=_src[_src.index('def build2'):_src.rindex('for e in sys.argv')].replace("P['p7']['s']","P[KIPP[ep]]['s']").replace("P[id]['s']+o,.36)","(P[id]['s']+o if not isinstance(o,tuple) else P[id]['e']+o[1]),.36)")
-_b=_b.replace("    duck=1-","    if ep=='bus': mu=stimmung(P,n)\n    if ep=='bruder2': mu=heimkehr(P,n)\n    if ep=='fenster2': mu=nachts2(P,n)\n    if ep=='take': mu=studio(P,n)\n    if ep=='reise2': mu=fahrt2(P,n)\n    if ep=='bad2': mu=jagd2(P,n)\n    if ep=='laterne2': mu=grusel2(P,n)\n    if ep=='shem2': mu=huepf2(P,n)\n    if ep=='silv': mu=nulluhr(P,n)\n    if ep=='karten2': mu=finale(P,n)\n    if ep=='fenster': mu=nachts(P,n)\n    if ep=='fahr': mu=flott(P,n)\n    if ep=='anne': mu=hibbel(P,n)\n    if ep=='rad': mu=abfahrt(P,n)\n    if ep=='mathe': mu=streicher(P,n)\n    if ep=='papa': mu=abschied(P,n)\n    if ep=='bruder': mu=unheil(P,n)\n    if ep=='boss': mu=hofgang(P,n)\n    if ep=='bad': mu=jagd(P,n)\n    if ep=='reise': mu=fahrt(P,n)\n    if ep=='augen': mu=disco(P,n)\n    if ep=='faehre': mu=nebel(P,n)\n    if ep=='laterne': mu=grusel(P,n)\n    if ep=='show': mu=elektro(P,n)\n    if ep=='bus2': mu=stimmung2(P,n)\n    if ep in ('oma','shem'): mu=huepf(P,n)\n    duck=1-");exec(_b)
+_b=_b.replace("    duck=1-","    if ep=='bus': mu=stimmung(P,n)\n    if ep=='reihe': mu=bande(P,n)\n    if ep=='bruder2': mu=heimkehr(P,n)\n    if ep=='fenster2': mu=nachts2(P,n)\n    if ep=='take': mu=studio(P,n)\n    if ep=='reise2': mu=fahrt2(P,n)\n    if ep=='bad2': mu=jagd2(P,n)\n    if ep=='laterne2': mu=grusel2(P,n)\n    if ep=='shem2': mu=huepf2(P,n)\n    if ep=='silv': mu=nulluhr(P,n)\n    if ep=='karten2': mu=finale(P,n)\n    if ep=='fenster': mu=nachts(P,n)\n    if ep=='fahr': mu=flott(P,n)\n    if ep=='anne': mu=hibbel(P,n)\n    if ep=='rad': mu=abfahrt(P,n)\n    if ep=='mathe': mu=streicher(P,n)\n    if ep=='papa': mu=abschied(P,n)\n    if ep=='bruder': mu=unheil(P,n)\n    if ep=='boss': mu=hofgang(P,n)\n    if ep=='bad': mu=jagd(P,n)\n    if ep=='reise': mu=fahrt(P,n)\n    if ep=='augen': mu=disco(P,n)\n    if ep=='faehre': mu=nebel(P,n)\n    if ep=='laterne': mu=grusel(P,n)\n    if ep=='show': mu=elektro(P,n)\n    if ep=='bus2': mu=stimmung2(P,n)\n    if ep in ('oma','shem'): mu=huepf(P,n)\n    duck=1-");exec(_b)
 for e in _a or ['schule']: FOLGE=e; build2(e)

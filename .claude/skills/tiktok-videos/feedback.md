@@ -32,3 +32,9 @@ Neueste Einträge oben. Jede „Dauerregel“ gilt für alle künftigen Videos.
 | 2026-12-29 | „alles soll auf Deutsch sein“ | Sprache, Texte im Bild, Antworten und Captions immer auf Deutsch | alle |
 | 2026-12-29 | „analysiere die richtig, jede Kleinigkeit“ | Referenzvideos immer komplett auswerten: Bild pro Sekunde, Schnitte, Sprache, Text, Ton | alle |
 | 2026-12-29 | „wenn ich dir Feedback gebe, dass du es verbesserst immer“ | Feedback sofort umsetzen, hier eintragen, neue Fassung schicken | alle |
+
+## 30.12. – Die letzte Reihe (Teil 1)
+- Schulgeschichten: keine Kombination aus Namen, Klasse und Aussehen, an der echte Mitschüler erkennbar sein könnten. Figuren erfinden, Klasse ändern, niemand wird vorgeführt; der Witz liegt im Petzen und im Chaos.
+- Freche Gruppe = eigene Stimme pro Figur (asozial, harry, callum, liam, charlie), Nerds = will/eric, Quietschstimme über den sechsten Wert in `VE` (1.42).
+- Türkische Sprüche ja (lan, yeter, hadi lan), AMK nur mit Piepton (`piep`) und „A*K“ im Untertitel. Harte sexuelle Beleidigungen gegen Mütter nicht.
+- Breite Einstellung mit fünf Figuren: Blickwinkel 62, Abstand 5,6, Sitzabstand 0,62.
