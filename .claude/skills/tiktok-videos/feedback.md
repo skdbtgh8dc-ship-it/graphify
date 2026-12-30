@@ -3,6 +3,7 @@ Neueste Einträge oben. Jede „Dauerregel“ gilt für alle künftigen Videos.
 
 | Datum | Feedback | Dauerregel | Nische |
 |---|---|---|---|
+| 2026-12-30 | 13 ElevenLabs-Stimmproben: „ab sofort immer, wenn du ein Video erstellst oder nachmachst, nimm bitte immer die Sounds … passt sie an, was zu was passt“ | Jede Rolle bekommt eine passende Stimme aus der Liste „Wunschstimmen“ in `SKILL.md` (gruselig, Frau, Kind, jung, alt, frech). Erzeugt wird nur über den ElevenLabs-Zugang des Nutzers, Proben nicht nachbauen. Solange der Zugang fehlt: offen sagen | alle |
 | 2026-12-29 | Link @dash.animations (Pogo-Stick): „Das Video 1zu1 gleich nachstellen“ | Eine Einstellung ohne Schnitt, Sprunghöhen und Zeiten der Vorlage gemessen und übernommen, eigene Stadt und Figuren, Memo filmt unten. Fassung `engine/js/pogo.js`. Rückmeldung steht aus | Was-wenn |
 | 2026-12-29 | Link @neyroblox23 (Stadt ist eine Filmkulisse): „Mach das 1zu1 nach auf deutsch“ | Gleicher Ablauf und gleiche Einstellungen, eigene Knetfiguren statt Spielfiguren, eigener Text und eigene Musik. Neue Links kommen vor offene Fortsetzungen. Fassung `engine/js/take.js`. Rückmeldung steht aus | Knete-Thriller |
 | 2026-12-29 | „Ja mach alle teil 2“ | Fortsetzungen lösen die Frage aus Teil 1 auf, greifen einen Gegenstand wieder auf und enden mit neuer Wendung. Fassungen: `shem2`, `laterne2`, `bad2`, `reise2`, `fenster2`, `bruder2`. Rückmeldung steht aus | alle |

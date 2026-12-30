@@ -75,6 +75,22 @@ Fertige Datei immer mit `bash engine/endcheck.sh <mp4> <name>` prüfen (Bildzahl
 
 Dunkle Szenen fürs Handy aufhellen: Farben heller anlegen oder beim Zusammenfügen `eq=gamma=1.38:contrast=1.06:saturation=1.08` auf die dunklen Teile legen.
 
+## Wunschstimmen (ElevenLabs v4, Proben des Nutzers vom 30.12.2026)
+Immer verwenden, sobald der Zugang steht. Mittlere Tonhöhe gemessen, Zuordnung zu Alter und Geschlecht ist eine Schätzung danach und muss mit den Namen im ElevenLabs-Konto abgeglichen werden.
+
+| Probe | Tonhöhe | Einsatz |
+|---|---|---|
+| Adam | 101 Hz | tiefer Erzähler |
+| Stimme_3 | 110 Hz | gruselig, tief (Bösewicht, Flüstern an der Tür) |
+| Stimme_2 | 155 Hz | gruselig, mittel |
+| Stimme_1 | 189 Hz | gruselig, hoch |
+| Stimme_1_2 | 166 Hz | frech, asozial (Memo) |
+| Stimme_4 | 205 Hz | frech, höher |
+| Stimme_5 | 242 Hz | frech, sehr hoch |
+| Hallo 02_09_14 und 02_09_11 | 148 und 150 Hz | normale tiefere Stimmen |
+| Hallo 02_09_06, 02_08_58, 02_09_03 | 206, 214, 223 Hz | normale hohe Stimmen (Frau, Mama) |
+| Hallo 02_09_01 | 283 Hz | Kind |
+
 ## Technik-Notizen
 - Große Höhen: die Nahgrenze der Kamera (`cam.near`) mit der Höhe wachsen lassen, sonst flackern Straßen und Wiesen ineinander (siehe `pogo.js`).
 - Lebt ein Video von Stille und Lärm (wie `pogo`), `ton.m4a` nach `pack.py` mit fester Verstärkung (`volume` und `alimiter`) neu schreiben, sonst hebt `loudnorm` die Stille an.
