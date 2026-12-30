@@ -1,0 +1,3 @@
+// node blatt.js <figur> <ziel.png>  (Bündel vorher: esbuild js/blatt.js -> js/blatt_b.js)
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const[k,o]=process.argv.slice(2);const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage();p.on('pageerror',e=>{console.log('ERR',e.message);process.exit(1)});
+await p.setContent('<style>*{font-family:Inter;font-weight:900}</style><p>Ä</p>');await p.addScriptTag({content:fs.readFileSync('js/blatt_b.js','utf8')});const d=await p.evaluate(k=>window.blatt(k).toDataURL('image/png'),k);fs.writeFileSync(o,Buffer.from(d.split(',')[1],'base64'));await b.close()})()
