@@ -49,3 +49,4 @@ Neueste Einträge oben. Jede „Dauerregel“ gilt für alle künftigen Videos.
 - Teil 2 (`reihe3`) entstand ohne Guthaben nur aus gespeicherten Aufnahmen: `inv.py` listet, welche Sätze schon da sind. Vor jedem neuen Skript zuerst dort nachsehen.
 - Pointen nie mit der schnellen Quietsch-Einstellung sprechen: Tempo höchstens .9, sonst versteht man sie nicht.
 - Nach dem Rendern immer die Spitze messen: laute Einschläge liefen bei Teil 2 auf +1,2 dB. Abhilfe: vor `loudnorm` auf .5 begrenzen; nur den Ton tauschen, wenn die Zeiten gleich bleiben.
+- „Teil 2 von den anderen Videos" heißt: von Folgen, die noch keinen haben (gewünscht: Null Uhr, Der Euro, Die Fahrprüfung, Rote Augen). Null Uhr Teil 2 (`silv2`) ist fertig, als Zeitschleife aus denselben Aufnahmen. Die anderen drei brauchen neue ElevenLabs-Sätze.
