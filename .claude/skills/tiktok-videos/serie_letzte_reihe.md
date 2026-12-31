@@ -33,12 +33,10 @@
 |---|---|---|---|
 | 1 | Die zwei petzen, Papierkugeln, Beweisfotos mit der Selfiekamera, Riesenkugel trifft Herrn Brandt | Der Mann im Anzug: „Letzte Reihe. Mitkommen.“ | fertig, Dateien in `engine/reihe_teil1/` |
 | 2 | schließt direkt an: Kommen sie da wieder raus? | offen | PAUSE auf Wunsch des Nutzers (31.12.2026), erst auf Zuruf weitermachen |
+| Spezial | „Nachts auf dem Schulhof“ (Silvester): Duell mit Feuerdrachen, Leonids Hintern raucht, Pfütze, Petzen am Fenster, Herr Brandt jagt alle | Feuerwerk, „Wer ist schuld?“ | Dateien in `engine/reihe_nacht/` und `engine/js/nacht_szene.js`; ohne Stimmen, der Nutzer fügt sie selbst ein |
 
-## Offen: Stimmen der Jungs in Teil 1
-Der Nutzer will zuerst die Stimmen ändern (Vorbild: TikTok mit der Krähe). Weg: seine Stimme „Asozial (Proll)“ (`lryn0e97z3VQnqVPuKAg`, Modell `eleven_v4`). Neu aufzunehmen, rund 200 Zeichen:
-- V: Juckt uns nicht, lan!
-- U: Yeter lan! Operation Papierkugel!
-- L: Macht die nass! Dann fliegen die besser. / Hadi lan! Die habe ich die ganze Nacht geknetet.
-- F: Drei, zwei, eins, Feuer! / Und die hier ist fürs Petzen!
-- M: AMK! (zweimal, ersetzt die Behelfsaufnahme)
-Zeiten in `engine/reihe_teil1/zeiten.json` beibehalten, dann reicht der Tausch von Ton und Mundbewegung. Jeden Testaufruf speichern, nie wegwerfen.
+## Stimmen der Jungs
+Fertige Aufnahmen je Figur und feste Tonhöhen: `engine/stimmen_jungs/` (`stimmen.json`). Neue Sätze kostenlos mit `engine/stimme_lokal/`, ohne ElevenLabs. In Teil 1 noch nicht eingebaut, der Nutzer wollte nur die Audios.
+
+## Feuer in der Serie
+Flammen kommen nur aus Fantasiegeräten (Feuerdrachen), nie aus Deodose mit Feuerzeug: leicht nachzumachen und gefährlich. Hinweis „Trickfilm – nicht nachmachen!“ einblenden.

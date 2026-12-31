@@ -1,0 +1,2 @@
+{"vorlage":"../stimme_lokal/vorlage_asozial.flac","programm":"../stimme_lokal/sprich.py","gefuehl":{"exaggeration":[1.0,1.2],"cfg_weight":0.3,"temperature":0.8},
+"tonhoehe":{"mert":1.0,"leonid":0.9,"viktor":0.95,"utku":1.07,"finn":1.13},"filter":"rubberband=pitch=<tonhoehe>:formant=shifted","tipp":"3 Versuche je Satz, mit pruef.py auswaehlen"}

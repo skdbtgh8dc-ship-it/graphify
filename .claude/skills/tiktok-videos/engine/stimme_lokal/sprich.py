@@ -6,7 +6,7 @@ from chatterbox.mtl_tts import ChatterboxMultilingualTTS as C
 import inspect
 if '-i' in sys.argv: print(inspect.getsource(C.from_local));print(inspect.signature(C.generate));sys.exit()
 m=C.from_local('m','cpu')
-S=json.load(open('saetze.json'));w=[int(x) for x in sys.argv[1].split(',')]
+S=json.load(open('saetze_e.json'));w=[int(x) for x in sys.argv[1].split(',')]
 os.makedirs('auf',exist_ok=True)
 for v in range(int(sys.argv[3])):
     for i in w:
