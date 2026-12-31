@@ -33,7 +33,7 @@
 |---|---|---|---|
 | 1 | Die zwei petzen, Papierkugeln, Beweisfotos mit der Selfiekamera, Riesenkugel trifft Herrn Brandt | Der Mann im Anzug: „Letzte Reihe. Mitkommen.“ | fertig, Dateien in `engine/reihe_teil1/` |
 | 2 | Auftrag 31.12.2026: Der Schulleiter (Mann im Anzug, RK) hat sie ins Sekretariat gerufen. Fetter Anschiss, alle fünf bekommen einen Tadel und müssen nachsitzen. Sie sind sauer auf die zwei Petzen und schmieden beim Nachsitzen einen schlimmen Plan | Eimer über der Tür, weiter in Teil 3 | geliefert 31.12.2026, 61 s, `engine/reihe_teil2/` |
-| 3 | Auftrag: Morgens vor der ersten Stunde. Die zwei Petzen kommen durch die Klassentür, von oben kommt Wasser runter, sie sind plitschnass. Dann schmeißt Utku einen ganzen Sack Mehl auf sie, beide sind komplett weiß | Schulleiter steht in der Tür („Was ist hier los?!“), weiter mit Teil 4 | 51 s, `engine/reihe_teil3/` |
+| 3 | Auftrag: Morgens vor der ersten Stunde. Die zwei Petzen kommen durch die Klassentür, von oben kommt Wasser runter, sie sind plitschnass. Dann schmeißt Utku einen ganzen Sack Mehl auf sie, beide sind komplett weiß | Schulleiter steht in der Tür („Was ist hier los?!“), weiter mit Teil 4 | geliefert 31.12.2026, 51 s, `engine/reihe_teil3/` |
 | Spezial | „Nachts auf dem Schulhof“ (Silvester): 94 s, geliefert 31.12.2026. Feuerschlacht mit silberner Dose, aus der ein kleiner Drache Feuer spuckt: jeder gegen jeden, Zweierteams, Verrat, alle gegen alle, Leonids Hintern raucht, Pfütze, Petzen am Fenster, erst dann Herr Brandt | Feuerwerk, „Wer ist schuld?“ | Dateien in `engine/reihe_nacht/` und `engine/js/nacht_szene.js`; Stimmen sind eingebaut (`misch.py`, Aufnahmen in `stimmen/`) |
 
 ## Stimmen der Jungs
