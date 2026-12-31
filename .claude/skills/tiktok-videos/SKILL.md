@@ -8,6 +8,7 @@ description: Erstellt und verbessert deutsche animierte TikTok-Videos (9:16) in 
 ## Eiserne Regeln
 1. **Alles auf Deutsch**: Antworten, Sprecher, Untertitel, Schilder, Texte im Bild, Dateinamen, Caption-Vorschläge.
 2. **Zuerst `feedback.md` lesen.** Jede Regel dort gilt für jedes neue Video.
+   **Bei „Die letzte Reihe“, „nächster Teil“ oder den Namen Mert, Leonid, Finn, Utku, Viktor zusätzlich `serie_letzte_reihe.md` lesen** und nach jeder Folge die Tabelle dort ergänzen.
 3. **Eigene Figuren, Geschichten, Namen und Musik.** Von Vorlagen nur Format, Tempo und Aufbau übernehmen, nie Figuren, Kanalname oder Dialoge.
 4. Vor dem Abliefern selbst ansehen (Kontaktbogen) und die Sprache prüfen. Nur behaupten, was geprüft ist.
 
