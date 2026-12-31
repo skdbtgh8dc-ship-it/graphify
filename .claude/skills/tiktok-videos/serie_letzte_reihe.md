@@ -32,7 +32,8 @@
 | Teil | Inhalt | Ende | Stand |
 |---|---|---|---|
 | 1 | Die zwei petzen, Papierkugeln, Beweisfotos mit der Selfiekamera, Riesenkugel trifft Herrn Brandt | Der Mann im Anzug: „Letzte Reihe. Mitkommen.“ | fertig, Dateien in `engine/reihe_teil1/` |
-| 2 | schließt direkt an: Kommen sie da wieder raus? | offen | PAUSE auf Wunsch des Nutzers (31.12.2026), erst auf Zuruf weitermachen |
+| 2 | Auftrag 31.12.2026: Der Schulleiter (Mann im Anzug, RK) hat sie ins Sekretariat gerufen. Fetter Anschiss, alle fünf bekommen einen Tadel und müssen nachsitzen. Sie sind sauer auf die zwei Petzen und schmieden beim Nachsitzen einen schlimmen Plan | Plan steht, weiter in Teil 3 | in Arbeit |
+| 3 | Auftrag: Morgens vor der ersten Stunde. Die zwei Petzen kommen durch die Klassentür, von oben kommt Wasser runter, sie sind plitschnass. Dann schmeißt Utku einen ganzen Sack Mehl auf sie, beide sind komplett weiß | offen | nach Teil 2 bauen |
 | Spezial | „Nachts auf dem Schulhof“ (Silvester): Duell mit Feuerdrachen, Leonids Hintern raucht, Pfütze, Petzen am Fenster, Herr Brandt jagt alle | Feuerwerk, „Wer ist schuld?“ | Dateien in `engine/reihe_nacht/` und `engine/js/nacht_szene.js`; ohne Stimmen, der Nutzer fügt sie selbst ein |
 
 ## Stimmen der Jungs
