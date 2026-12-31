@@ -1,0 +1,26 @@
+# „Bis ganz oben“: (id, Rolle, Text, Text für die Stimme, Pause danach, Gefühl 0..1.3)
+Z=[('s1','L','Ist dir das alles egal?!',None,.35,1.1),
+('s2','L','Da liegt Papa! Und du stehst nur da!',None,.3,1.1),
+('s3','L','Sag doch endlich was!',None,.7,1.1),
+('j1','E','Ich kann nicht.',None,.6,.5),
+('j2','E','Da ist einfach nichts. Nur Kälte.','Da ist einfach nichts. Nur Kälte.',1.7,.5),
+('p1','P','Stopp, kleiner Bär! Jacke zu!',None,.35,.8),
+('k1','K','Bis ganz oben?',None,.4,.8),
+('p2','P','Bis ganz oben. Dann kommt keine Kälte rein.',None,.5,.6),
+('k2','K','Und wenn du mal nicht da bist?',None,.6,.7),
+('p3','P','Ich bin immer da.',None,1.6,.5),
+('p4','P','Emil! Warte! Deine Jacke!',None,.3,.9),
+('j3','E','Papa, hör auf! Alle gucken!',None,.3,1.0),
+('p5','P','Nur schnell zumachen!',None,.3,.7),
+('j4','E','Ich bin kein Baby mehr! Lass mich!',None,1.0,1.2),
+('p6','P','Okay. Dann bis heute Abend, kleiner Bär.','Okay. Dann bis heute Abend, kleiner Bär.',2.2,.5),
+('j5','E','Es gab keinen Abend mehr.',None,.9,.6),
+('j6','E','Er wollte nur meine Jacke zumachen. Und ich habe ihn weggestoßen.',None,.9,.8),
+('j7','E','Wenn ich sie jetzt zumache, dann ist er wirklich weg.',None,1.3,.8),
+('s4','L','Komm her.',None,.6,.5),
+('j8','E','Was machst du?',None,.6,.5),
+('s5','L','Jacke zu, kleiner Bär.',None,2.6,.6),
+('j9','E','Bis ganz oben?',None,.7,.9),
+('s6','L','Bis ganz oben.',None,5.6,.6)]
+# Bezugsstimme (freie Supertonic-Stimmen, siehe pr.py), Tonhöhe danach
+ST=dict(L=('ref1.wav',1.0),E=('ref5.wav',1.0),P=('ref9.wav',1.0),K=('ref1.wav',1.28))
