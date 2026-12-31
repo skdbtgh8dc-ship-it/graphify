@@ -1,0 +1,23 @@
+# Teil 3: (id, Rolle, Untertitel, Text für die Stimme, Pause danach). Rolle V = Finn, F = Viktor
+Z=[('u1','U','Digga, die kommen gleich!','Digga, die kommen gleich!',.25),
+('e1','E','Teil drei. Die Rache der letzten Reihe.',None,.3),
+('u2','U','Der Eimer hängt. Der Sack ist voll!',None,.3),
+('v1','V','Bruder, ist das nicht zu viel?',None,.25),
+('u3','U','Nein, lan. Das ist zu wenig!',None,.35),
+('l1','L','Ich habe ein bisschen vom Sack probiert.',None,.35),
+('f1','F','Das ist Mehl, du Vogel!',None,.35),
+('m1','M','Leise, Digga! Ich höre die!',None,.6),
+('k1','K','Heute petzen wir schon vor der ersten Stunde!',None,.2),
+('a1','A','Ich habe extra einen neuen Stift!',None,2.6),
+('k2','K','Mein Heft! Alles nass!',None,.2),
+('a2','A','Mein neuer Stift!',None,.45),
+('m2','M','Guten Morgen, ihr Petzen!',None,.35),
+('u4','U','Und jetzt kommt das Mehl!',None,3.5),
+('v2','V','Digga, zwei Schneemänner!',None,.3),
+('l2','L','Noch in den Ofen, dann sind das zwei Brötchen!',None,1.0),
+('k3','K','Das schreiben wir alles auf!',None,.25),
+('a3','A','Das Heft ist jetzt Teig!',None,.7),
+('r1','R','WAS IST HIER LOS?!','Was ist hier los?!',.7),
+('m3','M','Das war der Wind, Digga…','Das war der Wind, Digga.',.6),
+('e2','E','Was macht der Schulleiter jetzt? Schreib es in die Kommentare!',None,1.0)]
+JU=dict(M=1.0,L=.9,F=.95,U=1.07,V=1.13)
