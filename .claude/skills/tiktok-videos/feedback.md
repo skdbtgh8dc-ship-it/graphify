@@ -16,3 +16,6 @@ Neueste Einträge oben. Jede „Dauerregel“ gilt für alle künftigen Videos.
 | 2026-12-29 | „alles soll auf Deutsch sein“ | Sprache, Texte im Bild, Antworten und Captions immer auf Deutsch | alle |
 | 2026-12-29 | „analysiere die richtig, jede Kleinigkeit“ | Referenzvideos immer komplett auswerten: Bild pro Sekunde, Schnitte, Sprache, Text, Ton | alle |
 | 2026-12-29 | „wenn ich dir Feedback gebe, dass du es verbesserst immer“ | Feedback sofort umsetzen, hier eintragen, neue Fassung schicken | alle |
+| 2026-12-31 | „Es soll ein bisschen länger gehen … jeder gegen jeden, Team 2 Leute, dann verraten sich die Teams, alle gegen alle, dann kommt erst der Lehrer“ | Kampfszenen lang und in Stufen steigern, Erwachsene erst ganz am Ende. Kapitelwörter groß einblenden (TEAMS!, VERRAT!) | Letzte Reihe |
+| 2026-12-31 | „Einfach nur eine silberne Dose, bitte“ / „Passe“ | Silberne Dose mit kleinem Drachen, der das Feuer spuckt; dazu „Trickfilm – nicht nachmachen!“ | Letzte Reihe, Schulhof |
+| 2026-12-31 | „Lass dir Zeit, mach das nacheinander alles“ / „Teil 2 und Teil 3 vom Klassenzimmer, nicht Schulhof“ | Teil 2 und 3 gehören zur Klassenzimmer-Serie, eine Folge nach der anderen fertigstellen, mit den gespeicherten Stimmen der fünf | Letzte Reihe |
