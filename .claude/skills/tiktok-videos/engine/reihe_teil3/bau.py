@@ -1,6 +1,6 @@
 import json,subprocess,sys,os,glob,numpy as np,soundfile as sf
 from zeilen import *
-W=json.load(open('wahl.json')) if os.path.exists('wahl.json') else {};SR=44100;KUT={}   # Restgeräusche hinten abschneiden (Sekunden)
+W=json.load(open('wahl.json')) if os.path.exists('wahl.json') else {};SR=44100;KUT=dict(l1=2.4,l2=2.6,m1=2.72,f1=1.68,m2=1.6,u3=1.95,v2=2.05)   # Restgeräusche hinten abschneiden (Sekunden)
 def schnitt(x,sr):
     e=np.convolve(np.abs(x),np.ones(sr//60)/(sr//60),'same');i=np.where(e>.03*np.abs(x).max())[0];return x[max(0,i[0]-sr//40):i[-1]+sr//12]
 os.makedirs('fertig',exist_ok=True);t=.12;L=[];env=[]
