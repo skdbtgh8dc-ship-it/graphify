@@ -45,6 +45,7 @@ description: Erstellt und verbessert deutsche animierte TikTok-Videos (9:16) in 
 | 3D-Komik | `js/bundle.js` (aus `main.js`, `world.js`) | `einkauf`, `grill`, `klasse` |
 | POV-Schule | `js/schule_b.js`, `js/schule2_b.js`, Ton `audio3.py`, Ausgabe `runs.sh <folge> <name>` | `schule`, `schule2` (Teil 2: Mehmet sagt seinen Namen, der Lehrer heißt selbst Mehmet und flieht durchs Fenster), `schule3` (Finale: Schulhof und Schuppen, die Männer sind von der Stadtbücherei) |
 | Die letzte Reihe (3D-Komik) | `js/reihe1_b.js` (aus `reihe1.js`, `figuren.js`), Ton `audio4.py reihe1`, Ausgabe `RW=810 bash runs.sh reihe1 <name>` | `reihe1` (Teil 1: Papierkugeln, Wasser, Riesenball, Nachsitzen; Teil 2 = Racheplan) |
+| Die letzte Reihe (Knete-Look) | `js/reihe_fig.js` aus `mk_reihe_figuren.py`, Zeiten `reihe_zeiten.json`, Ausgabe `render2.js` | `reihe` mit den festen Figuren |
 | Gruselsage | `js/grusel.js` | `aufhocker` |
 | POV-Story | `js/pov_b.js` (aus `pov.js`, `world.js`) | `pfand` |
 
