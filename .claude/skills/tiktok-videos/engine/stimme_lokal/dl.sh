@@ -1,0 +1,1 @@
+cd m; for f in ve.pt t3_mtl23ls_v2.safetensors s3gen.pt grapheme_mtl_merged_expanded_v1.json conds.pt Cangjie5_TC.json; do curl -sL --retry 4 -o $f "https://huggingface.co/ResembleAI/chatterbox/resolve/main/$f" -w "$f %{http_code} %{size_download} %{url_effective}\n" | cut -c1-140 & done; wait
