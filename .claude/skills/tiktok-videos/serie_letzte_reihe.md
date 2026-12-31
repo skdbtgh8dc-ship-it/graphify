@@ -32,4 +32,13 @@
 | Teil | Inhalt | Ende | Stand |
 |---|---|---|---|
 | 1 | Die zwei petzen, Papierkugeln, Beweisfotos mit der Selfiekamera, Riesenkugel trifft Herrn Brandt | Der Mann im Anzug: „Letzte Reihe. Mitkommen.“ | fertig, Dateien in `engine/reihe_teil1/` |
-| 2 | schließt direkt an: Kommen sie da wieder raus? | offen | noch nicht begonnen |
+| 2 | schließt direkt an: Kommen sie da wieder raus? | offen | PAUSE auf Wunsch des Nutzers (31.12.2026), erst auf Zuruf weitermachen |
+
+## Offen: Stimmen der Jungs in Teil 1
+Der Nutzer will zuerst die Stimmen ändern (Vorbild: TikTok mit der Krähe). Weg: seine Stimme „Asozial (Proll)“ (`lryn0e97z3VQnqVPuKAg`, Modell `eleven_v4`). Neu aufzunehmen, rund 200 Zeichen:
+- V: Juckt uns nicht, lan!
+- U: Yeter lan! Operation Papierkugel!
+- L: Macht die nass! Dann fliegen die besser. / Hadi lan! Die habe ich die ganze Nacht geknetet.
+- F: Drei, zwei, eins, Feuer! / Und die hier ist fürs Petzen!
+- M: AMK! (zweimal, ersetzt die Behelfsaufnahme)
+Zeiten in `engine/reihe_teil1/zeiten.json` beibehalten, dann reicht der Tausch von Ton und Mundbewegung. Jeden Testaufruf speichern, nie wegwerfen.
