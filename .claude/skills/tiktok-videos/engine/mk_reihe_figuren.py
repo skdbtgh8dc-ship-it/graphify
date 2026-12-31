@@ -14,4 +14,12 @@ const U=held('utku'),Vi=held('finn'),Fi=held('viktor'),Me=held('mert'),Le=held('
 '''+K[j:]
 R("ket(Me);ket(U);","")
 R("RIE.position.set(1.2,2.12+","RIE.position.set(1.2,2.25+")
+# Klasse 9a, AMK statt Piep (Ton: ton_9a.py), Mert bewegt dabei den Mund
+R('KLASSE 8c','KLASSE 9a')
+R("piep('m2',.02,'A*K!');P.q1.words=[{w:'A*K…',s:P.q1.s+.3,e:P.q1.s+.85}];","{const l=P.m2,a=l.e+.08;l.words.push({w:'AMK!',s:a,e:a+.58});l.e=a+.58}P.q1.words=[{w:'AMK…',s:P.q1.s+.3,e:P.q1.s+.9}];P.q1.who='M';const ME=TL.lines.find(l=>l.id=='m2').e-.66;")
+R("PI_=[[P.m2.e-.42,P.m2.e],[P.q1.s+.3,P.q1.s+.72]]","PI_=[[ME+.08,ME+.6],[P.q1.s+.3,P.q1.s+.9]]")
+R("e(E('m2',.08),'RB'","e(ME+.5,'RB'")
+R("if(schock&&R){mund=.35","if(schock&&R){mund=Math.max(.35,m)")
+R("TX('PIEP!'","TX('AMK!'")
+R("|DU|SELFIEKAMERA|AK","|DU|SELFIEKAMERA|AMK")
 open('js/reihe_fig.js','w').write(K)
